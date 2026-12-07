@@ -210,6 +210,44 @@ Key id `key_mAY01ASyQW6Rs5thTXH27L_G` (ES256, P-256). Public key, also in [docs/
 | `eval`, `tests` | Scenario evaluation, unit, integration and Playwright tests |
 | `docs` | Spec, status, PayPal notes, AP2 mapping, security review |
 
+## Features
+
+- Hire and fund: describe a job in plain words; the scoping agent drafts paid milestones with proof
+  requirements; PayPal holds the money for the job.
+- Proof checks: photo EXIF, GPS, duplicate-photo detection and prompt-injection scanning run before AI review.
+- Mandate Guard: every hire, fund, payout and dispute is checked against a signed mandate; no AI agent can move
+  money.
+- Disputes: an arbiter agent proposes a split and a fault class; release plus refund must equal the amount.
+- Signed proof chain: every step becomes a receipt anyone can verify offline.
+- Admin console: KPIs, review queue, disputes, ledger, guard checks, AI runs and risk policy.
+- MCP server so outside AI agents can hire people within their mandate.
+
+## Tech stack
+
+TypeScript, Next.js, React, Drizzle ORM, PostgreSQL (PGlite for local), Zod, AG Grid, Tailwind CSS,
+Model Context Protocol SDK, PayPal Orders v2, Payouts and Refunds, Groq / Anthropic / xAI LLMs (pluggable,
+offline stub by default), Vitest, Playwright, k6, Docker.
+
+## Setup
+
+```bash
+pnpm install
+pnpm db:reset      # embedded Postgres with demo history
+pnpm dev           # http://localhost:3000
+```
+
+No keys are needed: PayPal runs as a labelled mock and the agents run on an offline stub. See **Live mode**
+above for real PayPal sandbox and model keys.
+
+## Limitations and future work
+
+- Sandbox or mock money only; real customer funds would need licensing or a regulated partner.
+- Document deliverables (PDF proofs) are not built; only physical delivery proofs are.
+- Load-test capacity numbers are estimates, not measured (see **Honest positioning**).
+
+
 ## License
 
 [MIT](LICENSE)
+
+<!-- 8-layer -->
