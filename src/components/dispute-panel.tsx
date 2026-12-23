@@ -295,6 +295,15 @@ export function DisputePanel({ d, viewer }: { d: DisputeProps; viewer: "payer" |
         </div>
       ) : null}
 
+      {(d.status === "ADMIN_RESOLVED" || d.status === "ACCEPTED_BOTH") && viewer === "admin" ? (
+        <div className="mt-4 rounded-md border border-vellum p-3 text-sm">
+          <p>The split is decided, but the PayPal payout or refund did not finish. Finishing it cannot pay twice.</p>
+          <Button className="mt-2" disabled={busy} onClick={() => run(() => api(`/api/disputes/${d.id}/finish`, { method: "POST" }))}>
+            Finish the settlement
+          </Button>
+        </div>
+      ) : null}
+
       {d.status === "ESCALATED" && viewer === "admin" ? (
         <div className="mt-4 rounded-md border border-vellum p-3 text-sm">
           <p className="font-semibold">Your decision</p>

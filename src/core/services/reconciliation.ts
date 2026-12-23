@@ -1,14 +1,15 @@
 // Reconciliation (spec F20, §11.2): compares SettleAI's ledger and payout records with PayPal and reports
 // mismatches. Pending payouts whose webhook never arrived are repaired through the normal, state-machine-safe
 // path; anything else is reported for a person, never silently "fixed".
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull, lte } from "drizzle-orm";
 import type { Db } from "@/core/db/client";
-import { fundingOrders, ledgerTxns, payouts, refunds } from "@/core/db/schema";
+import { disputes, fundingOrders, ledgerTxns, milestones, payouts, refunds } from "@/core/db/schema";
 import { toPayPalValue } from "@/core/ports/payments";
+import { now } from "@/core/ports/time-source";
 import type { WebhookService } from "./webhooks";
 import type { PaymentsPort } from "@/core/ports/payments";
 import type { LedgerService } from "./ledger";
-import type { TreasuryService } from "./treasury";
+import { IN_FLIGHT_MS, type TreasuryService } from "./treasury";
 
 export interface ReconciliationReport {
   ok: boolean;
@@ -115,6 +116,22 @@ export class ReconciliationService {
     const refundRows = await this.db.select().from(refunds).where(and(eq(refunds.status, "COMPLETED")));
     for (const r of refundRows) {
       if (!posted.has(`refund:${r.id}`)) mismatches.push({ kind: "refund_not_in_ledger", ref: r.id, detail: "Refund completed but has no ledger entry" });
+    }
+
+    // Money-out work that was claimed but never confirmed. PayPal may or may not have acted, so a person decides.
+    const stale = new Date(now().getTime() - IN_FLIGHT_MS);
+    for (const r of await this.db.select().from(refunds).where(and(inArray(refunds.status, ["CREATED", "PENDING"]), lte(refunds.updatedAt, stale)))) {
+      if (r.status === "CREATED") mismatches.push({ kind: "refund_unconfirmed", ref: r.id, detail: `Refund ${r.requestId} was sent but PayPal's answer never arrived. Repeat the action that caused it (same request id), or check PayPal and run pnpm refund:resolve` });
+      else mismatches.push({ kind: "refund_pending", ref: r.id, detail: `PayPal refund ${r.paypalRefundId} was still pending when it was made and is not in the ledger` });
+    }
+    for (const p of await this.db.select().from(payouts).where(and(eq(payouts.status, "CREATED"), isNull(payouts.paypalBatchId), lte(payouts.updatedAt, stale)))) {
+      mismatches.push({ kind: "payout_unconfirmed", ref: p.id, detail: `Payout ${p.senderItemId} was claimed but PayPal's answer was never stored. Check PayPal before paying again` });
+    }
+    for (const m of await this.db.select().from(milestones).where(and(eq(milestones.status, "CANCELLING"), lte(milestones.updatedAt, stale)))) {
+      mismatches.push({ kind: "cancellation_unfinished", ref: m.id, detail: "The payer cancelled this milestone but the refund is not finished; the payer can finish it from the job page" });
+    }
+    for (const d of await this.db.select().from(disputes).where(and(inArray(disputes.status, ["ACCEPTED_BOTH", "ADMIN_RESOLVED"]), lte(disputes.updatedAt, stale)))) {
+      mismatches.push({ kind: "settlement_unfinished", ref: d.id, detail: "This dispute was decided but not fully settled; an admin can finish it from the job page" });
     }
 
     for (const problem of await this.ledger.checkInvariants()) mismatches.push({ kind: "ledger_invariant", ref: "ledger", detail: problem });

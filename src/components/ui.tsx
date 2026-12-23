@@ -94,6 +94,7 @@ const MILESTONE_STATUS: Record<string, { label: string; tone: Tone }> = {
   RELEASING: { label: "Paying out", tone: "info" },
   RELEASED: { label: "Paid", tone: "good" },
   PAUSED_MANDATE: { label: "Paused: mandate revoked", tone: "bad" },
+  CANCELLING: { label: "Refund in progress", tone: "warn" },
   DISPUTED: { label: "Disputed", tone: "bad" },
   RESOLVED: { label: "Resolved", tone: "good" },
   CANCELLED: { label: "Cancelled", tone: "neutral" },

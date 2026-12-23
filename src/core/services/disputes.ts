@@ -2,7 +2,7 @@
 // -> both accept (or admin resolves) -> gate G4 -> PayPal payout for the worker's share + PayPal refund
 // for the payer's share. Invariants live here in code, never in prompts.
 import { and, asc, desc, eq, inArray, lte } from "drizzle-orm";
-import type { Db } from "@/core/db/client";
+import type { Db, Tx } from "@/core/db/client";
 import {
   apiClients,
   complianceReports,
@@ -14,6 +14,7 @@ import {
   mandates,
   milestones,
   releases,
+  refunds,
   riskAssessments,
   verifications,
 } from "@/core/db/schema";
@@ -39,6 +40,7 @@ import type { TreasuryService } from "./treasury";
 export const DISPUTABLE = ["SUBMITTED", "CHALLENGE_WINDOW", "REJECTED"] as const;
 
 type DisputeRow = typeof disputes.$inferSelect;
+type Resolution = { releaseToWorkerMinor: number; refundToPayerMinor: number; faultClass: FaultClass; resolvedBy: "both_parties" | "admin" };
 type ProposalRow = typeof disputeProposals.$inferSelect;
 
 export interface DisputeView {
@@ -88,6 +90,12 @@ export class DisputeService {
     if (job.payerId === userId) return { job, side: "payer" };
     if (job.workerId === userId) return { job, side: "worker" };
     throw new JobError("FORBIDDEN", "Only the payer or the worker can take part in this dispute");
+  }
+
+  /** Locks the dispute and checks its status inside the transaction that will change it. */
+  private async lockInStatus(tx: Tx, disputeId: string, status: DisputeRow["status"], message: string): Promise<void> {
+    const [d] = await tx.select().from(disputes).where(eq(disputes.id, disputeId)).for("update");
+    if (d.status !== status) throw new JobError("INVALID_STATE", message);
   }
 
   /** Opening a dispute freezes the milestone: any waiting payout is cancelled before it fires. */
@@ -279,6 +287,7 @@ export class DisputeService {
     const now = this.clock.now();
     const proposalId = newId("dpr");
     await this.db.transaction(async (tx) => {
+      await this.lockInStatus(tx, disputeId, "EVIDENCE_WINDOW", "The arbiter has already answered this dispute");
       if (!proposal) {
         assertTransition("DISPUTE", "EVIDENCE_WINDOW", "ESCALATED");
         await tx.update(disputes).set({ status: "ESCALATED", updatedAt: now }).where(eq(disputes.id, disputeId));
@@ -338,6 +347,7 @@ export class DisputeService {
     const response = args.accept ? "accept" : "reject";
     const now = this.clock.now();
     const outcome = await this.db.transaction(async (tx): Promise<"waiting" | "accepted" | "escalated"> => {
+      await this.lockInStatus(tx, d.dispute.id, "AI_PROPOSED", "There is no proposal waiting for a response");
       const [p] = await tx.select().from(disputeProposals).where(eq(disputeProposals.id, d.proposal!.id)).for("update");
       const patch = side === "payer" ? { payerResponse: response as "accept" | "reject" } : { workerResponse: response as "accept" | "reject" };
       await tx.update(disputeProposals).set({ ...patch, updatedAt: now }).where(eq(disputeProposals.id, p.id));
@@ -351,17 +361,16 @@ export class DisputeService {
       }
       if (payer === "accept" && worker === "accept") {
         assertTransition("DISPUTE", "AI_PROPOSED", "ACCEPTED_BOTH");
-        await tx.update(disputes).set({ status: "ACCEPTED_BOTH", updatedAt: now }).where(eq(disputes.id, d.dispute.id));
+        const p = DisputeProposal.parse(d.proposal!.proposalJson);
+        const resolution: Resolution = { releaseToWorkerMinor: p.proposal.releaseToWorkerMinor, refundToPayerMinor: d.disputedAmountMinor - p.proposal.releaseToWorkerMinor, faultClass: p.liability.faultClass, resolvedBy: "both_parties" };
+        await tx.update(disputes).set({ status: "ACCEPTED_BOTH", resolutionJson: resolution, updatedAt: now }).where(eq(disputes.id, d.dispute.id));
         return "accepted";
       }
       return "waiting";
     });
     this.events.publish(`job:${job.id}`, `dispute.${side}_${response}`, `${side === "payer" ? "Payer" : "Worker"} ${args.accept ? "accepted" : "rejected"} the arbiter's proposal`);
     if (outcome === "escalated") this.events.publish(`job:${job.id}`, "dispute.escalated", "A side rejected the proposal; an admin will decide.");
-    if (outcome === "accepted") {
-      const p = DisputeProposal.parse(d.proposal.proposalJson);
-      await this.execute(d.dispute.id, p.proposal.releaseToWorkerMinor, p.liability.faultClass, "both_parties");
-    }
+    if (outcome === "accepted") await this.execute(d.dispute.id);
   }
 
   /** Admin decides an escalated dispute (attested; the admin's identity and reason are on the chain). */
@@ -370,46 +379,75 @@ export class DisputeService {
     if (!d || d.dispute.status !== "ESCALATED") throw new JobError("INVALID_STATE", "Only escalated disputes can be resolved by an admin");
     if (args.releaseToWorkerMinor < 0 || args.releaseToWorkerMinor > d.disputedAmountMinor) throw new JobError("INVALID_SPEC", "Release must be between zero and the disputed amount");
     const [ms] = await this.db.select().from(milestones).where(eq(milestones.id, d.dispute.milestoneId));
+    const resolution: Resolution = { releaseToWorkerMinor: args.releaseToWorkerMinor, refundToPayerMinor: d.disputedAmountMinor - args.releaseToWorkerMinor, faultClass: args.faultClass, resolvedBy: "admin" };
     await this.db.transaction(async (tx) => {
+      await this.lockInStatus(tx, d.dispute.id, "ESCALATED", "Only escalated disputes can be resolved by an admin");
       assertTransition("DISPUTE", "ESCALATED", "ADMIN_RESOLVED");
-      await tx.update(disputes).set({ status: "ADMIN_RESOLVED", updatedAt: this.clock.now() }).where(eq(disputes.id, d.dispute.id));
+      await tx.update(disputes).set({ status: "ADMIN_RESOLVED", resolutionJson: resolution, updatedAt: this.clock.now() }).where(eq(disputes.id, d.dispute.id));
       await this.attestations.append(
         { jobId: ms.jobId, type: "dispute", subjectId: d.dispute.id, payload: { event: "admin_resolved", adminId: args.adminId, releaseToWorkerMinor: args.releaseToWorkerMinor, faultClass: args.faultClass, note: args.note } },
         tx,
       );
       await this.audit.append({ actor: `admin:${args.adminId}`, action: "dispute.admin_resolved", entityType: "dispute", entityId: d.dispute.id, payload: { releaseToWorkerMinor: args.releaseToWorkerMinor, faultClass: args.faultClass } }, tx);
     });
-    await this.execute(d.dispute.id, args.releaseToWorkerMinor, args.faultClass, "admin");
+    await this.execute(d.dispute.id);
   }
 
-  /** Gate G4, then Treasury: payout for the worker's share and refund (plus unearned fee) for the payer's. */
-  private async execute(disputeId: string, releaseToWorkerMinor: number, faultClass: FaultClass, resolvedBy: "both_parties" | "admin"): Promise<void> {
+  /** Admin finishes a settlement that was decided but interrupted (PayPal failure or a crash). The decision cannot change. */
+  async finishSettlement(args: { disputeId: string; adminId: string }): Promise<void> {
+    const d = await this.get(args.disputeId);
+    if (!d) throw new JobError("NOT_FOUND", "Dispute not found");
+    if (!["ACCEPTED_BOTH", "ADMIN_RESOLVED"].includes(d.dispute.status) || !d.dispute.resolutionJson) throw new JobError("INVALID_STATE", "This dispute has no unfinished settlement");
+    await this.audit.append({ actor: `admin:${args.adminId}`, action: "dispute.settlement_retried", entityType: "dispute", entityId: args.disputeId, payload: {} });
+    await this.execute(args.disputeId);
+  }
+
+  /**
+   * Gate G4, then Treasury: payout for the worker's share and refund (plus unearned fee) for the payer's. Reads the split
+   * recorded when the dispute was claimed. Every step is keyed by the dispute, so running it again continues where it
+   * stopped and never pays or refunds twice.
+   */
+  private async execute(disputeId: string): Promise<void> {
     const d = (await this.get(disputeId))!;
+    const { releaseToWorkerMinor, faultClass, resolvedBy } = d.dispute.resolutionJson as Resolution;
     const [ms] = await this.db.select().from(milestones).where(eq(milestones.id, d.dispute.milestoneId));
     const [job] = await this.db.select().from(jobs).where(eq(jobs.id, ms.jobId));
     const disputed = d.disputedAmountMinor;
     const feeShare = await this.treasury.feeShare(job.id, ms.seq);
     const nonRefundableFeeMinor = await this.treasury.nonRefundableFeeShare(job.id, ms.seq);
     const { refundToPayerMinor, releaseFeeMinor: releaseFee } = disputeSettlementSplit({ disputedMinor: disputed, releaseToWorkerMinor, nonRefundableFeeMinor, feeShareMinor: feeShare });
-    const g4 = await this.guard.g4Settle({
-      disputeId,
-      jobId: job.id,
-      milestoneSeq: ms.seq,
-      disputedAmountMinor: disputed,
-      releaseToWorkerMinor,
-      refundToPayerMinor,
-      escrowMinor: await this.ledger.balance(escrowCode(job.id)),
-      resolvedBy,
-    });
-    if (g4.result !== "allow") {
-      this.events.publish(`job:${job.id}`, "dispute.blocked", g4.message);
-      throw new JobError("FORBIDDEN", g4.message);
+    const releaseId = `rel_${disputeId.slice(disputeId.indexOf("_") + 1)}`; // one per dispute, whoever runs this first
+    const findRelease = async () => (await this.db.select().from(releases).where(eq(releases.id, releaseId)))[0];
+    const [refunded] = await this.db.select({ id: refunds.id }).from(refunds).where(eq(refunds.disputeId, disputeId)).limit(1);
+    // Both rows exist only after G4 allowed this same split, and by then the escrow it checked may have been paid out.
+    if (!refunded && !(await findRelease())) {
+      const g4 = await this.guard.g4Settle({
+        disputeId,
+        jobId: job.id,
+        milestoneSeq: ms.seq,
+        disputedAmountMinor: disputed,
+        releaseToWorkerMinor,
+        refundToPayerMinor,
+        escrowMinor: await this.ledger.balance(escrowCode(job.id)),
+        resolvedBy,
+      });
+      if (g4.result !== "allow") {
+        this.events.publish(`job:${job.id}`, "dispute.blocked", g4.message);
+        throw new JobError("FORBIDDEN", g4.message);
+      }
     }
 
+    let payoutFailed = false;
     if (releaseToWorkerMinor > 0) {
-      const releaseId = newId("rel");
-      await this.db.insert(releases).values({ id: releaseId, milestoneId: ms.id, amountMinor: releaseToWorkerMinor, feeMinor: releaseFee, decisionSource: "dispute", status: "CREATED" });
-      await this.treasury.executeRelease(releaseId, `dispute:${disputeId}`);
+      await this.db
+        .insert(releases)
+        .values({ id: releaseId, milestoneId: ms.id, amountMinor: releaseToWorkerMinor, feeMinor: releaseFee, decisionSource: "dispute", status: "CREATED" })
+        .onConflictDoNothing({ target: releases.id });
+      const rel = await findRelease();
+      if (rel.status === "CANCELLED") throw new JobError("INVALID_STATE", "The Mandate Guard blocked this payout; the settlement cannot continue");
+      // A payout that was already tried is retried or parked by Treasury (outbox, dead letters), never sent again from here.
+      if (rel.status === "CREATED") await this.treasury.executeRelease(releaseId, `dispute:${disputeId}`);
+      payoutFailed = (await findRelease()).status === "PAYOUT_FAILED";
     } else {
       await this.ledger.recordFeeRetained({ jobId: job.id, refType: "dispute", refId: disputeId, feeMinor: releaseFee });
     }
@@ -418,6 +456,7 @@ export class DisputeService {
     if (refundTotal > 0) {
       await this.treasury.refund({
         jobId: job.id,
+        key: `dispute:${disputeId}`,
         amountMinor: refundTotal,
         reason: `Dispute on milestone ${ms.seq}: ${formatMinor(refundToPayerMinor)} refunded`,
         actor: `dispute:${disputeId}`,
@@ -427,10 +466,12 @@ export class DisputeService {
 
     const policy = await this.policy.active();
     const now = this.clock.now();
-    await this.db.transaction(async (tx) => {
+    const settled = await this.db.transaction(async (tx) => {
       const [fresh] = await tx.select().from(milestones).where(eq(milestones.id, ms.id)).for("update");
+      const [current] = await tx.select().from(disputes).where(eq(disputes.id, disputeId)).for("update");
+      if (current.status === "EXECUTED") return false; // another request finished it first
       if (canTransition("MILESTONE", fresh.status, "RESOLVED")) await tx.update(milestones).set({ status: "RESOLVED", updatedAt: now }).where(eq(milestones.id, ms.id));
-      assertTransition("DISPUTE", d.dispute.status === "ADMIN_RESOLVED" ? "ADMIN_RESOLVED" : "ACCEPTED_BOTH", "EXECUTED");
+      assertTransition("DISPUTE", current.status, "EXECUTED");
       await tx
         .update(disputes)
         .set({ status: "EXECUTED", resolutionJson: { releaseToWorkerMinor, refundToPayerMinor, faultClass, resolvedBy }, updatedAt: now })
@@ -462,11 +503,15 @@ export class DisputeService {
         { jobId: job.id, type: "settlement", subjectId: disputeId, payload: { event: "dispute_settled", milestoneSeq: ms.seq, releaseToWorkerMinor, refundToPayerMinor, feeRefundedMinor: feeShare - releaseFee, faultClass, resolvedBy } },
         tx,
       );
+      return true;
     });
+    if (!settled) return;
     this.events.publish(
       `job:${job.id}`,
       "dispute.executed",
-      `Dispute settled: ${formatMinor(releaseToWorkerMinor)} paid to the worker and ${formatMinor(refundToPayerMinor)} refunded to the payer through PayPal.`,
+      payoutFailed
+        ? `Dispute settled: ${formatMinor(refundToPayerMinor)} refunded to the payer. The worker's ${formatMinor(releaseToWorkerMinor)} payout did not go through and still has to be made.`
+        : `Dispute settled: ${formatMinor(releaseToWorkerMinor)} paid to the worker and ${formatMinor(refundToPayerMinor)} refunded to the payer through PayPal.`,
     );
   }
 

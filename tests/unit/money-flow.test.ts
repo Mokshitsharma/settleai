@@ -130,9 +130,9 @@ describe("treasury (T102)", () => {
 
   it("refunds from escrow and refuses to refund more than remains", async () => {
     const job = await fundedJob();
-    await c.treasury.refund({ jobId: job.id, amountMinor: 2000, reason: "Partial cancel", actor: "admin:usr_meera" });
+    await c.treasury.refund({ jobId: job.id, key: "test:1", amountMinor: 2000, reason: "Partial cancel", actor: "admin:usr_meera" });
     expect(await c.ledger.balance(escrowCode(job.id))).toBe(8200);
-    await expect(c.treasury.refund({ jobId: job.id, amountMinor: 9000, reason: "x", actor: "admin" })).rejects.toMatchObject({
+    await expect(c.treasury.refund({ jobId: job.id, key: "test:2", amountMinor: 9000, reason: "x", actor: "admin" })).rejects.toMatchObject({
       code: "INSUFFICIENT_ESCROW",
     });
   });

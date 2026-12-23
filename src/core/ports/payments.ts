@@ -66,7 +66,7 @@ export interface PayoutResult {
 }
 
 export interface RefundInput {
-  requestId: string; // ref_{refundId}
+  requestId: string; // ref_{what the refund is for}, e.g. ref_dispute:{disputeId}
   captureId: string;
   amountMinor: number;
   currency: "USD";

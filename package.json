@@ -27,6 +27,7 @@
     "procurebot": "tsx scripts/procurebot.ts",
     "mcp": "tsx src/mcp/server.ts",
     "reconcile": "tsx scripts/reconcile.ts",
+    "refund:resolve": "tsx scripts/resolve-refund.ts",
     "paypal:probe": "tsx scripts/paypal-sandbox-probe.ts",
     "ai:check": "tsx scripts/ai-live-check.ts",
     "live:flow": "tsx scripts/live-flow.ts",

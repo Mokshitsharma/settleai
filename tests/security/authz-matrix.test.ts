@@ -55,6 +55,7 @@ const MATRIX: Record<string, Caller[] | "public" | "skip"> = {
   "POST dev/simulate-webhook": ["admin"],
   "GET dispute-evidence/[id]/image": ANY_USER,
   "POST disputes/[id]/evidence": ["payer", "worker"],
+  "POST disputes/[id]/finish": ["admin"],
   "POST disputes/[id]/propose": ["payer", "worker"],
   "POST disputes/[id]/resolve": ["admin"],
   "POST disputes/[id]/respond": ["payer", "worker"],

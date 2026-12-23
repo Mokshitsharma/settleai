@@ -18,7 +18,7 @@ Full spec: `docs/SPEC.md` (source of truth). Progress: `docs/STATUS.md`. Re-read
 - Integers in minor units (cents) only. Never floats. Use `src/core/money.ts` and its single formatter.
 - Every write path is idempotent. Every money movement is one balanced ledger transaction (`LedgerService.post`, unique idempotency key).
 - ESCROW:<jobId> never goes negative; releases + refunds never exceed funded amount.
-- Every PayPal create call sends a deterministic PayPal-Request-Id: `fund_{jobId}_{attempt}`, `rel_{releaseId}`, `ref_{refundId}`.
+- Every PayPal create call sends a deterministic PayPal-Request-Id: `fund_{jobId}_{attempt}`, `rel_{releaseId}`, `ref_{key}` where the key names what the refund is for (`dispute:{id}`, `milestone_cancel:{id}`). Separate partial refunds need separate keys.
 - PayPal webhooks are the source of truth for funding. Verify signatures; dedupe on `paypal_event_id`; handlers are state-machine safe for out-of-order delivery.
 - PayPal has no native escrow here: funds are captured to the platform account (Orders v2) and released via Payouts; refunds via captures/{id}/refund.
 

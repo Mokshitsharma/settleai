@@ -11,7 +11,7 @@ import { DisputePanel, OpenDispute, type DisputeProps } from "@/components/dispu
 import { ProofChainView } from "@/components/proof-chain";
 import type { DisputeProposal } from "@/core/contracts";
 import { AcceptButton, FundPanel } from "@/components/job-actions";
-import { AdminReview, ChallengeCountdown, PausedChoice, SubmitProofLink } from "@/components/milestone-actions";
+import { AdminReview, ChallengeCountdown, PausedChoice, SubmitProofLink, UnfinishedCancel } from "@/components/milestone-actions";
 import { MoneyStrip } from "@/components/money-strip";
 import { Hash, JobStatusPill, MilestoneStatusPill, Money, Panel, Pill } from "@/components/ui";
 
@@ -129,6 +129,7 @@ export default async function JobPage({ params, searchParams }: PageProps<"/jobs
                     {isWorker && (m.status === "ACTIVE" || m.status === "REJECTED") ? <SubmitProofLink milestoneId={m.id} resubmit={m.status === "REJECTED"} /> : null}
                     {user.role === "admin" && (m.status === "NEEDS_REVIEW" || m.status === "HELD") ? <AdminReview milestoneId={m.id} /> : null}
                     {isPayer && m.status === "PAUSED_MANDATE" ? <PausedChoice milestoneId={m.id} /> : null}
+                    {isPayer && m.status === "CANCELLING" ? <UnfinishedCancel milestoneId={m.id} /> : null}
                     {(disputesByMilestone[m.id] ?? []).map((dp) => (
                       <DisputePanel key={dp.id} d={dp} viewer={viewer} />
                     ))}

@@ -3,14 +3,14 @@
 // due rows with FOR UPDATE SKIP LOCKED (safe with several app instances), runs the topic handler outside the
 // claim transaction, and on failure reschedules with exponential backoff + full jitter. After maxAttempts the
 // row is marked dead and copied to dead_letters for a person to inspect. Handlers must be idempotent.
-import { and, asc, eq, lte, sql } from "drizzle-orm";
+import { and, asc, eq, isNull, lte, sql } from "drizzle-orm";
 import type { Db, DbOrTx } from "@/core/db/client";
 import { deadLetters, outboxEvents } from "@/core/db/schema";
 import { newId } from "@/core/ids";
 import type { ClockPort } from "@/core/ports/clock";
 import { backoffDelayMs, type BackoffOptions } from "@/core/reliability/backoff";
 
-export type OutboxTopic = "webhook.redispatch" | "payout.retry" | "payout.ambiguous";
+export type OutboxTopic = "webhook.redispatch" | "payout.retry" | "payout.ambiguous" | "refund.ambiguous";
 export type OutboxHandler = (payload: Record<string, unknown>) => Promise<void>;
 
 export interface OutboxOptions extends BackoffOptions {
@@ -72,6 +72,12 @@ export class OutboxService {
       .returning({ id: outboxEvents.id });
     if (inserted.length === 0) return;
     await tx.insert(deadLetters).values({ id: newId("dlq"), outboxId: id, topic: e.topic, payload: e.payload, attempts: 0, lastError: e.error });
+  }
+
+  /** Marks a dead letter as dealt with, once the work it was parked for is known to be done. */
+  async resolveDeadLetter(tx: DbOrTx, dedupeKey: string): Promise<void> {
+    const [row] = await tx.select({ id: outboxEvents.id }).from(outboxEvents).where(eq(outboxEvents.dedupeKey, dedupeKey));
+    if (row) await tx.update(deadLetters).set({ resolvedAt: this.clock.now() }).where(and(eq(deadLetters.outboxId, row.id), isNull(deadLetters.resolvedAt)));
   }
 
   /** Processes up to `limit` due events. Re-entrant calls in the same process are skipped. */

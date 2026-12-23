@@ -1,7 +1,7 @@
 // Release orchestration (spec §8.5, §10, T207): challenge windows, human approvals and rejections,
 // and the mandate-revocation pause. Money still only moves through TreasuryService, behind gate G3.
 import { and, desc, eq, inArray, lte } from "drizzle-orm";
-import type { Db } from "@/core/db/client";
+import type { Db, Tx } from "@/core/db/client";
 import { approvals, jobs, milestones, releases, riskAssessments } from "@/core/db/schema";
 import type { EventHub } from "@/core/events/hub";
 import { newId } from "@/core/ids";
@@ -13,7 +13,7 @@ import type { AuditService } from "./audit";
 import { JobError } from "./jobs";
 import type { PolicyService } from "./policy";
 import type { ReputationService } from "./reputation";
-import { TreasuryError, type TreasuryService } from "./treasury";
+import { IN_FLIGHT_MS, TreasuryError, type TreasuryService } from "./treasury";
 
 const PAUSABLE = ["APPROVED_AUTO", "CHALLENGE_WINDOW", "APPROVED_ADMIN"] as const;
 
@@ -41,10 +41,35 @@ export class ReleaseService {
         .from(releases)
         .where(and(eq(releases.status, "WAITING_WINDOW"), lte(releases.challengeEndsAt, this.clock.now())));
       for (const r of due) await this.executeAfterWindow(r.id).catch((err) => console.error("release failed", r.id, err));
-      return due.length;
+      const stranded = await this.claimStranded();
+      for (const s of stranded) await this.pay(s.releaseId, s.ms, "system:release_timer").catch((err) => console.error("release failed", s.releaseId, err));
+      return due.length + stranded.length;
     } finally {
       this.ticking = false;
     }
+  }
+
+  /**
+   * Releases that were claimed (milestone RELEASING) but never handed to Treasury: the process stopped in between, or the
+   * kill switch was on. PayPal has not been asked yet, so continuing is safe. Each is tried at most once a minute.
+   */
+  private async claimStranded() {
+    const stale = new Date(this.clock.now().getTime() - IN_FLIGHT_MS);
+    const rows = await this.db
+      .select({ releaseId: releases.id, milestoneId: milestones.id })
+      .from(releases)
+      .innerJoin(milestones, eq(milestones.id, releases.milestoneId))
+      .where(and(inArray(releases.status, ["CREATED", "WAITING_WINDOW"]), eq(milestones.status, "RELEASING"), lte(milestones.updatedAt, stale)));
+    const claimed: { releaseId: string; ms: typeof milestones.$inferSelect }[] = [];
+    for (const r of rows) {
+      const [ms] = await this.db
+        .update(milestones)
+        .set({ updatedAt: this.clock.now() })
+        .where(and(eq(milestones.id, r.milestoneId), eq(milestones.status, "RELEASING"), lte(milestones.updatedAt, stale)))
+        .returning();
+      if (ms) claimed.push({ releaseId: r.releaseId, ms });
+    }
+    return claimed;
   }
 
   private async executeAfterWindow(releaseId: string): Promise<void> {
@@ -80,8 +105,11 @@ export class ReleaseService {
     }
   }
 
-  private async requireReviewable(milestoneId: string) {
-    const [ms] = await this.db.select().from(milestones).where(eq(milestones.id, milestoneId));
+  /** Pass `tx` to lock the row: the status can only be trusted while the transaction that changes it holds the lock. */
+  private async requireReviewable(milestoneId: string, tx?: Tx) {
+    const [ms] = tx
+      ? await tx.select().from(milestones).where(eq(milestones.id, milestoneId)).for("update")
+      : await this.db.select().from(milestones).where(eq(milestones.id, milestoneId));
     if (!ms) throw new JobError("NOT_FOUND", "Milestone not found");
     if (ms.status !== "NEEDS_REVIEW" && ms.status !== "HELD") throw new JobError("INVALID_STATE", `Milestone is ${ms.status}, not waiting for review`);
     return ms;
@@ -93,6 +121,7 @@ export class ReleaseService {
     const feeMinor = await this.treasury.feeShare(ms.jobId, ms.seq);
     const releaseId = newId("rel");
     await this.db.transaction(async (tx) => {
+      const ms = await this.requireReviewable(args.milestoneId, tx);
       assertTransition("MILESTONE", ms.status, "APPROVED_ADMIN");
       await tx.insert(approvals).values({ id: newId("apr"), entityType: "milestone", entityId: ms.id, requestedBy: "system:risk_engine", decidedBy: args.adminId, decision: "approve", note: args.note });
       await tx.insert(releases).values({ id: releaseId, milestoneId: ms.id, amountMinor: ms.amountMinor - ms.releasedMinor, feeMinor, decisionSource: "admin", status: "CREATED" });
@@ -117,6 +146,7 @@ export class ReleaseService {
     const policy = await this.policy.active();
     let trust: number | null = null;
     await this.db.transaction(async (tx) => {
+      const ms = await this.requireReviewable(args.milestoneId, tx);
       assertTransition("MILESTONE", ms.status, "REJECTED");
       await tx.update(milestones).set({ status: "REJECTED", updatedAt: this.clock.now() }).where(eq(milestones.id, ms.id));
       await tx.insert(approvals).values({ id: newId("apr"), entityType: "milestone", entityId: ms.id, requestedBy: "system:risk_engine", decidedBy: args.adminId, decision: "reject", note: args.reason });
@@ -143,21 +173,27 @@ export class ReleaseService {
       .from(milestones)
       .innerJoin(jobs, eq(jobs.id, milestones.jobId))
       .where(and(eq(jobs.intentMandateId, intentMandateId), inArray(milestones.status, [...PAUSABLE])));
+    let paused = 0;
     for (const { ms } of affected) {
-      await this.db.transaction(async (tx) => {
+      const done = await this.db.transaction(async (tx) => {
+        const [fresh] = await tx.select().from(milestones).where(eq(milestones.id, ms.id)).for("update");
+        if (!(PAUSABLE as readonly string[]).includes(fresh.status)) return false; // already paying out: gate G3 decides
         await tx.update(milestones).set({ status: "PAUSED_MANDATE", updatedAt: this.clock.now() }).where(eq(milestones.id, ms.id));
         await tx
           .update(releases)
           .set({ status: "CANCELLED", updatedAt: this.clock.now() })
           .where(and(eq(releases.milestoneId, ms.id), inArray(releases.status, ["CREATED", "WAITING_WINDOW"])));
         await this.attestations.append(
-          { jobId: ms.jobId, type: "revocation", subjectId: intentMandateId, payload: { milestoneSeq: ms.seq, previous: ms.status, reason } },
+          { jobId: ms.jobId, type: "revocation", subjectId: intentMandateId, payload: { milestoneSeq: ms.seq, previous: fresh.status, reason } },
           tx,
         );
+        return true;
       });
+      if (!done) continue;
+      paused++;
       this.events.publish(`job:${ms.jobId}`, "release.paused", `Mandate revoked: payout for milestone ${ms.seq} is paused. ${formatMinor(ms.amountMinor)} stays held for this job until the payer decides.`);
     }
-    return affected.length;
+    return paused;
   }
 
   /** Payer approves completion in person after a pause: attested, then G3 re-runs with a payer decision. */
@@ -170,7 +206,9 @@ export class ReleaseService {
     const feeMinor = await this.treasury.feeShare(job.id, ms.seq);
     const releaseId = newId("rel");
     await this.db.transaction(async (tx) => {
-      assertTransition("MILESTONE", ms.status, "RELEASING");
+      const [fresh] = await tx.select().from(milestones).where(eq(milestones.id, ms.id)).for("update");
+      if (fresh.status !== "PAUSED_MANDATE") throw new JobError("INVALID_STATE", "Milestone is not paused");
+      assertTransition("MILESTONE", fresh.status, "RELEASING");
       await tx.update(milestones).set({ status: "RELEASING", updatedAt: this.clock.now() }).where(eq(milestones.id, ms.id));
       await tx.insert(releases).values({ id: releaseId, milestoneId: ms.id, amountMinor: ms.amountMinor - ms.releasedMinor, feeMinor, decisionSource: "payer", status: "CREATED" });
       await tx.insert(approvals).values({ id: newId("apr"), entityType: "release", entityId: releaseId, requestedBy: "system:mandate_guard", decidedBy: args.payerId, decision: "approve", note: "Payer approved completion after the mandate was revoked" });
@@ -182,20 +220,31 @@ export class ReleaseService {
     await this.pay(releaseId, ms, `user:${args.payerId}`);
   }
 
-  /** Payer cancels a paused milestone: its amount and fee share go back through a PayPal refund. */
+  /**
+   * Payer cancels a paused milestone: its amount and fee share go back through a PayPal refund. The milestone is claimed
+   * (CANCELLING) before any money moves. If the refund fails or the process stops, calling this again finishes it.
+   */
   async cancelPaused(args: { milestoneId: string; payerId: string }): Promise<void> {
     const [ms] = await this.db.select().from(milestones).where(eq(milestones.id, args.milestoneId));
     const [job] = ms ? await this.db.select().from(jobs).where(eq(jobs.id, ms.jobId)) : [];
     if (!ms || !job) throw new JobError("NOT_FOUND", "Milestone not found");
     if (job.payerId !== args.payerId) throw new JobError("FORBIDDEN", "Only the payer can cancel this milestone");
-    if (ms.status !== "PAUSED_MANDATE") throw new JobError("INVALID_STATE", "Milestone is not paused");
+    await this.db.transaction(async (tx) => {
+      const [fresh] = await tx.select().from(milestones).where(eq(milestones.id, ms.id)).for("update");
+      if (fresh.status === "CANCELLING") return;
+      if (fresh.status !== "PAUSED_MANDATE") throw new JobError("INVALID_STATE", "Milestone is not paused");
+      assertTransition("MILESTONE", fresh.status, "CANCELLING");
+      await tx.update(milestones).set({ status: "CANCELLING", updatedAt: this.clock.now() }).where(eq(milestones.id, ms.id));
+    });
     // The margin goes back with the work; PayPal's non-refundable costs stay earned, so cancelling never loses money.
     const kept = await this.treasury.nonRefundableFeeShare(job.id, ms.seq);
     const amount = ms.amountMinor - ms.releasedMinor + (await this.treasury.feeShare(job.id, ms.seq)) - kept;
     await this.treasury.retainFee({ jobId: job.id, refType: "milestone_cancel", refId: ms.id, feeMinor: kept });
-    await this.treasury.refund({ jobId: job.id, amountMinor: amount, reason: `Milestone ${ms.seq} cancelled after the agent's mandate was revoked`, actor: `user:${args.payerId}` });
+    await this.treasury.refund({ jobId: job.id, key: `milestone_cancel:${ms.id}`, amountMinor: amount, reason: `Milestone ${ms.seq} cancelled after the agent's mandate was revoked`, actor: `user:${args.payerId}` });
     await this.db.transaction(async (tx) => {
-      assertTransition("MILESTONE", ms.status, "CANCELLED");
+      const [fresh] = await tx.select().from(milestones).where(eq(milestones.id, ms.id)).for("update");
+      if (fresh.status === "CANCELLED") return; // a second request finished it first
+      assertTransition("MILESTONE", fresh.status, "CANCELLED");
       await tx.update(milestones).set({ status: "CANCELLED", updatedAt: this.clock.now() }).where(eq(milestones.id, ms.id));
       await this.attestations.append({ jobId: job.id, type: "decision", subjectId: ms.id, payload: { milestoneSeq: ms.seq, decision: "CANCELLED_BY_PAYER", refundedMinor: amount } }, tx);
     });

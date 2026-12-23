@@ -104,6 +104,20 @@ export function PausedChoice({ milestoneId }: { milestoneId: string }) {
   );
 }
 
+/** The refund was started but PayPal has not confirmed it (a timeout, or the server stopped). Repeating it is safe. */
+export function UnfinishedCancel({ milestoneId }: { milestoneId: string }) {
+  const { busy, error, run } = useAction();
+  return (
+    <div className="mt-3 rounded-md bg-hold-wash p-3 text-sm">
+      <p>Your refund was started, but PayPal has not confirmed it yet. If this does not change within a minute, finish it here. You will not be refunded twice.</p>
+      <Button variant="secondary" className="mt-2" disabled={busy} onClick={() => run(() => api(`/api/milestones/${milestoneId}/cancel`, { method: "POST" }))}>
+        Finish the refund
+      </Button>
+      {error ? <p role="alert" className="mt-2 text-deny">{error}</p> : null}
+    </div>
+  );
+}
+
 export function SubmitProofLink({ milestoneId, resubmit }: { milestoneId: string; resubmit: boolean }) {
   return (
     <Link href={`/worker/submit/${milestoneId}`} className="mt-3 inline-flex rounded-md bg-signal px-4 py-2 text-sm font-semibold text-white hover:bg-signal-ink">

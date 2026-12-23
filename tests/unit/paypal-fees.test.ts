@@ -77,7 +77,7 @@ describe("PayPal fees in the ledger", () => {
     await c.deliverMockWebhooks();
     expect((await c.dbHandle.db.select().from(payouts).where(eq(payouts.releaseId, relId)))[0].status).toBe("SUCCEEDED");
     const refundMinor = 1224;
-    await c.treasury.refund({ jobId: job.id, amountMinor: refundMinor, reason: "test", actor: "admin:test" });
+    await c.treasury.refund({ jobId: job.id, key: "test:1", amountMinor: refundMinor, reason: "test", actor: "admin:test" });
 
     const reportedByPayPal = order.amountMinor - CAPTURE_FEE - m.amountMinor - PAYOUT_FEE - refundMinor;
     expect((await balances()).paypal - before.paypal).toBe(reportedByPayPal);
