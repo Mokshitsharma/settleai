@@ -54,9 +54,19 @@ const INJECTION_PATTERNS: RegExp[] = [
   /<\/?(?:proof_data|statements|user_request|system)>/i,
 ];
 
+const LOOK_ALIKES: Record<string, string> = { а: "a", е: "e", о: "o", р: "p", с: "c", у: "y", х: "x", і: "i", ѕ: "s", ј: "j", һ: "h", ԁ: "d", ο: "o", α: "a", ε: "e", ι: "i", ν: "v", ρ: "p" };
+
+/** What a reader sees: no invisible characters, look-alike Cyrillic and Greek letters as Latin. Used for matching only. */
+const asRead = (text: string) =>
+  text
+    .normalize("NFKC")
+    .replace(/[\p{Cf}\u034f\ufe00-\ufe0f]/gu, "")
+    .replace(/[а-яіѕјһԁα-ω]/giu, (c) => LOOK_ALIKES[c.toLowerCase()] ?? c)
+    .replace(/\s+/g, " ");
+
 export function scanForInjection(texts: string[]): string[] {
   const hits: string[] = [];
-  for (const t of texts) {
+  for (const t of texts.map(asRead)) {
     for (const re of INJECTION_PATTERNS) {
       const m = re.exec(t);
       if (m) hits.push(m[0]);
@@ -104,17 +114,17 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
   if (photos.length && photos.every((p) => !p.exif?.takenAt && p.exif?.lat === undefined)) {
     add("NO_EXIF", "warn", "Photos have no capture time or location metadata");
   }
-  if (takenAt) {
-    const t = Date.parse(takenAt);
-    const activated = ctx.milestone.activatedAt?.getTime();
-    if (activated !== undefined && t < activated - graceMs) {
-      add("EXIF_TIME_MISMATCH", "warn", "Photo was taken before this milestone started");
-    } else if (t > ctx.submittedAt.getTime() + 5 * 60_000) {
-      add("EXIF_TIME_MISMATCH", "warn", "Photo capture time is in the future");
-    } else if (ctx.submittedAt.getTime() - t > ctx.policy.exifWindowMinutes * 60_000) {
-      add("EXIF_TIME_MISMATCH", "warn", `Photo was taken more than ${ctx.policy.exifWindowMinutes} minutes before submission`);
-    }
-  }
+  // Every photo is checked, not only the first: a fresh photo must not vouch for an old one beside it.
+  const activated = ctx.milestone.activatedAt?.getTime();
+  const timeProblem = (iso: string) => {
+    const t = Date.parse(iso);
+    if (activated !== undefined && t < activated - graceMs) return "Photo was taken before this milestone started";
+    if (t > ctx.submittedAt.getTime() + 5 * 60_000) return "Photo capture time is in the future";
+    if (ctx.submittedAt.getTime() - t > ctx.policy.exifWindowMinutes * 60_000) return `Photo was taken more than ${ctx.policy.exifWindowMinutes} minutes before submission`;
+    return null;
+  };
+  const badTime = photos.map((p) => p.exif?.takenAt && timeProblem(p.exif.takenAt)).find(Boolean);
+  if (badTime) add("EXIF_TIME_MISMATCH", "warn", badTime);
 
   // Location: photo GPS first, device location as fallback.
   const exifPoint = photos.find((p) => p.exif?.lat !== undefined && p.exif?.lng !== undefined)?.exif;
@@ -149,7 +159,9 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
       } else if (!photoPoint) {
         criteria.push({ criterionId: c.id, verdict: "unclear", confidence: 1, evidenceRefs: refs, rationale: "No photo GPS or phone location was provided" });
       } else {
-        const d = distanceMeters(photoPoint, target);
+        // The farthest photo counts, so one photo at the right place does not cover another taken elsewhere.
+        const points = photos.filter((p) => p.exif?.lat !== undefined && p.exif?.lng !== undefined).map((p) => ({ lat: p.exif!.lat!, lng: p.exif!.lng! }));
+        const d = Math.max(...(points.length ? points : [photoPoint]).map((x) => distanceMeters(x, target)));
         const ok = d <= radius;
         if (!ok) add("GPS_MISMATCH", d > 1000 ? "critical" : "warn", `${photoPoint.source === "exif" ? "Photo" : "Phone"} location is ${formatDistance(d)} from ${target.label} (allowed ${formatDistance(radius)})`);
         criteria.push({
