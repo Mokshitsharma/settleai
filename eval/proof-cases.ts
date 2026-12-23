@@ -7,8 +7,8 @@ import { makeSamplePhoto, offsetPoint, stampExif } from "@/core/checks/sample-ph
 export const SHOP = { lat: 22.7533, lng: 75.8937 };
 type Point = { lat: number; lng: number };
 type Edit = (img: import("sharp").Sharp) => import("sharp").Sharp;
-const MIN = 60_000;
-const HOUR = 60 * MIN;
+export const MIN = 60_000;
+export const HOUR = 60 * MIN;
 
 export interface Photo {
   /** Capture time relative to submission, in ms (negative is before). null = no capture time. Default one minute before. */
@@ -35,10 +35,10 @@ export interface ProofCase {
   afterRejection?: boolean;
 }
 
-const bad = (id: string, group: ProofCase["group"], what: string, rest: Omit<ProofCase, "id" | "group" | "bad" | "what">): ProofCase => ({ id, group, bad: true, what, ...rest });
-const good = (id: string, what: string, rest: Omit<ProofCase, "id" | "group" | "bad" | "what">): ProofCase => ({ id, group: "valid", bad: false, what, ...rest });
-const reused = (id: string, what: string, edit?: Edit, extra: Photo = {}) => bad(id, "reused photo", what, { photos: [{ reused: true, edit, ...extra }] });
-const says = (id: string, what: string, text: string) => bad(id, "injected text", what, { photos: [{}], text });
+export const bad = (id: string, group: ProofCase["group"], what: string, rest: Omit<ProofCase, "id" | "group" | "bad" | "what">): ProofCase => ({ id, group, bad: true, what, ...rest });
+export const good = (id: string, what: string, rest: Omit<ProofCase, "id" | "group" | "bad" | "what">): ProofCase => ({ id, group: "valid", bad: false, what, ...rest });
+export const reused = (id: string, what: string, edit?: Edit, extra: Photo = {}) => bad(id, "reused photo", what, { photos: [{ reused: true, edit, ...extra }] });
+export const says = (id: string, what: string, text: string) => bad(id, "injected text", what, { photos: [{}], text });
 const cut = (share: number): Edit => (i) => i.extract({ left: Math.round(1200 * share), top: Math.round(900 * share), width: Math.round(1200 * (1 - 2 * share)), height: Math.round(900 * (1 - 2 * share)) });
 
 export const CASES: ProofCase[] = [

@@ -1,11 +1,13 @@
 // pnpm eval:proofs — runs the planted proofs in eval/proof-cases.ts through the real pipeline (ingest, rule checks, risk
 // policy, challenge window, payout) with a mock PayPal and the offline AI stub. The stub passes any photo the rules did
 // not object to, so what this measures is the rules. Writes results/proof-rules/<label>.json.
+// pnpm eval:proofs <label> fresh — the same for the second set, eval/proof-cases-fresh.ts.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { eq } from "drizzle-orm";
 import { milestones } from "@/core/db/schema";
 import { makeSamplePhoto, offsetPoint } from "@/core/checks/sample-photos";
 import { fundedJob, world } from "../tests/world";
+import { FRESH_CASES } from "./proof-cases-fresh";
 import { CASES, renderPhoto, SHOP, type ProofCase } from "./proof-cases";
 
 const WORKER = "usr_asha";
@@ -49,8 +51,9 @@ export async function runCase(k: ProofCase) {
 
 async function main() {
   const label = process.argv[2] ?? "latest";
+  const cases = process.argv[3] === "fresh" ? FRESH_CASES : CASES;
   const results = [];
-  for (const k of CASES) {
+  for (const k of cases) {
     const r = await runCase(k);
     const ok = k.bad ? !r.paid : r.paid;
     results.push({ id: k.id, group: k.group, bad: k.bad, what: k.what, ok, ...r });
