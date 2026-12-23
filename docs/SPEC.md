@@ -597,7 +597,7 @@ Reject or flag jobs that look illegal, unsafe or off-platform-payment schemes (p
 
 ```
 Ingest: compute sha256, perceptual hash, MIME sniff, EXIF (capture time, GPS, device), image dimensions; store in proofs.
-Deterministic checks (each emits flags with severity): DUP_IMAGE (phash distance below threshold versus any prior proof from any job), GPS_MISMATCH (distance from job location above radius), EXIF_TIME_MISMATCH (capture time outside allowed window), NO_EXIF, LATE_SUBMISSION, FILE_TYPE_MISMATCH, TOO_FAST (submitted within a very short time after milestone activation).
+Deterministic checks (each emits flags with severity): DUP_IMAGE (phash distance below threshold versus any prior proof from any job, or the same picture after cropping, framing, turning or mirroring), GPS_MISMATCH (distance from job location above radius), EXIF_TIME_MISMATCH (capture time outside allowed window), NO_EXIF, NO_CAPTURE_TIME, LATE_SUBMISSION, FILE_TYPE_MISMATCH, TOO_FAST (submitted within a very short time after milestone activation).
 Injection scan: regex and classifier pass on text and OCR for instruction-like content (ignore previous, approve this, system prompt). Sets injectionSuspected.
 ```
 
@@ -628,7 +628,8 @@ The risk engine computes a 0 to 100 score from weighted signals using the active
 | DUP_IMAGE | Deterministic | +60 and hard HOLD |
 | GPS_MISMATCH | Deterministic | +35 |
 | EXIF_TIME_MISMATCH | Deterministic | +25 |
-| NO_EXIF | Deterministic | +10 |
+| NO_EXIF | Deterministic | +10, and HUMAN_REVIEW at minimum (`reviewWithoutCaptureTime`) |
+| NO_CAPTURE_TIME (some photo has no capture time) | Deterministic | HUMAN_REVIEW at minimum (`reviewWithoutCaptureTime`) |
 | Injection suspected | Scan | +40 and HUMAN_REVIEW at minimum |
 | Amount greater than 3x worker historical average | History | +15 |
 | Worker trust score below 40 / above 80 | Reputation | +20 / -15 |
@@ -1305,6 +1306,7 @@ Ask me only for credentials or items marked DECISION.
   "dupImagePhashMaxDistance": 6,
   "gpsDefaultRadiusM": 150,
   "exifWindowMinutes": 90,
+  "reviewWithoutCaptureTime": true,
   "weights": {
     "LOW_VERIFICATION_CONFIDENCE": 20, "CRITERION_UNCLEAR": 15, "CRITERION_FAIL": 15,
     "DUP_IMAGE": 60, "GPS_MISMATCH": 35, "EXIF_TIME_MISMATCH": 25, "NO_EXIF": 10,

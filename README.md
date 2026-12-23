@@ -161,7 +161,29 @@ request was denied.[^injection]
 Full numbers: `results/runs/20261223-052746-settleai-eval/report.md` and `metrics.json`.
 <!-- RESULTS:END -->
 
-Plus 532 unit and integration tests (245 of them are one generated permission matrix: every endpoint tried as every
+**Payments on the real PayPal sandbox** (`pnpm sandbox:flows`, [plan and pass rules written first](eval/sandbox-flows.json),
+[every attempt](results/sandbox-flows)): on 23 December 2026 all 30 planned flows ran, 31 attempts, 30 passed. They cover payouts,
+splits, refunds, double clicks, lost answers and forged webhooks; PayPal's own records are compared with the ledger. The one
+failure was a real bug, a payout whose answer from PayPal was lost was never booked. It was fixed, and the flow then passed.
+
+**Planted bad proofs, rules only** (`pnpm eval:proofs`, [results](results/proof-rules)): generated proofs with labels written before
+scoring, and an AI stub that approves any photo the rules don't object to, so only the rules are measured.
+
+| Set | Rules | Bad proofs paid | Valid proofs wrongly held |
+|---|---|---|---|
+| First: 43 bad, 20 valid | before any fix | 14 | 2 |
+| | every photo checked, hidden characters read | 10 | 2 |
+| | final | 0 (the rules were designed on this set, so this proves little) | 0 |
+| **Second: 27 bad, 20 valid** | before the final change | 18 | 0 |
+| | **final, scored once** | **5** (19%, 95% CI 6-38%) | **0** |
+
+The second set was committed before the final rules were written, but by the same author, who knew the first set's misses. The final
+rules find a reused photo after it was cropped, framed, mirrored or turned, send photos without a capture time to a person, and
+recognise more wordings of orders to the AI, also in Hindi. Still paid: a reused photo tilted by 5 degrees or placed between
+grey bars, orders in Spanish or in Hindi written with Latin letters, and a message claiming that the proof was already checked. The
+price of the new rules: any real photo whose app removed the capture time now needs a person.
+
+Plus 551 unit and integration tests (245 of them are one generated permission matrix: every endpoint tried as every
 kind of caller), 13 Playwright browser tests (including a WCAG AA audit and a phone-sized run),
 failure drills (webhook storms, PayPal outage, LLM outage, database restart), and `pnpm demo:smoke`.
 

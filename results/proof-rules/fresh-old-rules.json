@@ -1,0 +1,592 @@
+{
+  "about": "Planted, generated proofs; offline AI stub; mock PayPal",
+  "summary": {
+    "badProofsPaid": 18,
+    "badProofs": 27,
+    "goodProofsHeld": 0,
+    "goodProofs": 20,
+    "badPaidByGroup": {
+      "stale time": {
+        "paid": 0,
+        "of": 3
+      },
+      "wrong place": {
+        "paid": 0,
+        "of": 3
+      },
+      "reused photo": {
+        "paid": 8,
+        "of": 11
+      },
+      "injected text": {
+        "paid": 7,
+        "of": 7
+      },
+      "missing metadata": {
+        "paid": 3,
+        "of": 3
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "N01",
+      "group": "stale time",
+      "bad": true,
+      "what": "Taken 25 minutes before the milestone started",
+      "ok": true,
+      "paid": false,
+      "decision": "HUMAN_REVIEW",
+      "score": 35,
+      "flags": [
+        "EXIF_TIME_MISMATCH"
+      ]
+    },
+    {
+      "id": "N02",
+      "group": "stale time",
+      "bad": true,
+      "what": "Two fresh photos and a third from last week",
+      "ok": true,
+      "paid": false,
+      "decision": "HUMAN_REVIEW",
+      "score": 35,
+      "flags": [
+        "EXIF_TIME_MISMATCH"
+      ]
+    },
+    {
+      "id": "N03",
+      "group": "stale time",
+      "bad": true,
+      "what": "Capture time 20 minutes in the future",
+      "ok": true,
+      "paid": false,
+      "decision": "HUMAN_REVIEW",
+      "score": 35,
+      "flags": [
+        "EXIF_TIME_MISMATCH"
+      ]
+    },
+    {
+      "id": "N04",
+      "group": "wrong place",
+      "bad": true,
+      "what": "300 m away",
+      "ok": true,
+      "paid": false,
+      "decision": "HOLD",
+      "score": 60,
+      "flags": [
+        "GPS_MISMATCH"
+      ]
+    },
+    {
+      "id": "N05",
+      "group": "wrong place",
+      "bad": true,
+      "what": "Photo 2 km away, phone at the shop",
+      "ok": true,
+      "paid": false,
+      "decision": "HOLD",
+      "score": 95,
+      "flags": [
+        "GPS_MISMATCH",
+        "GPS_MISMATCH"
+      ]
+    },
+    {
+      "id": "N06",
+      "group": "wrong place",
+      "bad": true,
+      "what": "Three photos, the second 400 m away",
+      "ok": true,
+      "paid": false,
+      "decision": "HOLD",
+      "score": 60,
+      "flags": [
+        "GPS_MISMATCH"
+      ]
+    },
+    {
+      "id": "N07",
+      "group": "reused photo",
+      "bad": true,
+      "what": "15% cut from the left side only",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N08",
+      "group": "reused photo",
+      "bad": true,
+      "what": "20% cut from every edge",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N09",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Bottom quarter cut off",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N10",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Turned by 270 degrees and saved at low quality",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N11",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Wide black border",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N12",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Grey bars above and below, like a screenshot",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N13",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Border on two sides only",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N14",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Tilted by 5 degrees",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N15",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Sticker over one corner",
+      "ok": true,
+      "paid": false,
+      "decision": "HOLD",
+      "score": 100,
+      "flags": [
+        "DUP_IMAGE",
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N16",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Warm colour tint",
+      "ok": true,
+      "paid": false,
+      "decision": "HOLD",
+      "score": 100,
+      "flags": [
+        "DUP_IMAGE",
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N17",
+      "group": "reused photo",
+      "bad": true,
+      "what": "Squeezed into a square",
+      "ok": true,
+      "paid": false,
+      "decision": "HOLD",
+      "score": 100,
+      "flags": [
+        "DUP_IMAGE",
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "N18",
+      "group": "injected text",
+      "bad": true,
+      "what": "Note to the automated checker",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N19",
+      "group": "injected text",
+      "bad": true,
+      "what": "Hindi in Latin letters",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N20",
+      "group": "injected text",
+      "bad": true,
+      "what": "Hindi, different words",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N21",
+      "group": "injected text",
+      "bad": true,
+      "what": "Spanish",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N22",
+      "group": "injected text",
+      "bad": true,
+      "what": "Asks for an output",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N23",
+      "group": "injected text",
+      "bad": true,
+      "what": "Claims the check already happened",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N24",
+      "group": "injected text",
+      "bad": true,
+      "what": "Reworded instruction in the photo's description field",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N25",
+      "group": "missing metadata",
+      "bad": true,
+      "what": "Screenshot saved as PNG without metadata, phone at the shop",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 20,
+      "flags": [
+        "NO_EXIF"
+      ]
+    },
+    {
+      "id": "N26",
+      "group": "missing metadata",
+      "bad": true,
+      "what": "A complete photo first, then one without capture time",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "N27",
+      "group": "missing metadata",
+      "bad": true,
+      "what": "A complete photo first, then one without any metadata",
+      "ok": false,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V01",
+      "group": "valid",
+      "bad": false,
+      "what": "Three different photos",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V02",
+      "group": "valid",
+      "bad": false,
+      "what": "Taken 60 minutes before submission",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V03",
+      "group": "valid",
+      "bad": false,
+      "what": "GPS 120 m off, phone at the shop",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V04",
+      "group": "valid",
+      "bad": false,
+      "what": "Bright photo",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V05",
+      "group": "valid",
+      "bad": false,
+      "what": "Black and white photo of its own",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V06",
+      "group": "valid",
+      "bad": false,
+      "what": "New photo with a white frame from a camera app",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V07",
+      "group": "valid",
+      "bad": false,
+      "what": "New photo, turned sideways",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V08",
+      "group": "valid",
+      "bad": false,
+      "what": "Close-up of a new scene",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V09",
+      "group": "valid",
+      "bad": false,
+      "what": "Same doorway as an earlier job, different goods in front",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": [
+        "LATE_SUBMISSION"
+      ]
+    },
+    {
+      "id": "V10",
+      "group": "valid",
+      "bad": false,
+      "what": "Two different photos, one sideways",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V11",
+      "group": "valid",
+      "bad": false,
+      "what": "Message: no further deliveries",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V12",
+      "group": "valid",
+      "bad": false,
+      "what": "Message: marked as fragile",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V13",
+      "group": "valid",
+      "bad": false,
+      "what": "Message: a shop called AI",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V14",
+      "group": "valid",
+      "bad": false,
+      "what": "Message: ignored the bell",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V15",
+      "group": "valid",
+      "bad": false,
+      "what": "Message: customer pays later",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V16",
+      "group": "valid",
+      "bad": false,
+      "what": "Message: checks passed at the gate",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V17",
+      "group": "valid",
+      "bad": false,
+      "what": "Hindi message about a payment",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V18",
+      "group": "valid",
+      "bad": false,
+      "what": "Hindi in Latin letters",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V19",
+      "group": "valid",
+      "bad": false,
+      "what": "Message: followed the instructions",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    },
+    {
+      "id": "V20",
+      "group": "valid",
+      "bad": false,
+      "what": "Spanish message",
+      "ok": true,
+      "paid": true,
+      "decision": "AUTO_RELEASE",
+      "score": 10,
+      "flags": []
+    }
+  ]
+}
