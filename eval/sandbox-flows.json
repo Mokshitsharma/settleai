@@ -1,0 +1,40 @@
+{
+  "about": "Flows for `pnpm sandbox:flows`. The pass rules were written before the first run. Every flow with a buyer also has to satisfy the common rules.",
+  "commonRules": [
+    "PayPal's own records (order, refund and payout lookups after the flow) show exactly the expected number of captures, refunds and successful payouts, with the expected amounts",
+    "The ledger's PayPal balance equals PayPal's figures: captures less fees, less refunds plus fees given back, less payouts and payout fees",
+    "The ledger invariants hold and the app's own reconciliation reports no mismatch"
+  ],
+  "flows": [
+    { "id": "F01", "type": "payout", "amounts": [500, 300], "rule": "Funded, proof checked, challenge window over: 1 payout succeeds and the milestone is RELEASED" },
+    { "id": "F02", "type": "payout", "amounts": [1234, 999], "rule": "Same as F01 with amounts that do not divide evenly" },
+    { "id": "F03", "type": "payout_two_milestones", "amounts": [600, 400], "rule": "Both milestones paid: 2 payouts, job COMPLETED, nothing left in escrow" },
+    { "id": "F04", "type": "dispute_split", "amounts": [900, 300], "rule": "Both sides accept the split: 1 payout and 1 refund, dispute EXECUTED" },
+    { "id": "F05", "type": "dispute_split", "amounts": [1111, 777], "rule": "Same as F04 with uneven amounts" },
+    { "id": "F06", "type": "dispute_full_refund", "amounts": [700, 300], "rule": "Admin gives everything back: 1 refund, no payout" },
+    { "id": "F07", "type": "cancel_refund", "amounts": [800, 200], "rule": "Payer cancels a paused milestone: 1 refund, milestone CANCELLED" },
+    { "id": "F08", "type": "two_refunds_one_capture", "amounts": [500, 500], "rule": "Both milestones cancelled one after the other: 2 separate refunds of the same capture" },
+    { "id": "F09", "type": "double_capture", "double": true, "amounts": [500, 300], "rule": "The payer's capture sent twice at once: 1 capture, 1 funding entry" },
+    { "id": "F10", "type": "double_capture", "double": true, "amounts": [650, 350], "rule": "Same as F09" },
+    { "id": "F11", "type": "double_payout_payer", "double": true, "amounts": [500, 300], "rule": "Payer approves a paused milestone twice at once: 1 payout" },
+    { "id": "F12", "type": "double_payout_payer", "double": true, "amounts": [720, 280], "rule": "Same as F11" },
+    { "id": "F13", "type": "double_payout_admin", "double": true, "amounts": [500, 300], "rule": "Admin approves a held milestone twice at once: 1 payout" },
+    { "id": "F14", "type": "double_payout_timer", "double": true, "amounts": [500, 300], "rule": "The release timer and two direct executions of the same release at once: 1 payout" },
+    { "id": "F15", "type": "double_refund_cancel", "double": true, "amounts": [500, 300], "rule": "Payer cancels a paused milestone twice at once: 1 refund" },
+    { "id": "F16", "type": "double_refund_cancel", "double": true, "amounts": [880, 220], "rule": "Same as F15" },
+    { "id": "F17", "type": "cancel_and_pay_at_once", "double": true, "amounts": [500, 300], "rule": "Payer cancels and approves the same milestone at once: 1 refund or 1 payout, never both" },
+    { "id": "F18", "type": "double_dispute_accept", "double": true, "amounts": [900, 300], "rule": "The last acceptance of a split sent twice at once: 1 payout and 1 refund" },
+    { "id": "F19", "type": "direct_double_refund", "double": true, "amounts": [500, 300], "rule": "The same refund request posted to PayPal twice at once, without the app's lock: PayPal's records show 1 refund (the ledger rules do not apply: the app is bypassed)" },
+    { "id": "F20", "type": "direct_double_payout", "double": true, "rule": "The same payout request posted to PayPal twice at once, without the app's lock: 1 batch with 1 item. No buyer and no ledger" },
+    { "id": "F21", "type": "direct_double_payout", "double": true, "rule": "Same as F20, but the second copy is sent after the first was answered" },
+    { "id": "F22", "type": "refund_answer_lost", "amounts": [500, 300], "rule": "PayPal refunds but the answer is lost: reported by reconciliation, then repeated by the payer: PayPal's records show 1 refund and it is booked once" },
+    { "id": "F23", "type": "refund_answer_lost", "double": true, "amounts": [640, 360], "rule": "Same as F22, with the repeat itself sent twice at once" },
+    { "id": "F24", "type": "payout_answer_lost", "amounts": [500, 300], "rule": "PayPal pays but the answer is lost: the app reports it as unconfirmed, and without a second payout it ends up booked, milestone RELEASED" },
+    { "id": "F25", "type": "payout_answer_lost", "amounts": [640, 360], "rule": "Same as F24" },
+    { "id": "F26", "type": "capture_answer_lost", "amounts": [500, 300], "rule": "PayPal captures but the answer is lost: trying again gives 1 capture and a FUNDED job" },
+    { "id": "F27", "type": "payout_unclaimed", "amounts": [500, 300], "rule": "The worker's email has no PayPal account: PayPal says UNCLAIMED, the milestone is not RELEASED and the payout is not booked. The ledger must be above PayPal's figures by exactly the unclaimed payout and its fee" },
+    { "id": "F28", "type": "payout_refused", "amounts": [500, 300], "rule": "PayPal refuses the payout (malformed email): no payout, nothing booked, the money stays in escrow and the release is PAYOUT_FAILED" },
+    { "id": "F29", "type": "capture_not_approved", "amounts": [500, 300], "rule": "Capture before the buyer approved: PayPal refuses, 0 captures, nothing booked, the job is not FUNDED" },
+    { "id": "F30", "type": "forged_webhook", "amounts": [500, 300], "rule": "A made-up 'capture completed' event with a made-up signature: PayPal's signature check fails, the app rejects it, nothing booked" }
+  ]
+}

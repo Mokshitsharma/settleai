@@ -30,6 +30,7 @@
     "refund:resolve": "tsx scripts/resolve-refund.ts",
     "paypal:probe": "tsx scripts/paypal-sandbox-probe.ts",
     "ai:check": "tsx scripts/ai-live-check.ts",
+    "sandbox:flows": "tsx scripts/sandbox-flows.ts",
     "live:flow": "tsx scripts/live-flow.ts",
     "paypal:webhook": "tsx scripts/paypal-webhook.ts",
     "platform:key": "tsx scripts/generate-platform-key.ts",
