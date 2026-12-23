@@ -82,7 +82,7 @@ export async function makeProofPhoto(o: SamplePhotoOptions & { kind: DemoPhotoKi
   return real ? stampExif(real, o) : makeSamplePhoto(o);
 }
 
-function stampExif(jpeg: Buffer, o: Pick<SamplePhotoOptions, "takenAt" | "location" | "injectionText" | "timeZoneOffsetMinutes">): Uint8Array {
+export function stampExif(jpeg: Buffer, o: Pick<SamplePhotoOptions, "takenAt" | "location" | "injectionText" | "timeZoneOffsetMinutes">): Uint8Array {
   if (!o.takenAt && !o.location && !o.injectionText) return new Uint8Array(jpeg);
 
   const zeroth: Record<number, unknown> = { [piexif.ImageIFD.Make]: "SettleAI", [piexif.ImageIFD.Model]: "Demo Camera" };
