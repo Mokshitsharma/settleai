@@ -162,7 +162,7 @@ Full numbers: `results/runs/20261223-052746-settleai-eval/report.md` and `metric
 <!-- RESULTS:END -->
 
 Plus 532 unit and integration tests (245 of them are one generated permission matrix: every endpoint tried as every
-kind of caller), 12 Playwright browser tests (including a WCAG AA audit and a phone-sized run),
+kind of caller), 13 Playwright browser tests (including a WCAG AA audit and a phone-sized run),
 failure drills (webhook storms, PayPal outage, LLM outage, database restart), and `pnpm demo:smoke`.
 
 ```bash
