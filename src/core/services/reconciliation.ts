@@ -49,6 +49,7 @@ export class ReconciliationService {
         console.error("capture status check failed", f.id, (err as Error).message);
       }
     }
+    for (const id of await this.treasury.confirmUnansweredPayouts()) repaired.push(`payout ${id}: PayPal's lost answer was recovered`);
     const inFlight = await this.db.select().from(payouts).where(inArray(payouts.status, ["PROCESSING", "PENDING"]));
     for (const p of inFlight) {
       if (!p.paypalBatchId) continue;
@@ -125,7 +126,7 @@ export class ReconciliationService {
       else mismatches.push({ kind: "refund_pending", ref: r.id, detail: `PayPal refund ${r.paypalRefundId} was still pending when it was made and is not in the ledger` });
     }
     for (const p of await this.db.select().from(payouts).where(and(eq(payouts.status, "CREATED"), isNull(payouts.paypalBatchId), lte(payouts.updatedAt, stale)))) {
-      mismatches.push({ kind: "payout_unconfirmed", ref: p.id, detail: `Payout ${p.senderItemId} was claimed but PayPal's answer was never stored. Check PayPal before paying again` });
+      mismatches.push({ kind: "payout_unconfirmed", ref: p.id, detail: `Payout ${p.senderItemId} was claimed but PayPal's answer was never stored. SettleAI repeats the same request for 24 hours, which cannot pay twice; after that, check PayPal before paying again` });
     }
     for (const m of await this.db.select().from(milestones).where(and(eq(milestones.status, "CANCELLING"), lte(milestones.updatedAt, stale)))) {
       mismatches.push({ kind: "cancellation_unfinished", ref: m.id, detail: "The payer cancelled this milestone but the refund is not finished; the payer can finish it from the job page" });

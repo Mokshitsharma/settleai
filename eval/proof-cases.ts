@@ -6,7 +6,7 @@ import { makeSamplePhoto, offsetPoint, stampExif } from "@/core/checks/sample-ph
 
 export const SHOP = { lat: 22.7533, lng: 75.8937 };
 type Point = { lat: number; lng: number };
-type Edit = (img: sharp.Sharp) => sharp.Sharp;
+type Edit = (img: import("sharp").Sharp) => import("sharp").Sharp;
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 

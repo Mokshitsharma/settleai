@@ -7,6 +7,7 @@
 // SANDBOX_WORKER_EMAIL, SANDBOX_BUYER_EMAIL, SANDBOX_BUYER_PASSWORD.
 // Every attempt is appended to results/sandbox-flows/<run>.jsonl, failures included. PayPal ids are shortened.
 import "./_env";
+import { execSync } from "node:child_process";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { eq } from "drizzle-orm";
 import plan from "../eval/sandbox-flows.json";
@@ -507,6 +508,7 @@ async function main() {
   const file = `results/sandbox-flows/${runId}.jsonl`;
   const cfg = loadConfig({ APP_MODE: "LIVE", LLM_PROVIDER: "stub", PAYPAL_ENV: "sandbox", PAYPAL_CLIENT_ID: env.PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET: env.PAYPAL_CLIENT_SECRET, PAYPAL_WEBHOOK_ID: env.PAYPAL_WEBHOOK_ID, CHALLENGE_WINDOW_SECONDS: "60", STORAGE_LOCAL_DIR: ".data/sandbox-flows" });
   const buyer = new BuyerSession(RETURN_BASE, env.SANDBOX_BUYER_EMAIL!, env.SANDBOX_BUYER_PASSWORD!);
+  const commit = execSync("git rev-parse --short HEAD").toString().trim();
   let passed = 0;
 
   for (const p of flows) {
@@ -530,6 +532,7 @@ async function main() {
     const t = await truth(f).catch(() => null);
     const row = {
       run: runId,
+      commit,
       flow: p.id,
       type: p.type,
       double: Boolean(p.double),

@@ -121,7 +121,7 @@ describe("PayPal circuit breaker + outbox (payout outage drill)", () => {
     expect((await w.c.outbox.runDue()).claimed).toBe(0);
   });
 
-  it("ambiguous failure (may have reached PayPal) is dead-lettered, never retried automatically", async () => {
+  it("ambiguous failure (may have reached PayPal) is dead-lettered, never retried with a fresh id", async () => {
     const paypal = new MockPayPalAdapter();
     const w = await mk({ payments: paypal });
     const { m1 } = await verifiedMilestone(w);
@@ -131,7 +131,7 @@ describe("PayPal circuit breaker + outbox (payout outage drill)", () => {
     w.clock.advance(20_000);
     await w.c.releases.processDueWindows();
     const [rel] = await w.c.dbHandle.db.select().from(releases).where(eq(releases.milestoneId, m1));
-    expect(rel.status).toBe("PAYOUT_FAILED");
+    expect(rel.status).toBe("PAYOUT_PENDING"); // not FAILED: PayPal may have paid
     const pending = await w.c.dbHandle.db.select().from(outboxEvents).where(eq(outboxEvents.status, "pending"));
     expect(pending).toHaveLength(0);
     const dlq = await w.c.dbHandle.db.select().from(deadLetters);

@@ -83,14 +83,16 @@ describe("failure drills", () => {
     w.clock.advance(60_000);
     await w.c.releases.processDueWindows(); // logs the failure, does not throw
     const [rel] = await w.c.dbHandle.db.select().from(releases).where(eq(releases.milestoneId, m1));
-    expect(rel.status).toBe("PAYOUT_FAILED");
+    expect(rel.status).toBe("PAYOUT_PENDING"); // PayPal may have got it, so it is not called failed
     expect(await w.c.ledger.balance(escrowCode(jobId))).toBe(10200);
 
     outage.createPayout = original;
-    expect((await w.c.treasury.executeRelease(rel.id, "admin:retry")).status).toBe("PAYOUT_SUCCEEDED");
+    expect((await w.c.treasury.executeRelease(rel.id, "admin:retry")).status).toBe("PAYOUT_PENDING"); // no second payout
+    w.clock.advance(61_000);
+    await w.c.reconciliation.repairInFlight();
     expect(await w.c.treasury.executeRelease(rel.id, "admin:retry-again")).toMatchObject({ status: "PAYOUT_SUCCEEDED" });
     const rows = await w.c.dbHandle.db.select().from(payouts).where(eq(payouts.releaseId, rel.id));
-    expect(rows.map((r) => r.status).sort()).toEqual(["FAILED", "SUCCEEDED"]);
+    expect(rows.map((r) => r.status)).toEqual(["SUCCEEDED"]);
     expect(await w.c.ledger.checkInvariants()).toEqual([]);
   });
 

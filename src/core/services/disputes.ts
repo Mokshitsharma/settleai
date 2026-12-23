@@ -13,6 +13,7 @@ import {
   mandateChecks,
   mandates,
   milestones,
+  payouts,
   releases,
   refunds,
   riskAssessments,
@@ -438,6 +439,7 @@ export class DisputeService {
     }
 
     let payoutFailed = false;
+    let payoutUnconfirmed = false;
     if (releaseToWorkerMinor > 0) {
       await this.db
         .insert(releases)
@@ -448,6 +450,7 @@ export class DisputeService {
       // A payout that was already tried is retried or parked by Treasury (outbox, dead letters), never sent again from here.
       if (rel.status === "CREATED") await this.treasury.executeRelease(releaseId, `dispute:${disputeId}`);
       payoutFailed = (await findRelease()).status === "PAYOUT_FAILED";
+      payoutUnconfirmed = (await this.db.select().from(payouts).where(eq(payouts.releaseId, releaseId))).some((p) => p.status === "CREATED");
     } else {
       await this.ledger.recordFeeRetained({ jobId: job.id, refType: "dispute", refId: disputeId, feeMinor: releaseFee });
     }
@@ -511,6 +514,8 @@ export class DisputeService {
       "dispute.executed",
       payoutFailed
         ? `Dispute settled: ${formatMinor(refundToPayerMinor)} refunded to the payer. The worker's ${formatMinor(releaseToWorkerMinor)} payout did not go through and still has to be made.`
+        : payoutUnconfirmed
+          ? `Dispute settled: ${formatMinor(refundToPayerMinor)} refunded to the payer. PayPal has not confirmed the worker's ${formatMinor(releaseToWorkerMinor)} payout yet.`
         : `Dispute settled: ${formatMinor(releaseToWorkerMinor)} paid to the worker and ${formatMinor(refundToPayerMinor)} refunded to the payer through PayPal.`,
     );
   }

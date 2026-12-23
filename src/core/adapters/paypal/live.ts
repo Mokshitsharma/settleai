@@ -23,6 +23,8 @@ export class PayPalApiError extends Error {
     readonly status: number,
     readonly issue: string,
     readonly debugId?: string,
+    /** Payouts only: the batch PayPal already made for this sender_batch_id. */
+    readonly existingBatchId?: string,
   ) {
     super(`PayPal API ${status}: ${issue}${debugId ? ` (debug_id ${debugId})` : ""}`);
   }
@@ -153,8 +155,9 @@ export class PayPalAdapter implements PaymentsPort {
     const text = await res.text();
     const json = text ? (JSON.parse(text) as Record<string, unknown>) : {};
     if (!res.ok) {
-      const details = (json.details as { issue?: string }[] | undefined)?.[0]?.issue;
-      throw new PayPalApiError(res.status, String(details ?? json.name ?? json.error ?? "UNKNOWN"), json.debug_id as string | undefined);
+      const detail = (json.details as { field?: string; issue?: string; link?: { href?: string }[] }[] | undefined)?.[0];
+      const existing = detail?.field === "SENDER_BATCH_ID" ? /\/v1\/payments\/payouts\/([\w-]+)$/.exec(detail.link?.[0]?.href ?? "")?.[1] : undefined;
+      throw new PayPalApiError(res.status, String(detail?.issue ?? json.name ?? json.error ?? "UNKNOWN"), json.debug_id as string | undefined, existing);
     }
     return json;
   }
@@ -213,23 +216,31 @@ export class PayPalAdapter implements PaymentsPort {
   }
 
   async createPayout(input: CreatePayoutInput): Promise<PayoutResult> {
-    const raw = await this.call(
-      "POST",
-      "/v1/payments/payouts",
-      {
-        sender_batch_header: { sender_batch_id: input.senderBatchId, email_subject: "You have a payment from SettleAI" },
-        items: [
-          {
-            recipient_type: "EMAIL",
-            receiver: input.receiverEmail,
-            sender_item_id: input.senderItemId,
-            note: input.note,
-            amount: { currency: input.currency, value: toPayPalValue(input.amountMinor) },
-          },
-        ],
-      },
-      input.requestId,
-    );
+    let raw: unknown;
+    try {
+      raw = await this.call(
+        "POST",
+        "/v1/payments/payouts",
+        {
+          sender_batch_header: { sender_batch_id: input.senderBatchId, email_subject: "You have a payment from SettleAI" },
+          items: [
+            {
+              recipient_type: "EMAIL",
+              receiver: input.receiverEmail,
+              sender_item_id: input.senderItemId,
+              note: input.note,
+              amount: { currency: input.currency, value: toPayPalValue(input.amountMinor) },
+            },
+          ],
+        },
+        input.requestId,
+      );
+    } catch (err) {
+      // PayPal refuses a repeated sender_batch_id and links to the batch it already made (seen on the sandbox, also with
+      // the same PayPal-Request-Id). That batch is the answer to this request, so repeating a payout never pays twice.
+      if (!(err instanceof PayPalApiError) || !err.existingBatchId) throw err;
+      return { batchId: err.existingBatchId, status: "PENDING", raw: { existingBatchId: err.existingBatchId } };
+    }
     const batch = PayoutBatchResponse.parse(raw);
     // Batch creation is asynchronous: the item id and final status arrive via webhook or polling.
     return { batchId: batch.batch_header.payout_batch_id, status: batch.batch_header.batch_status === "DENIED" ? "FAILED" : "PENDING", raw };

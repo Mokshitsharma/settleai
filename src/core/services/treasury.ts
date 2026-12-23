@@ -1,6 +1,6 @@
 // TreasuryService: the ONLY code path that calls PayPal money-out endpoints (Payouts, Refunds).
 // Deterministic, never driven directly by an LLM. Claim-then-call pattern makes every payout idempotent.
-import { and, asc, count, desc, eq, inArray, like, or, sum } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNull, like, lte, or, sum } from "drizzle-orm";
 import type { Db } from "@/core/db/client";
 import { fundingOrders, jobs, mandates, milestones, payouts, refunds, releases, users } from "@/core/db/schema";
 import type { GuardDecision, PaymentMandatePayload } from "@/core/contracts";
@@ -8,7 +8,7 @@ import type { EventHub } from "@/core/events/hub";
 import { newId } from "@/core/ids";
 import { formatMinor, splitProportional } from "@/core/money";
 import type { ClockPort } from "@/core/ports/clock";
-import { TERMINAL_PAYOUT_FAILURES, type PaymentsPort, type PayoutItemStatus, type RefundResult } from "@/core/ports/payments";
+import { TERMINAL_PAYOUT_FAILURES, type CreatePayoutInput, type PaymentsPort, type PayoutItemStatus, type RefundResult } from "@/core/ports/payments";
 import { assertTransition, canTransition } from "@/core/state/machines";
 import type { AttestationService } from "./attestations";
 import { CircuitOpenError } from "@/core/reliability/circuit-breaker";
@@ -46,6 +46,11 @@ export const IN_FLIGHT_MS = 60_000;
  * (docs/paypal-notes.md). After the shorter one, repeating a refund could pay twice, so it is left to a person.
  */
 const REFUND_RETRY_LIMIT_MS = 5 * 3600_000;
+/** PayPal refuses a sender_batch_id it has seen in the last 30 days, so repeating a payout is safe for longer. */
+const PAYOUT_RETRY_LIMIT_MS = 24 * 3600_000;
+
+/** PayPal answered and said no (4xx). Anything else, such as a timeout or a 5xx, may still have moved the money. */
+const refusedByPayPal = (err: unknown) => (err as { retryable?: boolean } | null)?.retryable === false;
 
 export class TreasuryService {
   constructor(
@@ -136,21 +141,34 @@ export class TreasuryService {
     }
 
     this.events.publish(`job:${job.id}`, "payout.submitted", `Payout of ${formatMinor(rel.amountMinor)} submitted to PayPal`);
+    // Stored before the call, so a repeat sends exactly the same request even if the worker's email changes in between.
+    const request = {
+      requestId: `rel_${senderItemId}`,
+      senderBatchId: senderItemId,
+      senderItemId,
+      receiverEmail: worker.paypalEmail!,
+      amountMinor: rel.amountMinor,
+      currency: "USD" as const,
+      note: `SettleAI: ${job.title}, milestone ${ms.seq} (${ms.title})`,
+    };
+    await this.db.update(payouts).set({ rawJson: { request } }).where(eq(payouts.id, payoutId));
     let result;
     try {
-      result = await this.payments.createPayout({
-        requestId: `rel_${senderItemId}`,
-        senderBatchId: senderItemId,
-        senderItemId,
-        receiverEmail: worker.paypalEmail!,
-        amountMinor: rel.amountMinor,
-        currency: "USD",
-        note: `SettleAI: ${job.title}, milestone ${ms.seq} (${ms.title})`,
-      });
+      result = await this.payments.createPayout(request);
     } catch (err) {
+      if (!(err instanceof CircuitOpenError) && !refusedByPayPal(err)) {
+        // PayPal may have paid. The payout stays CREATED and the release PAYOUT_PENDING, so a late webhook still applies,
+        // reconciliation reports it, and nothing can start a second payout with a fresh id.
+        const error = (err as Error).message.slice(0, 200);
+        await this.db.transaction(async (tx) => {
+          await tx.update(payouts).set({ failureReason: error, updatedAt: this.clock.now() }).where(and(eq(payouts.id, payoutId), eq(payouts.status, "CREATED")));
+          await this.opts.outbox?.deadLetterNow(tx, { topic: "payout.ambiguous", dedupeKey: `poa:${payoutId}`, payload: { releaseId: rel.id, payoutId }, error });
+        });
+        this.events.publish(`job:${job.id}`, "payout.unconfirmed", `PayPal has not confirmed the payout of ${formatMinor(rel.amountMinor)} yet. SettleAI will check; it cannot be paid twice.`);
+        throw err;
+      }
       // CircuitOpenError: PayPal never saw the request, so an automatic retry (fresh sender_item_id) cannot
-      // double-pay. Any other error may have reached PayPal (timeout, 5xx): park it in the dead-letter table
-      // for reconciliation or a person, never retry it blindly.
+      // double-pay. A refusal (4xx) moved no money, but trying again unchanged would fail again: a person looks at it.
       const outbox = this.opts.outbox;
       await this.markPayoutFailed(payoutId, rel.id, (err as Error).message.slice(0, 200), false, async (tx) => {
         if (!outbox) return;
@@ -169,6 +187,43 @@ export class TreasuryService {
     await this.applyPayoutStatus({ payoutId, status: result.status, itemId: result.itemId, failureReason: result.failureReason, paypalFeeMinor: result.paypalFeeMinor }, actor);
     const [fresh] = await this.db.select().from(releases).where(eq(releases.id, rel.id));
     return { status: fresh.status, payoutId };
+  }
+
+  /**
+   * Finishes payouts whose answer from PayPal was lost, by sending the same request again. PayPal keeps one batch per
+   * sender_batch_id: it either makes the payout it never got or points at the one it already made. Returns how many.
+   */
+  async confirmUnansweredPayouts(): Promise<string[]> {
+    if (this.opts.killSwitch) return [];
+    const now = this.clock.now().getTime();
+    const unanswered = and(eq(payouts.status, "CREATED"), isNull(payouts.paypalBatchId), lte(payouts.updatedAt, new Date(now - IN_FLIGHT_MS)), gte(payouts.createdAt, new Date(now - PAYOUT_RETRY_LIMIT_MS)));
+    const confirmed: string[] = [];
+    for (const po of await this.db.select().from(payouts).where(unanswered)) {
+      const request = (po.rawJson as { request?: CreatePayoutInput } | null)?.request;
+      if (!request) continue; // left to a person, reported by reconciliation
+      const [claimed] = await this.db.update(payouts).set({ updatedAt: this.clock.now() }).where(and(eq(payouts.id, po.id), unanswered)).returning();
+      if (!claimed) continue;
+      // PayPal may never have got the first request, so a mandate revoked since then must still stop it.
+      const [rel] = await this.db.select({ jobId: milestones.jobId }).from(releases).innerJoin(milestones, eq(milestones.id, releases.milestoneId)).where(eq(releases.id, po.releaseId));
+      const decision = await this.opts.releaseGuard?.({ releaseId: po.releaseId, jobId: rel.jobId, amountMinor: po.amountMinor });
+      if (decision && decision.result !== "allow") {
+        await this.db.update(payouts).set({ rawJson: { notRepeated: decision.reasonCodes } }).where(and(eq(payouts.id, po.id), eq(payouts.status, "CREATED")));
+        continue;
+      }
+      try {
+        const result = await this.payments.createPayout(request);
+        await this.db
+          .update(payouts)
+          .set({ paypalBatchId: result.batchId, paypalItemId: result.itemId ?? null, failureReason: null, status: "PROCESSING", updatedAt: this.clock.now() })
+          .where(and(eq(payouts.id, po.id), eq(payouts.status, "CREATED")));
+        await this.applyPayoutStatus({ payoutId: po.id, status: result.status, itemId: result.itemId, failureReason: result.failureReason, paypalFeeMinor: result.paypalFeeMinor }, "system:reconciliation");
+        confirmed.push(po.id);
+      } catch (err) {
+        if (refusedByPayPal(err)) await this.markPayoutFailed(po.id, po.releaseId, (err as Error).message.slice(0, 200), false);
+        else console.error("payout still unconfirmed", po.id, (err as Error).message);
+      }
+    }
+    return confirmed;
   }
 
   private async markPayoutFailed(
@@ -211,6 +266,7 @@ export class TreasuryService {
         .update(payouts)
         .set({ status: args.status, paypalItemId: po.paypalItemId ?? args.itemId ?? null, failureReason: args.failureReason ?? null, updatedAt: this.clock.now() })
         .where(eq(payouts.id, po.id));
+      await this.opts.outbox?.resolveDeadLetter(tx, `poa:${po.id}`);
       const [rel] = await tx.select().from(releases).where(eq(releases.id, po.releaseId)).for("update");
       const [ms] = await tx.select().from(milestones).where(eq(milestones.id, rel.milestoneId)).for("update");
 

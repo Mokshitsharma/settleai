@@ -2,6 +2,7 @@
 // move once, and nothing may be left stuck or repeated blindly. Runs on the real database engine (PGlite).
 import { eq } from "drizzle-orm";
 import { afterEach, describe, expect, it } from "vitest";
+import { PayPalApiError } from "@/core/adapters/paypal/live";
 import { MockPayPalAdapter } from "@/core/adapters/paypal/mock";
 import { deadLetters, disputes, milestones, payouts, refunds, releases, users } from "@/core/db/schema";
 import { escrowCode } from "@/core/services/ledger";
@@ -322,7 +323,83 @@ describe("PayPal failures between the claim and the answer", () => {
     expect(w.pp.payoutIds).toHaveLength(1);
     expect(w.pp.refundIds).toHaveLength(1);
     expect((await w.db.select().from(disputes))[0].status).toBe("EXECUTED");
-    expect(w.c.events.recent(`job:${(await msRow(w, (await w.db.select().from(disputes))[0].milestoneId)).jobId}`).at(-1)?.message).toMatch(/payout did not go through/);
+    expect(w.c.events.recent(`job:${(await msRow(w, (await w.db.select().from(disputes))[0].milestoneId)).jobId}`).at(-1)?.message).toMatch(/PayPal has not confirmed the worker's .* payout yet/);
+    // The lost answer is recovered with the same request id: one payout at PayPal, booked once.
+    w.clock.advance(61_000);
+    await w.c.reconciliation.repairInFlight();
+    expect(w.pp.payoutIds).toHaveLength(2);
+    expect(new Set(w.pp.payoutIds).size).toBe(1);
+    expect((await w.db.select().from(payouts))[0].status).toBe("SUCCEEDED");
+    expect((await w.c.reconciliation.run()).mismatches).toEqual([]);
+  });
+
+  // Found on the PayPal sandbox (flow F24): PayPal had paid, but the payout stayed FAILED and was never booked.
+  const lostPayout = async (w: W, when: "before" | "after") => {
+    const x = await verifiedMilestone(w);
+    w.pp.failPayout = when;
+    w.clock.advance(20_000);
+    await w.c.releases.processDueWindows();
+    w.pp.failPayout = undefined;
+    w.clock.advance(61_000);
+    return x;
+  };
+
+  it.each(["before", "after"] as const)("a payout whose answer was lost (%s PayPal acted) is reported, then finished with the same id and booked once", async (when) => {
+    const w = await mk();
+    const { jobId, m1 } = await lostPayout(w, when);
+    expect((await w.c.reconciliation.run()).mismatches).toContainEqual(expect.objectContaining({ kind: "payout_unconfirmed" }));
+    await Promise.all([w.c.reconciliation.repairInFlight(), w.c.reconciliation.repairInFlight()]);
+    expect(w.pp.payoutIds).toHaveLength(2);
+    expect(new Set(w.pp.payoutIds).size).toBe(1);
+    expect(w.pp.drainOutbox().filter((e) => e.eventType === "PAYMENT.PAYOUTS-ITEM.SUCCEEDED")).toHaveLength(1);
+    expect((await msRow(w, m1)).status).toBe("RELEASED");
+    expect(await escrow(w, jobId)).toBe(10200 - 4080);
+    expect((await w.db.select().from(deadLetters))[0].resolvedAt).not.toBeNull();
+    expect((await w.c.reconciliation.run()).mismatches).toEqual([]);
+  });
+
+  it("a lost payout answer is also settled by PayPal's webhook, without another request", async () => {
+    const w = await mk();
+    const { m1 } = await lostPayout(w, "after");
+    await w.c.deliverMockWebhooks();
+    await w.c.reconciliation.repairInFlight();
+    expect(w.pp.payoutIds).toHaveLength(1);
+    expect((await msRow(w, m1)).status).toBe("RELEASED");
+  });
+
+  it("a lost payout is not repeated after a day, nor when the guard no longer allows it: a person decides", async () => {
+    const w = await mk();
+    await lostPayout(w, "before");
+    w.clock.advance(25 * 3600_000);
+    await w.c.reconciliation.repairInFlight();
+    expect(w.pp.payoutIds).toHaveLength(1);
+    expect((await w.c.reconciliation.run()).mismatches).toContainEqual(expect.objectContaining({ kind: "payout_unconfirmed" }));
+
+    const v = await mk();
+    await lostPayout(v, "before");
+    const { mandates } = await import("@/core/db/schema");
+    await v.db.update(mandates).set({ subjectId: "job_other" }).where(eq(mandates.type, "payment")); // G3 finds no Payment Mandate
+    await v.c.reconciliation.repairInFlight();
+    v.clock.advance(61_000);
+    await v.c.reconciliation.repairInFlight();
+    expect(v.pp.payoutIds).toHaveLength(1);
+    expect((await v.c.reconciliation.run()).mismatches).toContainEqual(expect.objectContaining({ kind: "payout_unconfirmed" }));
+  });
+
+  it("a payout PayPal refuses is failed at once and never repeated", async () => {
+    const w = await mk();
+    const { m1 } = await verifiedMilestone(w);
+    let calls = 0;
+    w.pp.createPayout = async () => {
+      calls++;
+      throw new PayPalApiError(400, "Receiver is invalid or does not match with type");
+    };
+    w.clock.advance(20_000);
+    await w.c.releases.processDueWindows();
+    w.clock.advance(61_000);
+    await w.c.reconciliation.repairInFlight();
+    expect(calls).toBe(1);
+    expect((await w.db.select().from(releases).where(eq(releases.milestoneId, m1)))[0].status).toBe("PAYOUT_FAILED");
   });
 
   it("a crash after the claim but before PayPal was called: the timer pays it, once", async () => {

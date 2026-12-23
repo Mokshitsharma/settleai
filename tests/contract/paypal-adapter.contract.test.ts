@@ -158,3 +158,21 @@ describe("PayPalAdapter wire format (fixtures only)", () => {
     expect(await m.verifyWebhook({ [MOCK_WEBHOOK_HEADER]: "1" }, JSON.stringify({ id: "x", event_type: "y", resource: {} }))).not.toBeNull();
   });
 });
+
+// Body recorded from the PayPal sandbox on 23 Dec 2026 (batch id replaced), for a payout sent twice.
+describe("a payout PayPal has already made", () => {
+  const already = (field: string) => ({
+    status: 400,
+    body: { name: "USER_BUSINESS_ERROR", message: "User business error.", details: [{ field, location: "body", issue: "Batch with given sender_batch_id already exists", link: [{ href: "https://api.sandbox.paypal.com/v1/payments/payouts/FIRSTBATCH1", rel: "self", method: "GET" }] }] },
+  });
+
+  it("answers with the batch PayPal points at", async () => {
+    const { adapter } = live({ "POST /v1/payments/payouts": already("SENDER_BATCH_ID") });
+    expect(await adapter.createPayout(PAYOUT)).toMatchObject({ batchId: "FIRSTBATCH1", status: "PENDING" });
+  });
+
+  it("any other refusal is still an error", async () => {
+    const { adapter } = live({ "POST /v1/payments/payouts": already("RECEIVER") });
+    await expect(adapter.createPayout(PAYOUT)).rejects.toMatchObject({ status: 400, retryable: false });
+  });
+});
