@@ -18,7 +18,7 @@ await build({
   target: "node22",
   alias: { "@": path.resolve("src") },
   // Native or WASM packages stay real files; the standalone output traces them for the server too.
-  external: ["@electric-sql/pglite", "sharp", "exifr", "pg-native"],
+  external: ["@electric-sql/pglite", "sharp", "exifr", "unpdf", "pg-native"],
   logLevel: "warning",
 });
 

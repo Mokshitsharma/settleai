@@ -1,6 +1,7 @@
 // Deterministic checks (spec §8.4 step 2). They run before any LLM call, their results are passed into
 // the prompt, and they are ground truth: an AI "pass" can never override a deterministic failure.
 import type { AcceptanceCriterion, DeterministicFlag, Policy, VerificationResult } from "@/core/contracts";
+import { missingSections } from "./document";
 import { distanceMeters, formatDistance } from "./geo";
 import { hammingDistance, IMAGE_MIME_TYPES, type ExifInfo } from "./image";
 
@@ -68,10 +69,12 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
   const flags: DeterministicFlag[] = [];
   const add = (code: string, severity: DeterministicFlag["severity"], detail: string) => flags.push({ code, severity, detail });
   const photos = proofs.filter((p) => p.kind === "photo");
+  const documents = proofs.filter((p) => p.kind === "file");
   const graceMs = 10 * 60_000;
 
   // Duplicate images (exact or perceptual) against every prior proof from other milestones and jobs.
-  for (const p of photos) {
+  // Documents have no perceptual hash, so only an identical file counts.
+  for (const p of [...photos, ...documents]) {
     for (const prior of ctx.priorImages) {
       const exact = p.sha256 && prior.sha256 && p.sha256 === prior.sha256;
       const dist = p.phash && prior.phash ? hammingDistance(p.phash, prior.phash) : 99;
@@ -79,7 +82,7 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
         add(
           "DUP_IMAGE",
           "critical",
-          `This photo was already submitted for another job (…${prior.jobId.slice(-6)}; ${exact ? "identical file" : "visually identical"})`,
+          `This ${p.kind === "file" ? "document" : "photo"} was already submitted for another job (…${prior.jobId.slice(-6)}; ${exact ? "identical file" : "visually identical"})`,
         );
         break;
       }
@@ -136,7 +139,7 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
 
   // Deterministic criteria verdicts.
   const criteria: CriterionVerdict[] = [];
-  for (const c of ctx.milestone.criteria.filter((x) => x.check === "deterministic")) {
+  for (const c of ctx.milestone.criteria.filter((x) => x.check === "deterministic" || x.params?.requiredSections?.length)) {
     const refs = photos.map((p) => p.id);
     if (c.evidenceType === "geo") {
       const target = c.params?.location ?? ctx.jobLocation;
@@ -171,6 +174,18 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
           rationale: late <= 0 ? "Photo taken before the due time" : `Photo taken ${Math.round(late)} minutes after the due time`,
         });
       }
+    } else if (c.evidenceType === "file" && c.params?.requiredSections?.length) {
+      // A listed section is there or not, so this is a rule even when the criterion was written as an AI check.
+      const required = c.params.requiredSections;
+      const readable = documents.filter((d) => d.text?.trim());
+      const missing = missingSections(readable.map((d) => d.text).join("\n"), required);
+      criteria.push({
+        criterionId: c.id,
+        verdict: readable.length === 0 ? "unclear" : missing.length ? "fail" : "pass",
+        confidence: 1,
+        evidenceRefs: documents.map((d) => d.id),
+        rationale: readable.length === 0 ? "No document with readable text was submitted" : missing.length ? `Missing sections: ${missing.join(", ")}` : `All ${required.length} required sections are present`,
+      });
     } else if (c.evidenceType === "file") {
       const allowed = c.params?.mimeTypes ?? [];
       const files = proofs.filter((p) => p.kind === "file" || p.kind === "photo");

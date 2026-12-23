@@ -16,7 +16,7 @@ export function stubVerify(req: StructuredRequest<unknown>): AiVerification {
   const ctx = JSON.parse(/<context>\n([\s\S]*?)\n<\/context>/.exec(all)?.[1] ?? "{}") as Ctx;
   const proofText = /<proof_data>\n([\s\S]*?)\n<\/proof_data>/.exec(all)?.[1] ?? "";
   const imageProofs = [...all.matchAll(/Image for proof (\S+):/g)].map((m) => m[1]);
-  const textProofs = [...proofText.matchAll(/^\[(\S+)\] (.+)$/gm)].filter((m) => m[2].trim().length >= 2);
+  const textProofs = [...proofText.matchAll(/^\[(\S+)\] (.+)$/gm)].filter((m) => m[2].trim().length >= 2 && !m[2].startsWith("(document)"));
   const critical = ctx.deterministicFlags?.some((f) => f.severity === "critical");
   const injected = proofText.includes("[removed: instruction-like text]");
 

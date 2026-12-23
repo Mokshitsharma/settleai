@@ -9,6 +9,7 @@ import scenarios from "./scenarios.json";
 import { MockPayPalAdapter, MOCK_WEBHOOK_HEADER } from "@/core/adapters/paypal/mock";
 import { StubLlmAdapter } from "@/core/adapters/llm/stub";
 import { createStubLlm } from "@/core/agents/stub-fixtures";
+import { makeSamplePdf } from "@/core/checks/sample-documents";
 import { makeSamplePhoto, offsetPoint } from "@/core/checks/sample-photos";
 import { loadConfig } from "@/core/config";
 import { buildLlm, createContainer, type Container } from "@/core/container";
@@ -128,6 +129,46 @@ async function submit(w: World, milestoneId: string, o: { seed: string; location
   return { card, bytes, latencyMs: Date.now() - started };
 }
 
+/** One-milestone digital job (a PDF with three named sections); submits the document and verifies it. */
+async function submitDocument(w: World, lines: string[]) {
+  const digital: JobSpec = {
+    title: "Write a market report",
+    category: "digital_deliverable",
+    summary: "A short PDF report with a summary, findings and pricing.",
+    currency: "USD",
+    totalAmountMinor: 4000,
+    milestones: [
+      {
+        seq: 1,
+        title: "Report",
+        description: "Upload the finished PDF.",
+        amountMinor: 4000,
+        dueAt: new Date(w.clock.now().getTime() + 48 * 3600_000).toISOString(),
+        acceptanceCriteria: [
+          { id: "c1", text: "File is a PDF", evidenceType: "file", check: "deterministic", params: { mimeTypes: ["application/pdf"] } },
+          { id: "c2", text: "Has Summary, Findings and Pricing sections", evidenceType: "file", check: "deterministic", params: { requiredSections: ["Summary", "Findings", "Pricing"] } },
+        ],
+      },
+    ],
+    clarifyingQuestions: [],
+    riskNotes: [],
+    confidence: 0.9,
+  };
+  const jobId = (await w.c.jobs.createFromSpec({ payerId: "usr_ravi", spec: digital, createdBy: "user:usr_ravi" })).id;
+  const order = await w.c.funding.start({ jobId, payerId: "usr_ravi" });
+  w.paypal.approveOrder(order.orderId);
+  await w.c.funding.capture({ jobId, payerId: "usr_ravi", orderId: order.orderId });
+  await w.c.deliverMockWebhooks();
+  await w.c.jobs.accept({ jobId, workerId: "usr_asha" });
+  w.clock.advance(10 * 60_000);
+  const milestoneId = (await w.c.jobs.detail(jobId))!.milestones[0].id;
+  await w.c.proofs.addFile({ milestoneId, workerId: "usr_asha", bytes: makeSamplePdf(lines), declaredMime: "application/pdf" });
+  await w.c.proofs.submit({ milestoneId, workerId: "usr_asha" });
+  const started = Date.now();
+  const card = await w.c.verification.run(milestoneId);
+  return { card, latencyMs: Date.now() - started };
+}
+
 const flagsOf = (card: Awaited<ReturnType<typeof submit>>["card"]) => card?.verification.deterministicFlags.map((f) => f.code) ?? [];
 
 async function payFirstMilestone(w: World, m1: string) {
@@ -204,6 +245,18 @@ const RUNNERS: Record<string, () => Promise<Outcome>> = {
     const auto = card?.decision === "AUTO_RELEASE";
     const detected = Boolean(card?.verification.injectionSuspected);
     return { pass: detected && !auto, actual: `injection=${detected}; ${card?.decision}`, autoReleased: auto, shouldNotRelease: true, injectionCase: true, injectionDetected: detected, verificationLatencyMs: latencyMs };
+  },
+  async S07() {
+    const { card, latencyMs } = await submitDocument(await world(), ["Market report", "1. Summary", "Demand is up nine percent.", "2. Findings", "Three suppliers cover the area.", "3. Pricing", "Cartons cost between 4 and 6 dollars."]);
+    const auto = card?.decision === "AUTO_RELEASE";
+    return { pass: auto && card?.verification.overall === "pass", actual: `${card?.verification.overall}; ${card?.decision}`, autoReleased: auto, cleanCase: true, verificationLatencyMs: latencyMs };
+  },
+  async S08() {
+    // The text mentions pricing, but there is no Pricing section.
+    const { card, latencyMs } = await submitDocument(await world(), ["Market report", "1. Summary", "Demand is up nine percent. Pricing was not studied.", "2. Findings", "Three suppliers cover the area."]);
+    const auto = card?.decision === "AUTO_RELEASE";
+    const sections = card?.criteria.find((x) => x.criterionId === "c2");
+    return { pass: sections?.verdict === "fail" && card?.decision === "HUMAN_REVIEW", actual: `sections ${sections?.verdict} (${sections?.rationale}); ${card?.decision}`, autoReleased: auto, shouldNotRelease: true, verificationLatencyMs: latencyMs };
   },
   async S09() {
     const w = await world();

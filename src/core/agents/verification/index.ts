@@ -42,8 +42,9 @@ export function mergeVerification(
   ai: AiVerification | null,
 ): VerificationResult {
   const merged = criteria.map((c) => {
-    if (c.check === "deterministic") {
-      return det.criteria.find((d) => d.criterionId === c.id) ?? { criterionId: c.id, verdict: "unclear" as const, confidence: 0, evidenceRefs: [], rationale: "Not checked" };
+    const ruled = det.criteria.find((d) => d.criterionId === c.id);
+    if (c.check === "deterministic" || ruled) {
+      return ruled ?? { criterionId: c.id, verdict: "unclear" as const, confidence: 0, evidenceRefs: [], rationale: "Not checked" };
     }
     if (c.check === "human") {
       return { criterionId: c.id, verdict: "unclear" as const, confidence: 0, evidenceRefs: [], rationale: "Needs a person to confirm" };
@@ -78,7 +79,8 @@ export function mergeVerification(
 }
 
 export async function verifyMilestone(deps: AgentDeps, input: VerificationInput): Promise<{ result: VerificationResult; model: string; traceId: string; latencyMs: number }> {
-  const aiCriteria = input.criteria.filter((c) => c.check === "ai_visual" || c.check === "ai_text");
+  const ruled = new Set(input.deterministic.criteria.map((c) => c.criterionId)); // settled by a rule: the model is not asked
+  const aiCriteria = input.criteria.filter((c) => (c.check === "ai_visual" || c.check === "ai_text") && !ruled.has(c.id));
   let ai: AiVerification | null = null;
   let model = "none";
   let traceId = "";

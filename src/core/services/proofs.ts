@@ -4,6 +4,7 @@ import { and, asc, desc, eq, gt } from "drizzle-orm";
 import type { Db } from "@/core/db/client";
 import { jobs, milestones, proofs, riskAssessments } from "@/core/db/schema";
 import type { JobSpec } from "@/core/contracts";
+import { ingestDocument } from "@/core/checks/document";
 import { fallbackOffsetFor, ingestImage } from "@/core/checks/image";
 import type { EventHub } from "@/core/events/hub";
 import { newId } from "@/core/ids";
@@ -79,6 +80,36 @@ export class ProofService {
       );
     });
     this.events.publish(`job:${job.id}`, "proof.added", `Photo received for milestone ${ms.seq}${img.exif.takenAt ? " with capture time" : ""}${img.exif.lat !== undefined ? " and GPS" : ""}`);
+    return (await this.db.select().from(proofs).where(eq(proofs.id, id)))[0];
+  }
+
+  /** A finished digital deliverable (PDF). Its text is extracted once, here, for the section and injection checks. */
+  async addFile(args: { milestoneId: string; workerId: string; bytes: Uint8Array; declaredMime: string }): Promise<ProofRow> {
+    const { ms, job } = await this.openMilestone(args.milestoneId, args.workerId);
+    let doc;
+    try {
+      doc = await ingestDocument(args.bytes);
+    } catch (err) {
+      throw new JobError("INVALID_SPEC", `That document could not be used (${(err as Error).message})`);
+    }
+    const id = newId("prf");
+    const storageKey = `proofs/${job.id}/${ms.id}/${id}.pdf`;
+    await this.storage.put(storageKey, args.bytes, doc.sniffedMime);
+    await this.db.transaction(async (tx) => {
+      await tx.insert(proofs).values({
+        id,
+        milestoneId: ms.id,
+        submitterId: args.workerId,
+        kind: "file",
+        storageKey,
+        mime: doc.sniffedMime,
+        sha256: doc.sha256,
+        textContent: doc.text,
+        exifJson: { declaredMime: args.declaredMime, pages: doc.pages, source: "upload" },
+      });
+      await this.attestations.append({ jobId: job.id, type: "evidence", subjectId: id, payload: { kind: "file", milestoneSeq: ms.seq, sha256: doc.sha256, mime: doc.sniffedMime, pages: doc.pages } }, tx);
+    });
+    this.events.publish(`job:${job.id}`, "proof.added", `Document received for milestone ${ms.seq} (${doc.pages} ${doc.pages === 1 ? "page" : "pages"})`);
     return (await this.db.select().from(proofs).where(eq(proofs.id, id)))[0];
   }
 

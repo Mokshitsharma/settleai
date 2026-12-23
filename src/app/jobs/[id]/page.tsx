@@ -125,6 +125,13 @@ export default async function JobPage({ params, searchParams }: PageProps<"/jobs
                       ))}
                     </ul>
                     {d.decisions[m.id] ? <DecisionCardView card={d.decisions[m.id]} proofImages={proofImages} /> : null}
+                    {d.proofs
+                      .filter((p) => p.kind === "file" && p.milestoneId === m.id && viewer !== "other")
+                      .map((p) => (
+                        <a key={p.id} href={`/api/proofs/${p.id}/image`} className="mt-3 mr-3 inline-block text-sm font-medium text-signal underline">
+                          Download the submitted document (PDF)
+                        </a>
+                      ))}
                     {m.status === "CHALLENGE_WINDOW" && waiting[m.id] ? <ChallengeCountdown endsAt={waiting[m.id]} /> : null}
                     {isWorker && (m.status === "ACTIVE" || m.status === "REJECTED") ? <SubmitProofLink milestoneId={m.id} resubmit={m.status === "REJECTED"} /> : null}
                     {user.role === "admin" && (m.status === "NEEDS_REVIEW" || m.status === "HELD") ? <AdminReview milestoneId={m.id} /> : null}

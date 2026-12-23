@@ -17,6 +17,7 @@ const SAMPLES = [
 export function ProofForm({ milestoneId, jobId, criteria }: { milestoneId: string; jobId: string; criteria: AcceptanceCriterion[] }) {
   const router = useRouter();
   const [photos, setPhotos] = useState<string[]>([]);
+  const [documents, setDocuments] = useState<string[]>([]);
   const [location, setLocation] = useState<{ lat: number; lng: number; accuracy: number } | null>(null);
   const [locError, setLocError] = useState<string | null>(null);
   const [text, setText] = useState("");
@@ -24,16 +25,19 @@ export function ProofForm({ milestoneId, jobId, criteria }: { milestoneId: strin
   const [error, setError] = useState<string | null>(null);
   const needsText = criteria.some((c) => c.evidenceType === "text");
 
-  async function upload(file: File) {
-    setBusy("Uploading photo…");
+  const needsFile = criteria.some((c) => c.evidenceType === "file");
+  const hasProof = photos.length > 0 || documents.length > 0;
+
+  async function upload(file: File, field: "photo" | "file" = "photo") {
+    setBusy(field === "file" ? "Uploading document…" : "Uploading photo…");
     setError(null);
     try {
       const form = new FormData();
-      form.append("photo", file);
+      form.append(field, file);
       const res = await fetch(`/api/milestones/${milestoneId}/proofs`, { method: "POST", body: form });
       const data = (await res.json()) as { added?: string[]; error?: { message: string } };
       if (!res.ok) throw new Error(data.error?.message ?? "Upload failed");
-      setPhotos((p) => [...p, ...(data.added ?? [])]);
+      (field === "file" ? setDocuments : setPhotos)((p) => [...p, ...(data.added ?? [])]);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -101,6 +105,24 @@ export function ProofForm({ milestoneId, jobId, criteria }: { milestoneId: strin
         </ul>
       </Panel>
 
+      {needsFile ? (
+        <label className="block text-sm font-semibold">
+          Finished document (PDF, up to 10 MB)
+          <input
+            type="file"
+            accept="application/pdf"
+            disabled={busy !== null}
+            className="mt-1 block w-full text-sm font-normal"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void upload(f, "file");
+              e.target.value = "";
+            }}
+          />
+          <span className="mt-1 block font-normal text-ink-soft">{documents.length ? `${documents.length} added. ` : ""}Put each required section under its own heading.</span>
+        </label>
+      ) : null}
+
       <section>
         <label className="flex cursor-pointer flex-col items-center justify-center rounded-[10px] border-2 border-dashed border-signal/50 bg-surface px-4 py-8 text-center hover:border-signal">
           <span className="text-lg font-semibold text-signal">Take or choose a photo</span>
@@ -159,10 +181,10 @@ export function ProofForm({ milestoneId, jobId, criteria }: { milestoneId: strin
         </label>
       ) : null}
 
-      <Button onClick={submit} disabled={busy !== null || photos.length === 0} className="w-full py-3 text-base">
+      <Button onClick={submit} disabled={busy !== null || !hasProof} className="w-full py-3 text-base">
         {busy ?? "Submit for verification"}
       </Button>
-      {photos.length === 0 ? <p className="text-center text-sm text-ink-soft">Add at least one photo first.</p> : null}
+      {!hasProof ? <p className="text-center text-sm text-ink-soft">Add at least one {needsFile ? "document or photo" : "photo"} first.</p> : null}
       {error ? <p role="alert" className="text-sm text-deny">{error}</p> : null}
     </div>
   );

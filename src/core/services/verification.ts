@@ -73,7 +73,7 @@ export class VerificationService {
       .select({ proofId: proofs.id, milestoneId: proofs.milestoneId, jobId: milestones.jobId, sha256: proofs.sha256, phash: proofs.phash })
       .from(proofs)
       .innerJoin(milestones, eq(milestones.id, proofs.milestoneId))
-      .where(and(ne(proofs.milestoneId, ms.id), isNotNull(proofs.phash)));
+      .where(and(ne(proofs.milestoneId, ms.id), isNotNull(proofs.sha256)));
     const forChecks: ProofForChecks[] = round.map((p) => ({
       id: p.id,
       kind: p.kind,
@@ -99,7 +99,9 @@ export class VerificationService {
     const images = await Promise.all(
       round.filter((p) => p.kind === "photo" && p.storageKey).slice(0, 4).map(async (p) => ({ proofId: p.id, base64: await forModel(await this.storage.get(p.storageKey!)) })),
     );
-    const texts = round.filter((p) => p.kind === "text" && p.textContent).map((p) => ({ proofId: p.id, text: p.textContent! }));
+    const texts = round
+      .filter((p) => (p.kind === "text" || p.kind === "file") && p.textContent)
+      .map((p) => ({ proofId: p.id, text: p.kind === "file" ? `(document) ${p.textContent!.slice(0, 20_000)}` : p.textContent! }));
     const { result, model, latencyMs } = await verifyMilestone(
       { db: this.db, llm: this.llm, emit },
       {
