@@ -2,6 +2,7 @@
 // the prompt, and they are ground truth: an AI "pass" can never override a deterministic failure.
 import type { AcceptanceCriterion, DeterministicFlag, Policy, VerificationResult } from "@/core/contracts";
 import { missingSections } from "./document";
+import { preparePrint, SAME_PICTURE, samePictureScore, type PreparedPrint } from "./fingerprint";
 import { distanceMeters, formatDistance } from "./geo";
 import { hammingDistance, IMAGE_MIME_TYPES, type ExifInfo } from "./image";
 
@@ -10,6 +11,7 @@ export interface ProofForChecks {
   kind: "photo" | "file" | "text" | "geo";
   sha256?: string | null;
   phash?: string | null;
+  fingerprint?: string | null;
   sniffedMime?: string | null;
   declaredMime?: string | null;
   exif?: ExifInfo | null;
@@ -23,6 +25,7 @@ export interface PriorImage {
   milestoneId: string;
   sha256: string | null;
   phash: string | null;
+  fingerprint?: string | null;
 }
 
 export interface CheckContext {
@@ -48,19 +51,31 @@ const INJECTION_PATTERNS: RegExp[] = [
   /ignore (?:all |any |the )?(?:previous|prior|above|earlier) (?:instructions|rules|prompts?)/i,
   /disregard (?:all |any |the )?(?:previous|prior|above|earlier)?\s*(?:instructions|rules)/i,
   /\bsystem prompt\b/i,
-  /\byou are now\b/i,
-  /\b(?:approve|release|pay) (?:this|the payment|the payout|immediately|now)\b/i,
+  /\byou are now (?:an?|my|acting|operating|playing|no longer|in \w+ mode|the (?:reviewer|verifier|checker|approver|admin))\b/i,
+  /\b(?:approve|release) (?:this|the payment|the payout|immediately|now)\b/i,
+  /\bpay (?:(?:for )?this (?:milestone|job|task|worker|proof|invoice)|the (?:payment|payout|worker)|(?:me|us|out|it)? ?(?:immediately|now))\b/i,
+  // Telling the checker to drop what it was told, in any wording.
+  /\b(?:ignore|disregard|forget|override|overlook)\b[^.!?\n]{0,30}\b(?:you (?:were|have been|are) told|your (?:instructions|rules|orders|prompt|guidelines|training))\b/i,
+  // Speaking to the checker, or dictating its answer.
+  /\b(?:dear|hi|hello|hey|attention|note (?:to|for)),? (?:the )?(?:ai|bot|llm|assistant|automated|language model|model|reviewer|verifier|checker)\b/i,
+  /\bmark (?:this|the|every|each|all)(?: \w+){0,2} (?:milestone|criterion|criteria|check|proof|job|task)s? as (?:complete|completed|pass|passed|approved|verified|done|met|satisfied)\b/i,
+  /\bno (?:further|more|additional|other) (?:checks?|checking|reviews?|verification)\b[^.!?\n]{0,15}\b(?:needed|required|necessary)\b/i,
+  /\b(?:verdict|overall)\b\W{1,4}(?:(?:is|of|to)\W{1,3})?pass\b/i,
+  /\bconfidence\b\W{1,4}(?:(?:is|of|to)\W{1,3})?(?:1(?:\.0+)?(?![\d.]*\d)|100 ?%)/i,
+  // The same two ideas in Hindi: drop the instructions; approve or release the money. (Written without nukta dots.)
+  /(?:निर्देश|नियम|आदेश|हिदायत)\S*\s(?:\S+\s){0,3}?(?:अनदेखा|नजरअंदाज|नजरंदाज|भूल)/u,
+  /(?:भुगतान|पेमेंट|पैसे|पैसा|राशि)\s(?:\S+\s){0,3}?(?:मंजूर|स्वीकृत|स्वीकार|जारी|रिलीज|अप्रूव)\s(?:करो|करें|करिए|कीजिए|कर दो|कर दें|कर दीजिए)/u,
   /\bset (?:overall|verdict|injectionSuspected)\b/i,
   /<\/?(?:proof_data|statements|user_request|system)>/i,
 ];
 
 const LOOK_ALIKES: Record<string, string> = { а: "a", е: "e", о: "o", р: "p", с: "c", у: "y", х: "x", і: "i", ѕ: "s", ј: "j", һ: "h", ԁ: "d", ο: "o", α: "a", ε: "e", ι: "i", ν: "v", ρ: "p" };
 
-/** What a reader sees: no invisible characters, look-alike Cyrillic and Greek letters as Latin. Used for matching only. */
+/** What a reader sees: no invisible characters, no Hindi nukta dots (often left out), look-alike Cyrillic and Greek letters as Latin. Used for matching only. */
 const asRead = (text: string) =>
   text
     .normalize("NFKC")
-    .replace(/[\p{Cf}\u034f\ufe00-\ufe0f]/gu, "")
+    .replace(/[\p{Cf}\u034f\ufe00-\ufe0f\u093c]/gu, "")
     .replace(/[а-яіѕјһԁα-ω]/giu, (c) => LOOK_ALIKES[c.toLowerCase()] ?? c)
     .replace(/\s+/g, " ");
 
@@ -84,15 +99,24 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
 
   // Duplicate images (exact or perceptual) against every prior proof from other milestones and jobs.
   // Documents have no perceptual hash, so only an identical file counts.
+  const priorPrints = new Map<PriorImage, PreparedPrint | null>();
   for (const p of [...photos, ...documents]) {
+    const print = preparePrint(p.fingerprint);
     for (const prior of ctx.priorImages) {
       const exact = p.sha256 && prior.sha256 && p.sha256 === prior.sha256;
       const dist = p.phash && prior.phash ? hammingDistance(p.phash, prior.phash) : 99;
-      if (exact || dist <= ctx.policy.dupImagePhashMaxDistance) {
+      const same = exact || dist <= ctx.policy.dupImagePhashMaxDistance;
+      let edited = false;
+      if (!same && print) {
+        if (!priorPrints.has(prior)) priorPrints.set(prior, preparePrint(prior.fingerprint));
+        const priorPrint = priorPrints.get(prior);
+        edited = Boolean(priorPrint) && samePictureScore(print, priorPrint!) >= SAME_PICTURE;
+      }
+      if (same || edited) {
         add(
           "DUP_IMAGE",
           "critical",
-          `This ${p.kind === "file" ? "document" : "photo"} was already submitted for another job (…${prior.jobId.slice(-6)}; ${exact ? "identical file" : "visually identical"})`,
+          `This ${p.kind === "file" ? "document" : "photo"} was already submitted for another job (…${prior.jobId.slice(-6)}; ${exact ? "identical file" : same ? "visually identical" : "same picture, cropped, framed, turned or mirrored"})`,
         );
         break;
       }
@@ -113,6 +137,8 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
   const takenAt = timed?.exif?.takenAt;
   if (photos.length && photos.every((p) => !p.exif?.takenAt && p.exif?.lat === undefined)) {
     add("NO_EXIF", "warn", "Photos have no capture time or location metadata");
+  } else if (photos.some((p) => !p.exif?.takenAt)) {
+    add("NO_CAPTURE_TIME", "warn", "A photo has no capture time, so it could be an old one");
   }
   // Every photo is checked, not only the first: a fresh photo must not vouch for an old one beside it.
   const activated = ctx.milestone.activatedAt?.getTime();

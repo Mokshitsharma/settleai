@@ -23,6 +23,7 @@ const SIGNAL_LABEL: Record<string, string> = {
   GPS_MISMATCH: "Wrong location",
   EXIF_TIME_MISMATCH: "Capture time off",
   NO_EXIF: "No photo metadata",
+  NO_CAPTURE_TIME: "No capture time",
   INJECTION_SUSPECTED: "Instructions hidden in evidence",
   AMOUNT_ANOMALY: "Unusual amount",
   LOW_TRUST: "Low trust score",

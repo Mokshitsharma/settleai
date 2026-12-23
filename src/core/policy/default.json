@@ -9,6 +9,7 @@
   "dupImagePhashMaxDistance": 6,
   "gpsDefaultRadiusM": 150,
   "exifWindowMinutes": 90,
+  "reviewWithoutCaptureTime": true,
   "weights": {
     "LOW_VERIFICATION_CONFIDENCE": 20, "CRITERION_UNCLEAR": 15, "CRITERION_FAIL": 15,
     "DUP_IMAGE": 60, "GPS_MISMATCH": 35, "EXIF_TIME_MISMATCH": 25, "NO_EXIF": 10,

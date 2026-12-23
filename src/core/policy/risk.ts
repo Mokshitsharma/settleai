@@ -93,6 +93,7 @@ export function computeRisk(input: RiskInput): RiskOutcome {
     if (v.overall !== "pass") reasons.push(`Verification is ${v.overall}, not pass`);
     if (score >= p.reviewAt) reasons.push(`Score ${score} is at or above the review threshold ${p.reviewAt}`);
     if (v.injectionSuspected || flagCodes.some((c) => p.forceReviewFlags.includes(c))) reasons.push("Evidence contains instruction-like text");
+    if (p.reviewWithoutCaptureTime && flagCodes.some((c) => c === "NO_EXIF" || c === "NO_CAPTURE_TIME")) reasons.push("A photo has no capture time");
     if (input.amountMinor > limit) {
       reasons.push(`${formatMinor(input.amountMinor)} is above the automatic release limit of ${formatMinor(limit)}`);
       signals.push({ code: "ABOVE_AUTO_RELEASE_LIMIT", points: 0, detail: `Auto-release limit ${formatMinor(limit)}` });

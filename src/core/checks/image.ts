@@ -4,6 +4,7 @@ import exifr from "exifr";
 import { fileTypeFromBuffer } from "file-type";
 import sharp from "sharp";
 import { sha256Hex } from "@/core/mandates/canonical";
+import { fingerprint } from "./fingerprint";
 
 // One image at a time and no decoded-image cache: libvips memory sits outside the JS heap limit.
 sharp.cache(false);
@@ -43,6 +44,7 @@ export interface ExifInfo {
 export interface IngestedImage {
   sha256: string;
   phash: string; // 64-bit difference hash, 16 hex chars
+  fingerprint: string; // small grey copy, finds edited copies (fingerprint.ts)
   sniffedMime: string | null;
   width: number;
   height: number;
@@ -113,6 +115,7 @@ export async function ingestImage(bytes: Uint8Array, opts: { fallbackOffset?: st
   return {
     sha256: sha256Hex(bytes),
     phash: await differenceHash(bytes),
+    fingerprint: await fingerprint(bytes),
     sniffedMime: type?.mime ?? null,
     width: meta.width ?? 0,
     height: meta.height ?? 0,

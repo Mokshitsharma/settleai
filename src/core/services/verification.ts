@@ -1,7 +1,7 @@
 // Verification pipeline (spec §8.4–8.5): deterministic checks -> AI verification -> merge -> risk decision
 // -> milestone transition (and a release in its challenge window for AUTO_RELEASE). Any failure degrades
 // to human review; nothing here can move money.
-import { and, avg, count, eq, gte, isNotNull, ne } from "drizzle-orm";
+import { and, avg, count, eq, gte, isNotNull, ne, sql } from "drizzle-orm";
 import type { Db } from "@/core/db/client";
 import { jobs, mandates, milestones, proofs, releases, riskAssessments, users, verifications } from "@/core/db/schema";
 import type { AcceptanceCriterion, IntentMandatePayload, JobSpec } from "@/core/contracts";
@@ -70,7 +70,7 @@ export class VerificationService {
     // 1. Deterministic checks.
     emit("agent.step", "Extracting EXIF and checking for duplicate photos");
     const prior = await this.db
-      .select({ proofId: proofs.id, milestoneId: proofs.milestoneId, jobId: milestones.jobId, sha256: proofs.sha256, phash: proofs.phash })
+      .select({ proofId: proofs.id, milestoneId: proofs.milestoneId, jobId: milestones.jobId, sha256: proofs.sha256, phash: proofs.phash, fingerprint: sql<string | null>`${proofs.exifJson}->>'fingerprint'` })
       .from(proofs)
       .innerJoin(milestones, eq(milestones.id, proofs.milestoneId))
       .where(and(ne(proofs.milestoneId, ms.id), isNotNull(proofs.sha256)));
@@ -79,6 +79,7 @@ export class VerificationService {
       kind: p.kind,
       sha256: p.sha256,
       phash: p.phash,
+      fingerprint: (p.exifJson as { fingerprint?: string } | null)?.fingerprint ?? null,
       sniffedMime: p.mime,
       declaredMime: (p.exifJson as { declaredMime?: string } | null)?.declaredMime ?? null,
       exif: p.kind === "photo" ? (p.exifJson as ExifInfo) : null,

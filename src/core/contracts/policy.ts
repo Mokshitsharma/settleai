@@ -31,6 +31,8 @@ export const Policy = z
     dupImagePhashMaxDistance: z.number().int().nonnegative(),
     gpsDefaultRadiusM: z.number().positive(),
     exifWindowMinutes: z.number().positive(),
+    /** A photo without a capture time goes to a person. Saved policies from before this setting get it switched on. */
+    reviewWithoutCaptureTime: z.boolean().default(true),
     weights: z.record(SignalCode, z.number()),
     hardHoldFlags: z.array(z.string()),
     forceReviewFlags: z.array(z.string()),

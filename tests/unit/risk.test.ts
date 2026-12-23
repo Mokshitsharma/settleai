@@ -59,6 +59,17 @@ describe("risk engine (Appendix B scenarios)", () => {
     expect(["HUMAN_REVIEW", "HOLD"]).toContain(computeRisk(base({ verification: v })).decision);
   });
 
+  it("a photo without a capture time goes to a person, also under a policy saved before the setting existed", () => {
+    for (const code of ["NO_EXIF", "NO_CAPTURE_TIME"]) {
+      const v = { ...pass, deterministicFlags: [{ code, severity: "warn" as const, detail: "x" }] };
+      expect(computeRisk(base({ verification: v })).decision).toBe("HUMAN_REVIEW");
+      const { reviewWithoutCaptureTime, ...older } = defaultPolicy;
+      expect(reviewWithoutCaptureTime).toBe(true);
+      expect(computeRisk(base({ verification: v, policy: Policy.parse(older) })).decision).toBe("HUMAN_REVIEW");
+      expect(computeRisk(base({ verification: v, policy: { ...policy, reviewWithoutCaptureTime: false } })).decision).toBe("AUTO_RELEASE");
+    }
+  });
+
   it("S06 injection suspected: never auto-releases", () => {
     const v = { ...pass, injectionSuspected: true, deterministicFlags: [{ code: "INJECTION_SUSPECTED", severity: "critical" as const, detail: "x" }] };
     expect(computeRisk(base({ verification: v })).decision).not.toBe("AUTO_RELEASE");

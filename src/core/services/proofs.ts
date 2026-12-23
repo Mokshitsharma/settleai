@@ -54,7 +54,9 @@ export class ProofService {
     const id = newId("prf");
     const storageKey = `proofs/${job.id}/${ms.id}/${id}.jpg`;
     await this.storage.put(storageKey, img.stored, "image/jpeg");
-    const exifJson = { ...img.exif, width: img.width, height: img.height, declaredMime: args.declaredMime, source: args.source ?? "upload" };
+    // Demo samples are all crops of the same few pictures, so an edited-copy match between them would mean nothing.
+    const fingerprint = args.source === "demo_sample" ? undefined : img.fingerprint;
+    const exifJson = { ...img.exif, fingerprint, width: img.width, height: img.height, declaredMime: args.declaredMime, source: args.source ?? "upload" };
     await this.db.transaction(async (tx) => {
       await tx.insert(proofs).values({
         id,
