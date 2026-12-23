@@ -118,4 +118,4 @@ flowchart TD
 ---
 
 ## 7. Known Scope Limitations
-- **Digital Deliverable Uploads (Scenarios S07 & S08 Not Built):** Only physical delivery photo proofs with EXIF and perceptual hashing are supported in the MVP. Document/PDF deliverables with section extraction (scenarios S07 and S08 in `eval/scenarios.json`) are not built.
+- **Digital deliverables (scenarios S07 and S08):** Only PDF files are read. A required section counts only when its name stands alone as a heading with content under it. A scanned PDF has no text, so it goes to a person. Quality and originality of the content are not judged offline.

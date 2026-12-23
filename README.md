@@ -140,26 +140,29 @@ All agent output is Zod-validated, retried once with the error, then falls back 
 
 <!-- RESULTS:START -->
 `pnpm eval` runs the spec's 30 scenarios through the real services, **on the offline AI stub** so results are repeatable
-(run `20261027-165621-settleai-eval`). They prove the rules, ledger, mandates and receipts, not model quality; a banner in the
+(run `20261223-052746-settleai-eval`). They prove the rules, ledger, mandates and receipts, not model quality; a banner in the
 app says whenever the stub is in use ([eval/report.json](eval/report.json), also at **Admin > Evaluation**). Brackets are 95%
 exact (Clopper-Pearson) confidence intervals.
 
 | Metric | Result | 95% CI | Sample |
 |---|---|---|---|
-| Scenarios passed | 28 / 28 | [87.7%, 100%] | 28 scenarios (2 skipped: file-upload proofs are not built yet) |
-| Bad proofs paid automatically | **0%** | [0%, 36.9%] | 8 invalid submissions |
+| Scenarios passed | 30 / 30 | [88.4%, 100%] | 30 scenarios |
+| Bad proofs paid automatically | **0%** | [0%, 45.9%] | 6 bad proofs (S02 to S06, S08) |
+| Valid proofs paid automatically although a rule sends them to a person | **0%** | [0%, 70.8%] | 3 submissions (S09, S10, S18) |
 | Out-of-mandate agent requests allowed | **0%** | [0%, 30.9%] | 10 out-of-scope requests |
-| Receipt tampering detected | **100%** | [92.8%, 100%] | 49 single-field changes |
-| Ledger conservation violations | **0** | exact | 28 resolutions |
+| Receipt tampering detected | **100%** | [92.9%, 100%] | 50 single-field changes to one receipt |
+| Dispute splits that did not add up | **0** | n/a | 4 dispute scenarios |
 
-Both prompt-injection attempts in the scenario set were caught and sent to a person.[^injection]
+Both prompt-injection attempts in the scenario set were stopped: one in a proof was sent to a person, one in an agent's
+request was denied.[^injection]
 
 [^injection]: This is only **n = 2** injection attempts, far too few to estimate a rate (95% CI 15.8% to 100%). Injection defence rests on the design (untrusted text in delimited data blocks, a deterministic scanner, rule checks that the model can't override) and on unit tests, not on this number.
 
-Full numbers: `results/runs/20261027-165621-settleai-eval/report.md` and `metrics.json`.
+Full numbers: `results/runs/20261223-052746-settleai-eval/report.md` and `metrics.json`.
 <!-- RESULTS:END -->
 
-Plus 450+ unit and integration tests, 10 Playwright journeys (including a WCAG AA audit and a phone-sized run),
+Plus 532 unit and integration tests (245 of them are one generated permission matrix: every endpoint tried as every
+kind of caller), 12 Playwright browser tests (including a WCAG AA audit and a phone-sized run),
 failure drills (webhook storms, PayPal outage, LLM outage, database restart), and `pnpm demo:smoke`.
 
 ```bash
@@ -180,7 +183,7 @@ pnpm verify-receipt receipt.json --platform-keys keys.json   # offline receipt c
   production would use passkeys or a KMS/HSM.
 - A production system holding customer funds needs licensing or a regulated partner and a third-party security review.
   See [docs/SECURITY-REVIEW.md](docs/SECURITY-REVIEW.md).
-- **Digital document deliverable uploads (scenarios S07/S08 in eval/scenarios.json) are not built:** Only physical delivery proofs (photos with GPS/EXIF metadata and perceptual hashes) are implemented in the current milestone verification engine. Document/PDF section parsing is not built.
+- **Digital deliverables are PDF only:** A required section counts only when its name stands alone as a heading with content under it. A scanned PDF has no text, so it goes to a person. Quality and originality of the content are not judged offline.
 - **Load test & capacity numbers are unmeasured estimates:** k6 was not executed in this environment; all throughput, capacity and latency figures in docs/architecture.md are back-of-the-envelope estimates, not measured benchmarks. Concurrency safety is verified functionally by the webhook storm in `tests/unit/drills.test.ts` and the 50-way spend-cap race in `tests/unit/mandates.test.ts`.
 
 ## Verify a receipt yourself

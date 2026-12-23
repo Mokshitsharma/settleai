@@ -15,7 +15,7 @@ v2.0, not v2.1; the build plan is §19. History and deviations remain in `docs/S
 | `pnpm lint` (run before the security session's final edits) | 0 errors, 1 warning (`k6/load-test.js`) |
 | `pnpm audit --prod` (same run) | 0 known vulnerabilities |
 | `pnpm e2e` (before those edits settled) | 7/10; the 3 failures passed on re-run, so slow dev compiles are the likely cause |
-| `pnpm eval` | 28/28, 2 skipped (S07, S08), **offline stub only** |
+| `pnpm eval` (23 Dec 2026) | 30/30, none skipped, **offline stub only** |
 | Production server memory | 313 MB after light use; Render free allows 512 MB |
 
 Branches: `main` 213c106 (pushed). `hardening/2026-10` (98c466f) has 9 unmerged commits. `hardening-gaps` has those plus 2.
@@ -55,7 +55,7 @@ Branches: `main` 213c106 (pushed). `hardening/2026-10` (98c466f) has 9 unmerged 
 | T305 reconciliation | DONE (mock) | `tests/unit/reconciliation.test.ts`; not run live |
 | T306 dispute, chain UI | DONE | e2e J3, J7 |
 | T401 AG Grid | DONE | 6 admin grid pages, CSV export; Community only, no AG Studio; `/jobs` grid unconfirmed |
-| T402 eval | PARTIAL | Stub only; S07, S08 not built; `EVAL_LIVE` never recorded |
+| T402 eval | PARTIAL | Stub only; S07, S08 built 23 Dec 2026; `EVAL_LIVE` never recorded |
 | T403 policy editor | DONE | `tests/e2e/admin.spec.ts` |
 | T404 design, a11y | PARTIAL | axe and phone e2e pass; screens not reviewed by eye; default Next assets in `public/` |
 | T405 P2 items | MISSING | No Invoicing, Elastic, APIMatic, Postman |
@@ -152,7 +152,6 @@ Prize-stacking limit comes from `docs/STATUS.md`; confirm on Devpost.
 
 ## CUT (proposed; nothing is cut until you approve)
 
-- S07, S08 document proofs (disclosed in README)
 - JS SDK v6, if a return URL gives a stable checkout
 - AG Studio, APIMatic, Elastic, A2A card, claim flow, notifications, currency display
 - k6 load test, Terraform apply

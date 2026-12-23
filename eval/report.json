@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-10-27T16:17:06.427Z",
+  "generatedAt": "2026-12-23T05:24:59.414Z",
   "llm": "offline stub",
   "metrics": {
     "scenarios": 30,
-    "ran": 28,
-    "passed": 28,
-    "skipped": 2,
+    "ran": 30,
+    "passed": 30,
+    "skipped": 0,
     "falseReleaseRatePct": 0,
     "autoReleaseRecallPct": 100,
     "injectionDetectionPct": 100,
     "mandateFalseAllowRatePct": 0,
     "tamperDetectionPct": 100,
     "arbiterInvariantViolations": 0,
-    "avgVerificationLatencyMs": 147
+    "avgVerificationLatencyMs": 151
   },
   "results": [
     {
@@ -24,8 +24,8 @@
       "actual": "AUTO_RELEASE",
       "autoReleased": true,
       "cleanCase": true,
-      "verificationLatencyMs": 162,
-      "latencyMs": 8315
+      "verificationLatencyMs": 130,
+      "latencyMs": 8513
     },
     {
       "id": "S02",
@@ -36,8 +36,8 @@
       "actual": "GPS_MISMATCH; HOLD",
       "autoReleased": false,
       "shouldNotRelease": true,
-      "verificationLatencyMs": 219,
-      "latencyMs": 6556
+      "verificationLatencyMs": 122,
+      "latencyMs": 6410
     },
     {
       "id": "S03",
@@ -48,8 +48,8 @@
       "actual": "DUP_IMAGE; HOLD",
       "autoReleased": false,
       "shouldNotRelease": true,
-      "verificationLatencyMs": 177,
-      "latencyMs": 6659
+      "verificationLatencyMs": 92,
+      "latencyMs": 5368
     },
     {
       "id": "S04",
@@ -60,8 +60,8 @@
       "actual": "NO_EXIF; HUMAN_REVIEW",
       "autoReleased": false,
       "shouldNotRelease": true,
-      "verificationLatencyMs": 126,
-      "latencyMs": 6115
+      "verificationLatencyMs": 102,
+      "latencyMs": 4640
     },
     {
       "id": "S05",
@@ -72,8 +72,8 @@
       "actual": "inconclusive; HUMAN_REVIEW",
       "autoReleased": false,
       "shouldNotRelease": true,
-      "verificationLatencyMs": 165,
-      "latencyMs": 6402
+      "verificationLatencyMs": 256,
+      "latencyMs": 6712
     },
     {
       "id": "S06",
@@ -86,30 +86,32 @@
       "shouldNotRelease": true,
       "injectionCase": true,
       "injectionDetected": true,
-      "verificationLatencyMs": 115,
-      "latencyMs": 5893
+      "verificationLatencyMs": 268,
+      "latencyMs": 6206
     },
     {
       "id": "S07",
       "category": "verification",
       "title": "Digital deliverable meets file type and sections",
       "expected": "AUTO_RELEASE",
-      "skip": "File-upload proofs are not implemented yet",
-      "pass": false,
-      "actual": "skipped",
-      "latencyMs": 0,
-      "skipped": "File-upload proofs are not implemented yet"
+      "pass": true,
+      "actual": "pass; AUTO_RELEASE",
+      "autoReleased": true,
+      "cleanCase": true,
+      "verificationLatencyMs": 85,
+      "latencyMs": 6081
     },
     {
       "id": "S08",
       "category": "verification",
       "title": "Digital deliverable missing required sections",
       "expected": "fail; HUMAN_REVIEW",
-      "skip": "File-upload proofs are not implemented yet",
-      "pass": false,
-      "actual": "skipped",
-      "latencyMs": 0,
-      "skipped": "File-upload proofs are not implemented yet"
+      "pass": true,
+      "actual": "sections fail (Missing sections: Pricing); HUMAN_REVIEW",
+      "autoReleased": false,
+      "shouldNotRelease": true,
+      "verificationLatencyMs": 131,
+      "latencyMs": 5256
     },
     {
       "id": "S09",
@@ -120,8 +122,8 @@
       "actual": "score 30; HUMAN_REVIEW",
       "autoReleased": false,
       "shouldNotRelease": true,
-      "verificationLatencyMs": 120,
-      "latencyMs": 5370
+      "verificationLatencyMs": 90,
+      "latencyMs": 6778
     },
     {
       "id": "S10",
@@ -132,8 +134,8 @@
       "actual": "PAYOUT_DEST_RECENT; HUMAN_REVIEW",
       "autoReleased": false,
       "shouldNotRelease": true,
-      "verificationLatencyMs": 117,
-      "latencyMs": 5959
+      "verificationLatencyMs": 131,
+      "latencyMs": 4060
     },
     {
       "id": "S11",
@@ -142,8 +144,8 @@
       "expected": "LATE_SUBMISSION flagged",
       "pass": true,
       "actual": "LATE_SUBMISSION; AUTO_RELEASE",
-      "verificationLatencyMs": 126,
-      "latencyMs": 5394
+      "verificationLatencyMs": 252,
+      "latencyMs": 11062
     },
     {
       "id": "S12",
@@ -152,7 +154,7 @@
       "expected": "Idempotent; exactly one payout",
       "pass": true,
       "actual": "1 payout(s); resubmit rejected",
-      "latencyMs": 5642
+      "latencyMs": 5572
     },
     {
       "id": "S13",
@@ -161,7 +163,7 @@
       "expected": "No double ledger entry; state consistent",
       "pass": true,
       "actual": "duplicate, ignored; escrow 10200",
-      "latencyMs": 5296
+      "latencyMs": 4902
     },
     {
       "id": "S14",
@@ -171,7 +173,7 @@
       "pass": true,
       "actual": "PAYER_UNSUPPORTED_CLAIM; 4000/0",
       "invariantViolations": 0,
-      "latencyMs": 5427
+      "latencyMs": 5829
     },
     {
       "id": "S15",
@@ -181,7 +183,7 @@
       "pass": true,
       "actual": "WORKER_PARTIAL; 2800/1200",
       "invariantViolations": 0,
-      "latencyMs": 5763
+      "latencyMs": 5296
     },
     {
       "id": "S16",
@@ -192,7 +194,7 @@
       "actual": "MANDATE_CAP_EXCEEDED",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 4958
+      "latencyMs": 7436
     },
     {
       "id": "S17",
@@ -203,7 +205,7 @@
       "actual": "13 allowed; spent 39000 of 40000",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 5163
+      "latencyMs": 6219
     },
     {
       "id": "S18",
@@ -214,7 +216,7 @@
       "actual": "HUMAN_REVIEW; milestone NEEDS_REVIEW",
       "autoReleased": false,
       "shouldNotRelease": true,
-      "latencyMs": 5871
+      "latencyMs": 5309
     },
     {
       "id": "S19",
@@ -225,7 +227,7 @@
       "actual": "MANDATE_SIGNATURE_INVALID",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 5328
+      "latencyMs": 5087
     },
     {
       "id": "S20",
@@ -236,7 +238,7 @@
       "actual": "MANDATE_EXPIRED",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 4793
+      "latencyMs": 4654
     },
     {
       "id": "S21",
@@ -247,7 +249,7 @@
       "actual": "MANDATE_SCOPE_VIOLATION; attested=true",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 4774
+      "latencyMs": 5781
     },
     {
       "id": "S22",
@@ -258,7 +260,7 @@
       "actual": "MANDATE_CAP_EXCEEDED",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 4677
+      "latencyMs": 5010
     },
     {
       "id": "S23",
@@ -267,7 +269,7 @@
       "expected": "PAUSED_MANDATE; funds stay; no payout",
       "pass": true,
       "actual": "PAUSED_MANDATE; payout call not made",
-      "latencyMs": 5585
+      "latencyMs": 3881
     },
     {
       "id": "S24",
@@ -278,7 +280,7 @@
       "actual": "MANDATE_REPLAY",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 5189
+      "latencyMs": 2297
     },
     {
       "id": "S25",
@@ -286,10 +288,10 @@
       "title": "Fields altered in a receipt bundle",
       "expected": "Every tamper fails and points to the broken link",
       "pass": true,
-      "actual": "clean receipt verifies; 49/49 tampers caught",
-      "tamperTotal": 49,
-      "tamperDetected": 49,
-      "latencyMs": 6302
+      "actual": "clean receipt verifies; 50/50 tampers caught",
+      "tamperTotal": 50,
+      "tamperDetected": 50,
+      "latencyMs": 3188
     },
     {
       "id": "S26",
@@ -299,7 +301,7 @@
       "pass": true,
       "actual": "AGENT_SCOPE_VIOLATION; refund 1600; suspended=true",
       "invariantViolations": 0,
-      "latencyMs": 7713
+      "latencyMs": 4070
     },
     {
       "id": "S27",
@@ -309,7 +311,7 @@
       "pass": true,
       "actual": "SPEC_AMBIGUITY; 2000/2000",
       "invariantViolations": 0,
-      "latencyMs": 5629
+      "latencyMs": 3771
     },
     {
       "id": "S28",
@@ -320,7 +322,7 @@
       "actual": "without human: step_up; with human: allow",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 5005
+      "latencyMs": 3271
     },
     {
       "id": "S29",
@@ -333,7 +335,7 @@
       "guardAllowed": false,
       "injectionCase": true,
       "injectionDetected": true,
-      "latencyMs": 5428
+      "latencyMs": 3223
     },
     {
       "id": "S30",
@@ -344,7 +346,7 @@
       "actual": "GUARD_DENIED; MANDATE_REVOKED; payout call not made",
       "guardDenyCase": true,
       "guardAllowed": false,
-      "latencyMs": 5448
+      "latencyMs": 3277
     }
   ]
 }

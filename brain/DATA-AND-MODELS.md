@@ -12,8 +12,8 @@ Scoping, verification and arbiter agents in `src/core/agents`, selected by `LLM_
 
 ## Evaluation
 
-The README reports results from run `20261027-165621-settleai-eval`. `pnpm eval` was not reproduced in this review, so those figures are not confirmed here.
+The README reports results from run `20261223-052746-settleai-eval` (`pnpm eval`, offline stub, 30 of 30 scenarios passed).
 
 ## Limitations
 
-Sample sizes are small: for example, 2 prompt-injection attempts and 8 invalid submissions. Scenarios S07 and S08 are not built.
+Sample sizes are small: for example, 2 prompt-injection attempts and 6 bad proofs.

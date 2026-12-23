@@ -1,0 +1,14 @@
+{
+  "run_id": "20261223-052746-settleai-eval",
+  "project": "settleai",
+  "started_at": "2026-12-23T05:24:59.414Z",
+  "git_sha": "45ba239c46ebc368579d11d3621617634980b685",
+  "git_dirty": false,
+  "seed": 20261026,
+  "command": "pnpm eval",
+  "environment": {
+    "node": "v20+",
+    "database": "PGlite (in-memory Postgres)",
+    "llm": "offline stub"
+  }
+}

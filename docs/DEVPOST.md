@@ -77,8 +77,8 @@ AG Grid Community features used: the Theming API (Quartz, styled with our design
 ## Accomplishments we're proud of
 
 - An agent's out-of-mandate action is denied before any money moves, whatever the model proposes.
-- In 28 repeatable scenarios run on fixtures, no bad proof was auto-paid, and 49 of 49 single-field receipt tampers were caught. Two document-upload scenarios are skipped because that feature isn't built.
-- 450+ unit and integration tests, 10 browser journeys including a WCAG AA audit and a phone-sized run, and failure drills for webhook storms and PayPal and LLM outages.
+- In 30 repeatable scenarios run on fixtures, none of the 6 bad proofs was auto-paid, and 50 of 50 single-field changes to one receipt were caught.
+- 532 unit and integration tests (245 of them one generated permission matrix), 12 browser tests including a WCAG AA audit and a phone-sized run, and failure drills for webhook storms and PayPal and LLM outages.
 
 ## What we learned
 

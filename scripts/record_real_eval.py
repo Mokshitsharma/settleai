@@ -89,6 +89,7 @@ def main():
     clean = [r for r in ran if r.get("cleanCase")]
     inj = [r for r in ran if r.get("injectionCase")]
     deny = [r for r in ran if r.get("guardDenyCase")]
+    splits = [r for r in ran if "invariantViolations" in r]  # only the dispute scenarios check the split
     tamper_tot = sum(r.get("tamperTotal", 0) for r in ran)
     tamper_det = sum(r.get("tamperDetected", 0) for r in ran)
 
@@ -99,7 +100,7 @@ def main():
         "injection_detection_rate": clopper_pearson(sum(1 for r in inj if r.get("injectionDetected")), len(inj)),
         "mandate_false_allow_rate": clopper_pearson(sum(1 for r in deny if r.get("guardAllowed")), len(deny)),
         "tamper_detection_rate": clopper_pearson(tamper_det, tamper_tot),
-        "arbiter_invariant_violations": {"value": m["arbiterInvariantViolations"], "ci_low": 0, "ci_high": 0, "n": len(ran)},
+        "arbiter_invariant_violations": {"value": m["arbiterInvariantViolations"], "ci_low": None, "ci_high": None, "n": len(splits)},
         "avg_verification_latency_ms": {"value": m["avgVerificationLatencyMs"], "ci_low": None, "ci_high": None, "n": len(ran)},
     }
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
@@ -114,11 +115,11 @@ def main():
         "| Metric | Measured | 95% Confidence Interval | Sample Size |",
         "|---|---|---|---|",
         f"| Scenario pass rate | {pct(metrics['scenarios_passed']['value'])} | [{pct(metrics['scenarios_passed']['ci_low'])}, {pct(metrics['scenarios_passed']['ci_high'])}] | n = {metrics['scenarios_passed']['n']} scenarios |",
-        f"| Bad proofs paid (false release) | {pct(metrics['false_release_rate']['value'])} | [{pct(metrics['false_release_rate']['ci_low'])}, {pct(metrics['false_release_rate']['ci_high'])}] | n = {metrics['false_release_rate']['n']} invalid submissions |",
+        f"| Submissions paid that needed a person (false release) | {pct(metrics['false_release_rate']['value'])} | [{pct(metrics['false_release_rate']['ci_low'])}, {pct(metrics['false_release_rate']['ci_high'])}] | n = {metrics['false_release_rate']['n']} submissions that must not be paid automatically |",
         f"| Out-of-mandate agent requests allowed | {pct(metrics['mandate_false_allow_rate']['value'])} | [{pct(metrics['mandate_false_allow_rate']['ci_low'])}, {pct(metrics['mandate_false_allow_rate']['ci_high'])}] | n = {metrics['mandate_false_allow_rate']['n']} out-of-scope requests |",
         f"| Receipt tampering caught | {pct(metrics['tamper_detection_rate']['value'])} | [{pct(metrics['tamper_detection_rate']['ci_low'])}, {pct(metrics['tamper_detection_rate']['ci_high'])}] | n = {metrics['tamper_detection_rate']['n']} single-field modifications |",
         f"| Prompt injection caught | {pct(metrics['injection_detection_rate']['value'])} | [{pct(metrics['injection_detection_rate']['ci_low'])}, {pct(metrics['injection_detection_rate']['ci_high'])}] | n = {metrics['injection_detection_rate']['n']} injected attempts |",
-        f"| Ledger conservation violations | {metrics['arbiter_invariant_violations']['value']} | exact 0 | n = {metrics['arbiter_invariant_violations']['n']} resolutions |",
+        f"| Dispute splits that did not add up | {metrics['arbiter_invariant_violations']['value']} | n/a | n = {metrics['arbiter_invariant_violations']['n']} dispute scenarios |",
         "",
         f"Full numbers: `results/runs/{run_id}/report.md` and `metrics.json`.",
     ]

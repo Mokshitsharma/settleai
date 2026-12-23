@@ -44,5 +44,5 @@ Payers and their AI agents, workers, and platform admins. Built for the PayPal A
 
 ## Open questions
 
-- Digital document deliverables (scenarios S07 and S08) are not built.
+- Digital deliverables are accepted as PDF only.
 - Production plans: TBD – needs owner input.
