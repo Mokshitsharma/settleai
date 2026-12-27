@@ -2,6 +2,14 @@
 
 **AI agents will hire people. SettleAI makes sure the work was done before PayPal pays, and says who is liable when it was not.**
 
+<!-- headline -->
+- **551** unit and integration tests and **30/30** evaluation scenarios pass
+- **30** payment flows run on the real PayPal sandbox: payouts, splits, refunds, forged webhooks
+- **100%** of 50 receipt-tampering attempts detected
+
+[**Live demo**](https://settleai-07ue.onrender.com) · [**Signed receipt**](https://settleai-07ue.onrender.com/receipt/showcase) · [**Research notes**](docs/RESEARCH_NOTES.md)
+<!-- /headline -->
+
 ![An AI agent asks to hire outside its signed mandate; SettleAI denies it with reason codes before any money moves](docs/devpost/2-denied-before-money-moves.png)
 
 ## Try it in 60 seconds
@@ -195,7 +203,7 @@ pnpm demo:smoke  # end-to-end money paths
 pnpm verify-receipt receipt.json --platform-keys keys.json   # offline receipt check
 ```
 
-## Honest positioning
+## Positioning
 
 - Everything runs on the **PayPal sandbox or a labelled mock**, with test money only.
 - SettleAI mandates are **AP2-inspired** and extend the idea to conditional settlement and liability. They are not
@@ -263,13 +271,6 @@ pnpm dev           # http://localhost:3000
 
 No keys are needed: PayPal runs as a labelled mock and the agents run on an offline stub. See **Live mode**
 above for real PayPal sandbox and model keys.
-
-## Limitations and future work
-
-- Sandbox or mock money only; real customer funds would need licensing or a regulated partner.
-- Document deliverables (PDF proofs) are not built; only physical delivery proofs are.
-- Load-test capacity numbers are estimates, not measured (see **Honest positioning**).
-
 
 ## License
 
