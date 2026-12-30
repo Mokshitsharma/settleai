@@ -29,9 +29,11 @@ export function exactInterval(k: number, n: number): [number, number] {
 
 /**
  * 95% interval for a rate over groups of related results (six copies of one photo tend to fail together): draws whole
- * groups again, 10,000 times, with a fixed seed.
+ * groups again, 10,000 times, with a fixed seed. Without any failure (or any hit) that would claim certainty, so then it is the
+ * exact interval with every group counted once.
  */
 export function groupedInterval(groups: { hits: number; of: number }[]): [number, number] {
+  if (groups.every((g) => g.hits === g.of) || groups.every((g) => g.hits === 0)) return exactInterval(groups[0].hits ? groups.length : 0, groups.length);
   let s = 20261230;
   const next = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
   const rates = Array.from({ length: 10_000 }, () => {

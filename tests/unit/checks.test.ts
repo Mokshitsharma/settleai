@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import defaultPolicy from "@/core/policy/default.json";
 import { Policy, type AcceptanceCriterion } from "@/core/contracts";
 import { runDeterministicChecks, scanForInjection, type ProofForChecks } from "@/core/checks/deterministic";
-import { preparePrint, samePictureScore } from "@/core/checks/fingerprint";
+import { preparePrint, SAME_PICTURE, samePictureScore } from "@/core/checks/fingerprint";
 import { distanceMeters } from "@/core/checks/geo";
 import { differenceHash, exifTimeToIso, hammingDistance, ingestImage } from "@/core/checks/image";
 import { makeSamplePhoto, offsetPoint } from "@/core/checks/sample-photos";
@@ -138,6 +138,25 @@ describe("deterministic checks (S01-S04, S06, S11)", () => {
     // Two flat pictures have nothing to compare and must not match each other.
     const flat = async (c: string) => preparePrint((await ingestImage(await sharp({ create: { width: 400, height: 300, channels: 3, background: c } }).jpeg().toBuffer())).fingerprint)!;
     expect(samePictureScore(await flat("#888"), await flat("#999"))).toBe(0);
+  });
+
+  it("a photo used before is found after tilting it or taking a phone screenshot of it, also when only the old small print was saved", async () => {
+    const original = Buffer.from(await makeSamplePhoto({ seed: "used-before", caption: "20 cartons" }));
+    const print = async (b: Uint8Array) => preparePrint((await ingestImage(b)).fingerprint)!;
+    const first = await print(original);
+    const score = async (img: import("sharp").Sharp) => samePictureScore(first, await print(await img.jpeg().toBuffer()));
+    for (const degrees of [-14, -5, 6, 12]) expect(await score(sharp(original).rotate(degrees, { background: "#000" })), `${degrees} degrees`).toBeGreaterThanOrEqual(SAME_PICTURE);
+    const shown = await sharp(original).resize(1080).toBuffer();
+    const screenshot = await sharp({ create: { width: 1080, height: 2340, channels: 3, background: "#fff" } }).composite([{ input: shown, left: 0, top: 765 }]).jpeg().toBuffer();
+    expect(await score(sharp(screenshot))).toBeGreaterThanOrEqual(SAME_PICTURE);
+    // A new photo, tilted or in a screenshot, is not a copy.
+    const other = Buffer.from(await makeSamplePhoto({ seed: "new-1", caption: "20 cartons" }));
+    expect(await score(sharp(other).rotate(8, { background: "#000" }))).toBeLessThan(SAME_PICTURE);
+    // Prints saved before the 64x64 ones are 32x32 without a shape.
+    const old = preparePrint((await sharp(original).grayscale().resize(32, 32, { fit: "fill" }).raw().toBuffer()).toString("base64"))!;
+    expect(samePictureScore(old, first)).toBeGreaterThanOrEqual(SAME_PICTURE);
+    expect(samePictureScore(old, await print(other))).toBeLessThan(SAME_PICTURE);
+    expect(preparePrint("2|1.5|not-a-print")).toBeNull();
   });
 
   it("a photo without a capture time is flagged, also beside a complete one", async () => {

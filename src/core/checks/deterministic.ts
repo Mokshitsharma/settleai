@@ -116,7 +116,7 @@ export function runDeterministicChecks(proofs: ProofForChecks[], ctx: CheckConte
         add(
           "DUP_IMAGE",
           "critical",
-          `This ${p.kind === "file" ? "document" : "photo"} was already submitted for another job (…${prior.jobId.slice(-6)}; ${exact ? "identical file" : same ? "visually identical" : "same picture, cropped, framed, turned or mirrored"})`,
+          `This ${p.kind === "file" ? "document" : "photo"} was already submitted for another job (…${prior.jobId.slice(-6)}; ${exact ? "identical file" : same ? "visually identical" : "same picture, cropped, framed, tilted, turned or mirrored"})`,
         );
         break;
       }

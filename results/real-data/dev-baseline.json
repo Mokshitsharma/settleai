@@ -1,7 +1,7 @@
 {
  "about": "Real photos, simulated cheating; offline AI stub; mock PayPal. See docs/REAL_DATA_EVAL.md",
  "split": "dev",
- "commit": "e32e15706366f02e3343c6325b48d1c30c45bc2b",
+ "commit": "e32e15706366f02e3343c6325b48d1c30c45bc2b with uncommitted changes",
  "summary": {
   "reusedCaught": {
    "hits": 192,

@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { eq } from "drizzle-orm";
 import { runDeterministicChecks } from "@/core/checks/deterministic";
+import { preparePrint, samePictureScore } from "@/core/checks/fingerprint";
 import { ingestImage, type IngestedImage } from "@/core/checks/image";
 import { stampExif } from "@/core/checks/sample-photos";
 import { milestones, proofs } from "@/core/db/schema";
@@ -36,6 +37,8 @@ export interface Result {
   flags: string[];
   /** Earlier photos that the rule says this one repeats. */
   matched: string[];
+  /** Highest edited-copy score: against its own original for a copy, against all earlier photos for a genuine photo. */
+  score: number;
 }
 
 const casesOf = (split: Split): Case[] =>
@@ -55,6 +58,7 @@ function repeats(sent: IngestedImage, library: { photo: Photo; img: IngestedImag
 /** Scores some cases. Each is compared with every other photo of the split, all already submitted for other jobs. */
 async function score(split: Split, cases: Case[]): Promise<Result[]> {
   const library = await Promise.all(PHOTOS.filter((p) => p.split === split).map(async (photo) => ({ photo, img: await ingestImage(stampExif(await loadPhoto(photo), { takenAt: T0, location: SHOP })) })));
+  const prints = library.map(({ photo, img }) => ({ id: photo.id, print: preparePrint(img.fingerprint) }));
   const w = await world();
   const db = w.c.dbHandle.db;
   try {
@@ -84,8 +88,11 @@ async function score(split: Split, cases: Case[]): Promise<Result[]> {
       if (!edit) await setSha(rowId(photo), own.img.sha256);
       const flags = card?.verification.deterministicFlags ?? [];
       const dup = flags.some((f) => f.code === "DUP_IMAGE");
-      const matched = dup ? repeats(await ingestImage(upload), library.filter((l) => edit || l !== own), await w.c.policy.active()) : [];
-      open.push({ id, result: { id: photo.id, kind: photo.kind, place: photo.place, edit, what, caught: dup, paid: false, decision: card?.decision ?? "none", flags: flags.map((f) => f.code), matched } });
+      const img = await ingestImage(upload);
+      const print = preparePrint(img.fingerprint);
+      const score = Math.max(0, ...prints.filter((l) => (l.id === photo.id) === Boolean(edit)).map((l) => (print && l.print ? samePictureScore(print, l.print) : 0)));
+      const matched = dup ? repeats(img, library.filter((l) => edit || l !== own), await w.c.policy.active()) : [];
+      open.push({ id, result: { id: photo.id, kind: photo.kind, place: photo.place, edit, what, caught: dup, paid: false, decision: card?.decision ?? "none", flags: flags.map((f) => f.code), matched, score: Number(score.toFixed(3)) } });
     }
     w.clock.advance(60 * 60_000);
     await w.c.releases.processDueWindows();
