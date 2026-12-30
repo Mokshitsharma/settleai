@@ -134,3 +134,11 @@ Phase plan: docs/SPEC.md §19. Feature freeze 8 Nov 2026; submit by 11 Nov 2026.
 - C. Mandates and proof: done.
 - D. Product and UI: done; final polish after live data.
 - E. Platform and QA: 132 unit/integration + 10 e2e; next deploy, README and video (Phase 6).
+
+## Real-photo evaluation of the photo-proof checks (30 Dec 2026)
+
+1. 200 openly licensed real photos, simulated cheating; targets, edits and split fixed before the first score. Full report: docs/REAL_DATA_EVAL.md.
+2. Final half, scored once: 294 of 300 reused copies caught (98.0%, target 90%); 0 of 50 genuine photos held (target 5%, interval up to 7.1%).
+3. Rules changed on the dev half only (192 to 300 of 300 caught): 64x64 prints that keep the photo's shape, tilt search, screenshots, fine-detail score.
+4. Still missed: tilts with empty corners on faint textures (5) and one small crop.
+5. 554 unit and integration tests, 13 browser tests, 30/30 scenarios and the smoke run pass. README not changed.
