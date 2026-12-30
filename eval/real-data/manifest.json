@@ -1,0 +1,3402 @@
+[
+ {
+  "id": "4790738c0a5c7826",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/4790738c0a5c7826.jpg"
+  },
+  "page": "https://www.flickr.com/photos/fire_up_the_quattro/5708448881",
+  "title": "2005 Fiat Scudo",
+  "author": "Firing up the quattro....",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "dfdfeb9fd4f4ba5b1d7bddb82941ed4cc6333b2495ff7a752fbbcfef20a85278"
+ },
+ {
+  "id": "5cd4c033bdb6903b",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/5cd4c033bdb6903b.jpg"
+  },
+  "page": "https://www.flickr.com/photos/austinevan/3237701110",
+  "title": "pompiers 19th arrondissement",
+  "author": "Evan Bench",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "b39dfd55300a59b0f9bf6343ac947fd915f2375c09d1b4b5c3a7156c6e3bf418"
+ },
+ {
+  "id": "6558ac6054a05270",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/6558ac6054a05270.jpg"
+  },
+  "page": "https://www.flickr.com/photos/u07ch/13967917532",
+  "title": "Sony HV60 Unboxing",
+  "author": "Chris Hoare",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "4faf93768315b0172c981135431f6a4314d61aea575a8a412d0d3e2dcc741106"
+ },
+ {
+  "id": "8e37d477071883c5",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/8e37d477071883c5.jpg"
+  },
+  "page": "https://www.flickr.com/photos/35814052@N06/4722009706",
+  "title": "Patton Flyer Minibus",
+  "author": "desomurchu archive gallery",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "95b3b2fd9b871d2661871058ec53900f3fd4f9390c81a8d79750ab9cff276fa8"
+ },
+ {
+  "id": "bf7592490fe2a470",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/bf7592490fe2a470.jpg"
+  },
+  "page": "https://www.flickr.com/photos/pixelm/12388010004",
+  "title": "DSC08155",
+  "author": "iamdanw",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "26acaeae60d82ee250318959801020b93c574e240e98ff3e2f9f8158ad83c2b1"
+ },
+ {
+  "id": "f0b144e3d565e2ba",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/f0b144e3d565e2ba.jpg"
+  },
+  "page": "https://www.flickr.com/photos/gammaman/6610949087",
+  "title": "New Year's 2012",
+  "author": "Eli Christman",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "8abc8ed52c9774233272d25689c60e7310cf38720a627af05deffae59c7dd755"
+ },
+ {
+  "id": "000286503898d196",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Valday_Town_Museum",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 19079680,
+   "bytes": 70448
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Valday_Town_Museum_(5).jpg",
+  "title": "File:Valday Town Museum (5).jpg",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "c45e35961b149eca467cf3a6ecfccd7a0f2abdc9d3e534d8cb76ba83599bdc58"
+ },
+ {
+  "id": "000a5cf3f3346229",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Leadenhall_Market",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 81964032,
+   "bytes": 201546
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Leadenhall_Market_Hall_(15481339687).jpg",
+  "title": "File:Leadenhall Market Hall (15481339687).jpg",
+  "author": "Tony Hisgett from Birmingham, UK",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "1b1fc8d87a8f9f180887cbd8a661075a86f1b8d2ee6b7371de55368426eb4203"
+ },
+ {
+  "id": "003f09dbfa4ee8fb",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Waterloo_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 516347392,
+   "bytes": 51024
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Waterloo_Bridge_-_geograph.org.uk_-_1572254.jpg",
+  "title": "File:Waterloo Bridge - geograph.org.uk - 1572254.jpg",
+  "author": "Paul Gillett",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "d8abe53f912fceb4690ce3fb566919b12fd0b2c720e9b7a5f9a632e093ca3e1e"
+ },
+ {
+  "id": "00426fc6557264f9",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Rue_de_Tolbiac_(Paris)",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 542944256,
+   "bytes": 90294
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Paris_13_(27900181133).jpg",
+  "title": "File:Paris 13 (27900181133).jpg",
+  "author": "Guilhem Vellut from Paris, France",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "1c712aa44324837415385d18c65579745538de1a021456c8d8e7521733c40f30"
+ },
+ {
+  "id": "0057f072639d908f",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "East_Home_Avenue_Historic_District",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 722472448,
+   "bytes": 118128
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Wade_Hampton_Hicks_house,_Hartsville,_SC,_US.jpg",
+  "title": "File:Wade Hampton Hicks house, Hartsville, SC, US.jpg",
+  "author": "Jud McCranie",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "0fc0bf29385dfd84118bc0a8180d0267c2a5bcef59e08da608ce7d5165672c63"
+ },
+ {
+  "id": "00616eeb8256239c",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Medzhybizh_Castle",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 799539200,
+   "bytes": 132040
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D0%9C%D1%83%D1%80%D0%B8_%D0%B7_%D0%B1%D0%B0%D1%88%D1%82%D0%BE%D1%8E._41.jpg",
+  "title": "File:Мури з баштою. 41.jpg",
+  "author": "Adzhygyr",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "7c283e009d017d4581437229a0e67a674dcf8b966114b456f829d7504200958d"
+ },
+ {
+  "id": "0093e7bc77f6b769",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Zielona_G%C3%B3ra_Town_Hall",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 138117120,
+   "bytes": 133182
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ratusz,_Stary_Synek,_Widok_od_ulicy_Krawieckiej.jpg",
+  "title": "File:Ratusz, Stary Synek, Widok od ulicy Krawieckiej.jpg",
+  "author": "Asiasmok",
+  "licence": "CC BY-SA 3.0 pl(https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en)",
+  "sha256": "76cea39a6cf5a6602d51e705303273abb2a5592c14476f8039faba5f371b68f6"
+ },
+ {
+  "id": "00994d2c0d5d23be",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Kecharis",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 183913984,
+   "bytes": 149786
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D4%BF%D5%A5%D5%B9%D5%A1%D5%BC%D5%AB%D5%BD34.JPG",
+  "title": "File:Կեչառիս34.JPG",
+  "author": "Vahag851",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "7a4786dd7562b986a61c86bb2fd93d3e12feda22d4f68977586af2e99e2853cf"
+ },
+ {
+  "id": "00b13ec1f019949e",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Casselman_Bridge,_National_Road",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 378424832,
+   "bytes": 145854
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Castleman's_River_Stone_Bridge_Wiki.jpg",
+  "title": "File:Castleman's River Stone Bridge Wiki.jpg",
+  "author": "Drkyeager",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "8e1000afa8dc0d4dd4948ec5e79946e0420e672ec59fe9b644501997433feea7"
+ },
+ {
+  "id": "00d3049a3606da30",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Malmi_Church",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 655488512,
+   "bytes": 94543
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Malmin_kirkko_(14795012060).jpg",
+  "title": "File:Malmin kirkko (14795012060).jpg",
+  "author": "Anni Vartola from Helsinki, Finland",
+  "licence": "CC BY-SA 2.0(http://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "d9373697a33e3f41585f4774988295a1ff18b7874bb7acb1042747b0ca9b605c"
+ },
+ {
+  "id": "00e997ce851afdd1",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Plaza_de_toros_de_Ronda",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 834370048,
+   "bytes": 121878
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ronda_2015_10_21_3498_(24784034641).jpg",
+  "title": "File:Ronda 2015 10 21 3498 (24784034641).jpg",
+  "author": "Harvey Barrison from Massapequa, NY, USA",
+  "licence": "CC BY-SA 2.0(http://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "9214f79968149609081dff677dfe2a82c01132bec79f1bb38b1d1ba22e4b1f57"
+ },
+ {
+  "id": "00f3b38dcee1861f",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Lipina_(natural_monument)",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 915413504,
+   "bytes": 120873
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Zari_pp_lipina_11.jpg",
+  "title": "File:Zari pp lipina 11.jpg",
+  "author": "Atriplexmedia",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "e72bb7b34b3d4f7700310f0d7033ec1effa3c9f7c8abf90816ba9f57e9958de7"
+ },
+ {
+  "id": "00fa3e559beab241",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Market_Square,_Lviv",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 965620224,
+   "bytes": 168671
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Fa%C3%A7ades_of_houses_2,_3_and_4_-_Easter_side_of_Rynok_Square_(8674961236).jpg",
+  "title": "File:Façades of houses 2, 3 and 4 - Easter side of Rynok Square (8674961236).jpg",
+  "author": "Jorge Láscar from Australia",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "c7d1a5058c671373a86798ca3939bf18a082e801669248093c38fbf74082fbfc"
+ },
+ {
+  "id": "00fce27a5eeb22e8",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Nederlands_Openluchtmuseum",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 992474112,
+   "bytes": 101918
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Nederlands_openlucht_museum_arnhem_(265)_(8174165840).jpg",
+  "title": "File:Nederlands openlucht museum arnhem (265) (8174165840).jpg",
+  "author": "bertknot from scarborough, australia",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "9838763bbd2a214dbda2f9c0b7c9a089674ec596f2ae5997f9cee6ba4b7e37e0"
+ },
+ {
+  "id": "011dd75cf3e19e16",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Caledon_State_Park",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 191583232,
+   "bytes": 191649
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:CA_Art%26Wine2014_(15973957601).jpg",
+  "title": "File:CA Art&Wine2014 (15973957601).jpg",
+  "author": "Virginia State Parks",
+  "licence": "CC BY 2.0(https://creativecommons.org/licenses/by/2.0)",
+  "sha256": "a3ef673f435ae60defc19db3639110043ec1c929cd3f2ea49e72a0d16703ea06"
+ },
+ {
+  "id": "012810d32c8b9de0",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 273853440,
+   "bytes": 104898
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D0%A3%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_7.jpg",
+  "title": "File:Уйский собор 7.jpg",
+  "author": "Андрюша Романов",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "977edf6e9cdb4cc06b14c4b4fcd49c9a34124e1318a58ca7e78c0455d89fd981"
+ },
+ {
+  "id": "0136dbc24d707ee9",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Queensboro_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 391206400,
+   "bytes": 119647
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Roosevelt_Island_Tram_-_New_York_-_USA_-_panoramio_(17).jpg",
+  "title": "File:Roosevelt Island Tram - New York - USA - panoramio (17).jpg",
+  "author": "Paulo JC Nogueira",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "917b01948846c5c5e039e805ee145be5dfd2e44ac437e9ccea61309beec41670"
+ },
+ {
+  "id": "014ceddee746d45a",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Nanjing_Road",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 571604992,
+   "bytes": 143169
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%8D%97%E4%BA%AC%E8%B7%AF_-_panoramio.jpg",
+  "title": "File:上海南京路 - panoramio.jpg",
+  "author": "zhanyoun",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "06e966e228187e838c5cc8da4cdcfc782c3e65eaee5663d57a385d4f899325ed"
+ },
+ {
+  "id": "015b64b3d884876b",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Tyne_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 691817984,
+   "bytes": 87187
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:The_Tyne_Bridge,_Newcastle_-_geograph.org.uk_-_1299294.jpg",
+  "title": "File:The Tyne Bridge, Newcastle - geograph.org.uk - 1299294.jpg",
+  "author": "Richard Rogerson",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "1e25af3aca3d0fce3da43a3e7bccdd66cb089d0135214138daf04bf81a4d7f6c"
+ },
+ {
+  "id": "0161650c44bf1d69",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Plaza_de_Espa%C3%B1a,_Seville",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 740085248,
+   "bytes": 168015
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Balaustrada_con_azulejos,_La_Plaza_de_Espa%C3%B1a,_Sevilla,_Espa%C3%B1a,_2015.JPG",
+  "title": "File:Balaustrada con azulejos, La Plaza de España, Sevilla, España, 2015.JPG",
+  "author": "Benjamín Núñez González",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "f38ec2f3e42ca9bf1958c7cdc9bfd216a023bfb5c7e5f337d9913f7b947a18eb"
+ },
+ {
+  "id": "0166d72cc00027c2",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Plaza_de_Col%C3%B3n,_Madrid",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 783089152,
+   "bytes": 73551
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Columbus_monument_Madrid.jpg",
+  "title": "File:Columbus monument Madrid.jpg",
+  "author": "Gryffindor",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)/GFDL(http://www.gnu.org/copyleft/fdl.html)",
+  "sha256": "9f280a0515846c865d9d8c46b99f140bf9d84634f55c2b4f48d84ee83139d504"
+ },
+ {
+  "id": "016a55dbcfb729b4",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Broad_Street,_Reading",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 813313024,
+   "bytes": 85651
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Corner_of_West_and_Broad_-_geograph.org.uk_-_1740926.jpg",
+  "title": "File:Corner of West and Broad - geograph.org.uk - 1740926.jpg",
+  "author": "Des Blenkinsopp",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "df5563264d1babe9a39b58337ca02c112f5f6d4fb609dff028d2b07c022e4870"
+ },
+ {
+  "id": "017dbc5c2d6cdcf0",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Tiberius_bridge_in_Rimini",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 969353216,
+   "bytes": 92329
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ponte_di_Tiberio_4.JPG",
+  "title": "File:Ponte di Tiberio 4.JPG",
+  "author": "Flying Russian",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "4cd2f301f9fe0a5ff598871d5b2ac6247a78147449528a8af1c5ecb95ff7b692"
+ },
+ {
+  "id": "0180b7b2c4eeb899",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Tower_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 997267456,
+   "bytes": 181647
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Tower_Bridge_London_-_panoramio_-_Pastor_Sam_(1).jpg",
+  "title": "File:Tower Bridge London - panoramio - Pastor Sam (1).jpg",
+  "author": "Pastor Sam",
+  "licence": "CC BY 3.0(https://creativecommons.org/licenses/by/3.0)",
+  "sha256": "d27ef417daf05a0c441f8b8482f63c1166bf9554f604ff296f0b4d51398bec44"
+ },
+ {
+  "id": "01870c9d63e81393",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "place",
+  "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 1051837952,
+   "bytes": 95681
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Kloster_bzw_Schloss_Z%C4%8F%C3%A1r_nad_S%C3%A1zavou_(41437252441).jpg",
+  "title": "File:Kloster bzw Schloss Zďár nad Sázavou (41437252441).jpg",
+  "author": "Herbert Frank from Wien (Vienna), AT",
+  "licence": "CC BY 2.0(https://creativecommons.org/licenses/by/2.0)",
+  "sha256": "16feb9b668d5e5d4fbd8534c9e11e8d5fa7d01d7891849a44310361804a43c12"
+ },
+ {
+  "id": "1e1ccf658a89347e",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/1e1ccf658a89347e.jpg"
+  },
+  "page": "https://www.flickr.com/photos/casamatita/6035241524",
+  "title": "Sandwich Shop, Budapest",
+  "author": "Dave Collier",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "cbc24274e9ae24a8bf777315978c1196da86ecfee2b71a9a3273c39b1d6ec5b6"
+ },
+ {
+  "id": "7837e67037caa4ae",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/7837e67037caa4ae.jpg"
+  },
+  "page": "https://www.flickr.com/photos/miran/2268528950",
+  "title": "China Beijing",
+  "author": "Miran  Rijavec",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "d3dfd0a48378679c4b48e35d27fb7ee33bb226f4b11107eba45fe0b92cbdb9d6"
+ },
+ {
+  "id": "8cae9539e26b1b1a",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/8cae9539e26b1b1a.jpg"
+  },
+  "page": "https://www.flickr.com/photos/trademdq/2383607195",
+  "title": "Claro - Atlantica - Mar del Plata - Argentina",
+  "author": "Leonardo Ferrer",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "f8a9674f50e0c8568f8a3f9dc88e0226729106239c8c617d8cb563f71b445494"
+ },
+ {
+  "id": "b29c1e36ed575ca4",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/b29c1e36ed575ca4.jpg"
+  },
+  "page": "https://www.flickr.com/photos/crondeau/5028498398",
+  "title": "Wines of Oregon",
+  "author": "Christine Rondeau",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "bedbadd2140b000a1c66d2d0f3f50081dc085f0eabeb44827afa1e0576e06c8f"
+ },
+ {
+  "id": "c77cd3cc05961a0f",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/c77cd3cc05961a0f.jpg"
+  },
+  "page": "https://www.flickr.com/photos/mskogly/2405170343",
+  "title": "More fish, Tokyo",
+  "author": "Morten Skogly",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "341a7f349b63a67ca85cfdfbd9acd5bf5ea6c08aab948c83bdbb76909693e5c4"
+ },
+ {
+  "id": "ef4b2592bf27f48d",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/ef4b2592bf27f48d.jpg"
+  },
+  "page": "https://www.flickr.com/photos/johovac/3360378001",
+  "title": "Sanski Most, Pijacna ulica",
+  "author": "Ed S. Johovac",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "a8dc38bd6e3e3207d8b6f2d913df131c396d96405cc393572985dca67a8624dd"
+ },
+ {
+  "id": "0d4b49e90b1a3c49",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/0d4b49e90b1a3c49.jpg"
+  },
+  "page": "https://www.flickr.com/photos/richardfisher/3440189467",
+  "title": "Beijing hutong",
+  "author": "Richard Fisher",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "0ff200d97f1a0a128c43cc08bb3c82bd58fcad2f66e0f63d7b65c7530747cb92"
+ },
+ {
+  "id": "133bdbb50f0fb795",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/133bdbb50f0fb795.jpg"
+  },
+  "page": "https://www.flickr.com/photos/akupac/15830046862",
+  "title": "14139756357_3dd5e60d58_o",
+  "author": "Alexandre Kupac",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "7f2979ffe0a9602d91c2da8fd64867fe13b1ff10b669f457734890ef274aba4a"
+ },
+ {
+  "id": "6c41aa8d727e79ce",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/6c41aa8d727e79ce.jpg"
+  },
+  "page": "https://www.flickr.com/photos/benignpxl/335189551",
+  "title": "on our own private highway through nayarit",
+  "author": "pxl",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "bd2c4bd81a8f797ed1ae1c3d506b1315abc383e4e21db168540c5b2261781a08"
+ },
+ {
+  "id": "a284d436039760b0",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/a284d436039760b0.jpg"
+  },
+  "page": "https://www.flickr.com/photos/thms/166346961",
+  "title": "Scooters",
+  "author": "Thomas van de Weerd",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "ee1001e8eea89e32b21223e15ae1539dc42e03ef851ab5880a58ac72b5bbea2e"
+ },
+ {
+  "id": "a60a058fa04eeed0",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/a60a058fa04eeed0.jpg"
+  },
+  "page": "https://www.flickr.com/photos/joshuadf/4415654794",
+  "title": "McGraw Square Streetcar Plaza looking North",
+  "author": "joshuadf",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "b7641dc008a035520f401631a0bfbf08e53b47aabec1d75bc5a04a04921c5c38"
+ },
+ {
+  "id": "acceb61fd5fd7294",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/acceb61fd5fd7294.jpg"
+  },
+  "page": "https://www.flickr.com/photos/silvercreek78250/3420252408",
+  "title": "Ybor1",
+  "author": "Dave Stone",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "e7380898e7eff11b9cbd2e7f63212d08d15b160f23a861120e56b95a65294d9d"
+ },
+ {
+  "id": "d498ff3de2bb80da",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/d498ff3de2bb80da.jpg"
+  },
+  "page": "https://www.flickr.com/photos/31929761@N06/3584761334",
+  "title": "Looking downtown from Delancey Street",
+  "author": "Christine Barrett",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "aed48cd70f85dfd4c242530d20607217633828e85fd34e6d8df0441d00225be2"
+ },
+ {
+  "id": "0ab4df4ab9f699c4",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/0ab4df4ab9f699c4.jpg"
+  },
+  "page": "https://www.flickr.com/photos/passion_in_action/3142479915",
+  "title": "Epcot-6",
+  "author": "sagriffin305",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "d8bbb8a25b64fb69d152ad6e5e30fddf31dc500bb34f0507c3202561abf29624"
+ },
+ {
+  "id": "157e5ab3d1edeeba",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/157e5ab3d1edeeba.jpg"
+  },
+  "page": "https://www.flickr.com/photos/relentlesslyoptimistic/51650675",
+  "title": "Wood cabinet front view",
+  "author": "Mark",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "db22b5ae80dfe738fa0a1e483183f15a2b6fd9db3fa75f86f2a49a764bb5b5a5"
+ },
+ {
+  "id": "3b62dfa30010f114",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/3b62dfa30010f114.jpg"
+  },
+  "page": "https://www.flickr.com/photos/rjhuttondfw/2525967776",
+  "title": "Toledo Train Station Mosaic",
+  "author": "Rodney",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "86b14ea18c455f2cf89d5e3469c0bcf2648917d09aaa7cfb39c8c646582c67b2"
+ },
+ {
+  "id": "87a94230e826a1fe",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/87a94230e826a1fe.jpg"
+  },
+  "page": "https://www.flickr.com/photos/miamism/4276940465",
+  "title": "Miami Shores - foreclosure",
+  "author": "Ines Hegedus-Garcia",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "6c68fabc79ad8f66a0eef7e5d50a145caf30d52b429f249b85f91dd5aa40e82b"
+ },
+ {
+  "id": "be850ee3c4124f5c",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/be850ee3c4124f5c.jpg"
+  },
+  "page": "https://www.flickr.com/photos/hillel_eflal/9684328239",
+  "title": "349 throop",
+  "author": "Hillel Eflal",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c0175bed5b490bbe25367d016b78c8f392c1441a2f5e3dee911f3ba91d5e7d69"
+ },
+ {
+  "id": "e5cde1081113f673",
+  "split": "dev",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/e5cde1081113f673.jpg"
+  },
+  "page": "https://www.flickr.com/photos/8482460@N06/9402933747",
+  "title": "Frammento di Muro",
+  "author": "Simone Graziano Panetto",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "cd755ff8fabd1517f161d425751468ee6bfd131a7879b5acd868a204ff69ec06"
+ },
+ {
+  "id": "69fdcc2d5f5ccbdd",
+  "split": "dev",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/69fdcc2d5f5ccbdd.jpg"
+  },
+  "page": "https://www.flickr.com/photos/vax-o-matic/4691506692",
+  "title": "pod-wiring-side-back-hatch-dsc01668.jpg",
+  "author": "Patrick Finnegan",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "7b66a7509c16dc7bea6c577a708594002708fdf87ab51064864d3af211a366cd"
+ },
+ {
+  "id": "7601caf299e56b51",
+  "split": "dev",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/7601caf299e56b51.jpg"
+  },
+  "page": "https://www.flickr.com/photos/didbygraham/5642420629/",
+  "title": "Landmarc WR59UZK",
+  "author": "Graham Richardson",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "8fd2e835ac11db792da19a28b906961de78a24f13cab98ebe2cbbb4dee3cdeab"
+ },
+ {
+  "id": "9354e4527b83fc6f",
+  "split": "dev",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/9354e4527b83fc6f.jpg"
+  },
+  "page": "https://www.flickr.com/photos/akent/11973199724",
+  "title": "Loading moving boxes straight into a shipping container, no double handling here nosir! @callypic",
+  "author": "Adam Kent",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "7dc2dba1459ddd20b239c2451187fbc5132a8d2aaa29e379c36a740e88cf23d6"
+ },
+ {
+  "id": "939f9fdc686dc0ca",
+  "split": "dev",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/939f9fdc686dc0ca.jpg"
+  },
+  "page": "https://www.flickr.com/photos/mark6mauno/16886075427",
+  "title": "La Salle Side 0 Percent",
+  "author": "mark6mauno",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "84f03265b734d20bfef76c66f8977b01ed53a552e4c312de051326d60d8f4ac7"
+ },
+ {
+  "id": "995243986ca2dd84",
+  "split": "dev",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/995243986ca2dd84.jpg"
+  },
+  "page": "https://www.flickr.com/photos/zappowbang/1940024041",
+  "title": "box city",
+  "author": "Justin Henry",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "40236693c7713f2c572506e591c7f78e81bdf8daa491fbb9229e233bd9553231"
+ },
+ {
+  "id": "d8ae9d468540bf23",
+  "split": "dev",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/d8ae9d468540bf23.jpg"
+  },
+  "page": "https://www.flickr.com/photos/josh_cockroft/14720477130",
+  "title": "_DSC0237",
+  "author": "Josh",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c1e47f48b788dffacdebafeb9226fcde53041162cd8af51447f30e7e72114817"
+ },
+ {
+  "id": "ec92ae451edabf4d",
+  "split": "dev",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/ec92ae451edabf4d.jpg"
+  },
+  "page": "https://www.flickr.com/photos/29694550@N06/11452365623",
+  "title": "Komatsu 25 5K Fork Truck",
+  "author": "Dakil Auctioneers",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "d9cb52f4920b394bd28f904f37788a32b147aa9571b7909ab483cae2dd8b02bc"
+ },
+ {
+  "id": "000a0aee5e90cbaf",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Kecharis",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 79064064,
+   "bytes": 81346
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D4%BF%D5%A5%D5%B9%D5%A1%D5%BC%D5%AB%D5%BD28.JPG",
+  "title": "File:Կեչառիս28.JPG",
+  "author": "Vahag851",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "1e0ebee5157cab09a3a4f6b31e9088985b952a9e85573ec7d9b1714dc536b838"
+ },
+ {
+  "id": "004b86b60cbf7e18",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Caledon_State_Park",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 616838144,
+   "bytes": 148221
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:CA_Art%26Wine2014_(15975922575).jpg",
+  "title": "File:CA Art&Wine2014 (15975922575).jpg",
+  "author": "Virginia State Parks",
+  "licence": "CC BY 2.0(https://creativecommons.org/licenses/by/2.0)",
+  "sha256": "7fe1c8c594aed833ea088f0d5c825e5389a5200115f040d6e94d509c4633fa56"
+ },
+ {
+  "id": "004d9cc23805a402",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Leadenhall_Market",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 637315584,
+   "bytes": 169944
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:London_MMB_%C2%BB2D2_Leadenhall_Market.jpg",
+  "title": "File:London MMB »2D2 Leadenhall Market.jpg",
+  "author": "mattbuck (category)",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)/CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)/CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "d107def13f90775a47ea354217a3df924e5b36a99cc9ae5ec7dda6bf79b0544e"
+ },
+ {
+  "id": "006eaff1fad63f2b",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 901688832,
+   "bytes": 77007
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BA_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%D0%B0_%D1%81_%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D0%B5%D0%BC.jpg",
+  "title": "File:Бок собора с ансамблем.jpg",
+  "author": "Андрюша Романов",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "409de4cdc09593b3dda333984642a7a3e5aa3fd1311ceeaf0916b304263214be"
+ },
+ {
+  "id": "0073b9d0e7a58eda",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Plaza_de_Espa%C3%B1a,_Seville",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 942757376,
+   "bytes": 186632
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Sevilla_-_plaza_de_Espa%C3%B1a_-_20150406132928.jpg",
+  "title": "File:Sevilla - plaza de España - 20150406132928.jpg",
+  "author": "E-Ibanez",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "3c79a3203bd9c9a2b9249b793fece88b92b28ece9a4a89c4e549bb39af29a55b"
+ },
+ {
+  "id": "007d43e1f3014dc4",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Nederlands_Openluchtmuseum",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 1017777152,
+   "bytes": 153329
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Nederlands_openlucht_museum_arnhem_(202)_(8174278765).jpg",
+  "title": "File:Nederlands openlucht museum arnhem (202) (8174278765).jpg",
+  "author": "bertknot from scarborough, australia",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "c78029a8bbb0f0830ceff6ecc79b18713e5d029852fabc7281adbb5fb0a4e25a"
+ },
+ {
+  "id": "0090405e97c6a522",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Zielona_G%C3%B3ra_Town_Hall",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 105217536,
+   "bytes": 102139
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ratusz_noc%C4%85,_widok_z_Rynku.jpg",
+  "title": "File:Ratusz nocą, widok z Rynku.jpg",
+  "author": "Asiasmok",
+  "licence": "CC BY-SA 3.0 pl(http://creativecommons.org/licenses/by-sa/3.0/pl/deed.en)",
+  "sha256": "0051cfa3462eb19932b1eee5e2508d680f6dd3a9dc869164d950c5de0d518af2"
+ },
+ {
+  "id": "0096a2c6ab673674",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "East_Home_Avenue_Historic_District",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 161691648,
+   "bytes": 139429
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:A.M._McNair_house,_Hartsville,_SC,_US.jpg",
+  "title": "File:A.M. McNair house, Hartsville, SC, US.jpg",
+  "author": "Jud McCranie",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "088662193229abc55a1cb6a8bf4f165053d5978bcfaeb4ce706915e0123f4631"
+ },
+ {
+  "id": "00983a4007a06fe5",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Medzhybizh_Castle",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 175769088,
+   "bytes": 145397
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D0%9C%D1%83%D1%80%D0%B8_%D0%B7_%D0%B1%D0%B0%D1%88%D1%82%D0%BE%D1%8E._09.jpg",
+  "title": "File:Мури з баштою. 09.jpg",
+  "author": "Adzhygyr",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "b1d08e33038ab92425d17d220ec11ff43b27bc16d00788b5515690d913096a4e"
+ },
+ {
+  "id": "00ce9d9badac9799",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Tyne_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 620623872,
+   "bytes": 109568
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Tyne_Bridge_2_(1187097068).jpg",
+  "title": "File:Tyne Bridge 2 (1187097068).jpg",
+  "author": "Tony Hisgett from Birmingham, UK",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "e1664aa330d67d4b8ebf7d8568dccd5af52b0a59b08bbe8d375cc4b47aad6d5f"
+ },
+ {
+  "id": "00d39f0cfe9cbcf2",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Queensboro_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 660253184,
+   "bytes": 135808
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Manhattan,_New_York,_NY,_USA_-_panoramio_-_Sergei_Gussev_(11).jpg",
+  "title": "File:Manhattan, New York, NY, USA - panoramio - Sergei Gussev (11).jpg",
+  "author": "Sergei Gussev",
+  "licence": "CC BY 3.0(https://creativecommons.org/licenses/by/3.0)",
+  "sha256": "7a604361b2b6ed1c8f0d428fe83093603282fb506b1a7151b6749194ae0d364c"
+ },
+ {
+  "id": "00dd41c9fa60bb48",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Plaza_de_Col%C3%B3n,_Madrid",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 734101504,
+   "bytes": 113498
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Col%C3%B3n_con_Paseo_de_la_Castellana_(2059609041).jpg",
+  "title": "File:Colón con Paseo de la Castellana (2059609041).jpg",
+  "author": "José María Mateos from Madrid, Spain",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "3612d03f8a33ad66f0b9a5572c55a5c5ce6f3f73a2f745f10b8a279693c8e2fd"
+ },
+ {
+  "id": "00e32ce0757dd8e9",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Tiberius_bridge_in_Rimini",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 780261888,
+   "bytes": 100432
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ponte-di-tiberio-rimini-02.jpg",
+  "title": "File:Ponte-di-tiberio-rimini-02.jpg",
+  "author": "Fcaproni",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "5188751670e151644648fb583264a73fb71586ef9cdefda11b24a3e6a8ce8281"
+ },
+ {
+  "id": "00f688f365c36e3d",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Valday_Town_Museum",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 939025408,
+   "bytes": 77159
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Valday_Town_Museum_(4).jpg",
+  "title": "File:Valday Town Museum (4).jpg",
+  "author": "Ji-Elle",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "688a238ac09881312655f8411a45ca540b8837e26cb716c836abffab46cb2f5e"
+ },
+ {
+  "id": "00f8835c9e15b77a",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Plaza_de_toros_de_Ronda",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 955021312,
+   "bytes": 98003
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Plaza_de_Toros_de_Ronda_(7077347245).jpg",
+  "title": "File:Plaza de Toros de Ronda (7077347245).jpg",
+  "author": "Michal Osmenda from Brussels, Belgium",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "99fc7ca7d0fabee58aa4d9edabc4337313e50337adcf736b1be82821d45c4771"
+ },
+ {
+  "id": "00fb71061e752775",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Casselman_Bridge,_National_Road",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 978088448,
+   "bytes": 153237
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:3,_Grantsville,_MD,_USA_-_panoramio_(6).jpg",
+  "title": "File:3, Grantsville, MD, USA - panoramio (6).jpg",
+  "author": "SGphotos",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "25e66caef71199b2fb23fa337c909bbfba662067cc62bee948a0ffdaebbb3d48"
+ },
+ {
+  "id": "00fb845330ae838b",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Market_Square,_Lviv",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 979193856,
+   "bytes": 163299
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C_%D0%BF%D0%BB%D0%BE%D1%89%D1%96_%D0%A0%D0%B8%D0%BD%D0%BE%D0%BA_1.JPG",
+  "title": "File:Ансамбль площі Ринок 1.JPG",
+  "author": "Ann j21",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "3caf3f103e448f1557299484e237a09584a0e95a8e38bb78d5de18294afeaaf6"
+ },
+ {
+  "id": "010b9b67283d6b63",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Tower_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 46339584,
+   "bytes": 94008
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Greater_London,_UK_-_panoramio_(3).jpg",
+  "title": "File:Greater London, UK - panoramio (3).jpg",
+  "author": "K.ristof",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "3ad16d0b968f79602e7c512c2f28b1886e952932393819bba0b1802d93ce020e"
+ },
+ {
+  "id": "01312185ccc3cd3b",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Malmi_Church",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 346202624,
+   "bytes": 147589
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Malmin_kirkko_(14981344562).jpg",
+  "title": "File:Malmin kirkko (14981344562).jpg",
+  "author": "Anni Vartola from Helsinki, Finland",
+  "licence": "CC BY-SA 2.0(http://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "e968d873be08eb69d79d7848c4d8e38866c0f06b1b8f70c4011de57345cece2f"
+ },
+ {
+  "id": "01417b08d214fbe0",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Rue_de_Tolbiac_(Paris)",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 475338240,
+   "bytes": 110291
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Paris_13_(28516046195).jpg",
+  "title": "File:Paris 13 (28516046195).jpg",
+  "author": "Guilhem Vellut from Paris, France",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "567639733ca58dbe763d1329772c6752f0bb6ad544deeb08c13dace2849ff4d3"
+ },
+ {
+  "id": "01468c58dd434f59",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 518014976,
+   "bytes": 115948
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Kloster_bzw_Schloss_Z%C4%8F%C3%A1r_nad_S%C3%A1zavou_(41437254451).jpg",
+  "title": "File:Kloster bzw Schloss Zďár nad Sázavou (41437254451).jpg",
+  "author": "Herbert Frank from Wien (Vienna), AT",
+  "licence": "CC BY 2.0(https://creativecommons.org/licenses/by/2.0)",
+  "sha256": "cbdbed509d5cc66555599fa52ecbc7a38d9416842689fa1eac800eb85463787f"
+ },
+ {
+  "id": "0146a5b8c53d6445",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Lipina_(natural_monument)",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 518624768,
+   "bytes": 130581
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Zari_pp_lipina_12.jpg",
+  "title": "File:Zari pp lipina 12.jpg",
+  "author": "Atriplexmedia",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "aa1636ee3bf426fb675dc15bad07e11dd4a86df2a22d2a124d601f57ebb8296c"
+ },
+ {
+  "id": "01550c726157fe94",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Waterloo_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 634467840,
+   "bytes": 64677
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Waterloo_Bridge_and_City_Skyline,_1981_-_geograph.org.uk_-_1159386.jpg",
+  "title": "File:Waterloo Bridge and City Skyline, 1981 - geograph.org.uk - 1159386.jpg",
+  "author": "Keith Edkins",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "df0e85222b93fcf3397f4247dfa558ef284fca622211adceacb4f1013cd483a6"
+ },
+ {
+  "id": "0157aab1caf72c90",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Nanjing_Road",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 659765760,
+   "bytes": 108562
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Marks_%5E_Spencer_863,_Bubbling_Well_Road_-_panoramio.jpg",
+  "title": "File:Marks ^ Spencer 863, Bubbling Well Road - panoramio.jpg",
+  "author": "Ausdruck",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "281fb704121ac9dc25a176748e202447cf8c98d34a8ff18e1966ba0b573a397a"
+ },
+ {
+  "id": "0163b354738b77ab",
+  "split": "dev",
+  "role": "reused",
+  "kind": "place",
+  "place": "Broad_Street,_Reading",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 757100032,
+   "bytes": 111511
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Broad_Street_-_geograph.org.uk_-_1631259.jpg",
+  "title": "File:Broad Street - geograph.org.uk - 1631259.jpg",
+  "author": "Graham Horn",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "45615416666d7f3dfeb69fcb95bb577e0c7d60aff24106c93fa4465460256761"
+ },
+ {
+  "id": "1fdaa254090e1c4e",
+  "split": "dev",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/1fdaa254090e1c4e.jpg"
+  },
+  "page": "https://www.flickr.com/photos/compostelavirtual/3896283240",
+  "title": "Tienda de souvenirs en santiago",
+  "author": "compostelavirtual.com",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c712c13058769f1c264dc0b135deb55f0304a62f518a8d9ac5281539afd6cc70"
+ },
+ {
+  "id": "5555daa9ec4e3e4d",
+  "split": "dev",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/5555daa9ec4e3e4d.jpg"
+  },
+  "page": "https://www.flickr.com/photos/peterrex/415274988",
+  "title": "262  CHINA DSC_0022 Beijing news stand",
+  "author": "Peter Ashlock",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "f9e94af9fb50d39584ed66211949c40fba6dc8ee5b2333d611579d204d5373b7"
+ },
+ {
+  "id": "6f2296358dd4f358",
+  "split": "dev",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/6f2296358dd4f358.jpg"
+  },
+  "page": "https://www.flickr.com/photos/wangjs/7391330394",
+  "title": "函館朝市",
+  "author": "Jiashiang",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "440495b7ebdcb459750c9dfe23c9f01b31c8efc5244461ab7944520de27b462a"
+ },
+ {
+  "id": "728d84752e4c8104",
+  "split": "dev",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/728d84752e4c8104.jpg"
+  },
+  "page": "https://www.flickr.com/photos/jhritz/393527056",
+  "title": "Saturday at Morgan & York",
+  "author": "John Hritz",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "1c4276d280256f0f41902ae40e88cfd39df1ef586cb3f5417105a71fe2ff7260"
+ },
+ {
+  "id": "ad14f532ad73960d",
+  "split": "dev",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/ad14f532ad73960d.jpg"
+  },
+  "page": "https://www.flickr.com/photos/mariettaga/8386338679",
+  "title": "Wal-Mart Neighborhood Market grand opening 01162013 055",
+  "author": "Public Information Office",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "115e0b2c168a0c923d4b9922d40548469994c4911f03123a5740bc94594b1ea0"
+ },
+ {
+  "id": "b38e446c77e7cd18",
+  "split": "dev",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/b38e446c77e7cd18.jpg"
+  },
+  "page": "https://www.flickr.com/photos/chatani/3286650683",
+  "title": "New World Devonport",
+  "author": "Yasuhiro Chatani",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "da2a31a443988f10dfc0d572b055ad3f39531751842d16d2f3d34565f4f28241"
+ },
+ {
+  "id": "66e61154fa081aee",
+  "split": "dev",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/66e61154fa081aee.jpg"
+  },
+  "page": "https://www.flickr.com/photos/23024164@N06/7615794912",
+  "title": "Walking the street",
+  "author": "Damian Gadal",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "f0ef78b54a2c213a136c33cab7d60236f1ac71bea9ad81b27649e30ec865296c"
+ },
+ {
+  "id": "72ae127fea18d735",
+  "split": "dev",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/72ae127fea18d735.jpg"
+  },
+  "page": "https://www.flickr.com/photos/belaljimez/38592257",
+  "title": "gran avenida paradero 28",
+  "author": "belaljimez",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "0cde9f0f6b4253b417950ea8023e05e11d9cfd80b611c278a6f23e7e6f9e6e80"
+ },
+ {
+  "id": "76c278b53be81d03",
+  "split": "dev",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/76c278b53be81d03.jpg"
+  },
+  "page": "https://www.flickr.com/photos/77799978@N00/6094122407",
+  "title": "Assessing the damage",
+  "author": "Ryan Vaarsi",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "1779e0245268957d66c992f43ad56952222ed67f6d514e68bc0df83e967cfca7"
+ },
+ {
+  "id": "91498a3e002919bf",
+  "split": "dev",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/91498a3e002919bf.jpg"
+  },
+  "page": "https://www.flickr.com/photos/46695600@N03/8114523673",
+  "title": "Art Nouveau in Szeged",
+  "author": "mi)",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "42963f1a3c75ce7839356e17f27617b70a57cf07c9fc11d1a6aa358f8a20640a"
+ },
+ {
+  "id": "bccba4e83f42ee15",
+  "split": "dev",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/bccba4e83f42ee15.jpg"
+  },
+  "page": "https://www.flickr.com/photos/redspotted/5828996982",
+  "title": "Appalling quality of roadsign English",
+  "author": "redspotted",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "5d8c2e5708ff5d83872177f46117181fe17f2462f3908b2b6aa912594882e8d2"
+ },
+ {
+  "id": "de318857630a425f",
+  "split": "dev",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/de318857630a425f.jpg"
+  },
+  "page": "https://www.flickr.com/photos/redi-rock/15064020095",
+  "title": "Redi-Rock%25252520Ledgestone%25252520Bureau%25252520Way%252525203",
+  "author": "Redi-Rock International",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "7b033a5f7472a18d8536c182bb69ccae25eff4274bf02ae47c2be38d042267c1"
+ },
+ {
+  "id": "21567f13e0afc587",
+  "split": "dev",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/21567f13e0afc587.jpg"
+  },
+  "page": "https://www.flickr.com/photos/7141779@N04/4253246314",
+  "title": "whitefish kitchen",
+  "author": "tomboypaperclip",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "fa526ea01f6526fe4cbc667aec982342dc094622f94a8b54d904b9d990bfcb59"
+ },
+ {
+  "id": "2475c1684a9f5c75",
+  "split": "dev",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/2475c1684a9f5c75.jpg"
+  },
+  "page": "https://www.flickr.com/photos/smaentz/5836128042",
+  "title": "IMAG0050",
+  "author": "Scott Maentz",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "6055e938dff86b7dba52411881e7549bba69da36c5131ff61690d82798b2a3f2"
+ },
+ {
+  "id": "6a358938ae33d2e1",
+  "split": "dev",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/6a358938ae33d2e1.jpg"
+  },
+  "page": "https://www.flickr.com/photos/darla/1170849662",
+  "title": "Hotel Kamp",
+  "author": "Darla Mack",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "4b281e6cf4a6e86533b022f6f72cb192437bdf36df130b37c5cb9ac9ee9ff5a0"
+ },
+ {
+  "id": "7fd7564e841826e9",
+  "split": "dev",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/7fd7564e841826e9.jpg"
+  },
+  "page": "https://www.flickr.com/photos/crown_molding/5253185880",
+  "title": "office-furniture-bookcase",
+  "author": "Brian  Moloney",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "72f41c98fdc321e8cc3166ae0ee0c102dd05c691261201d929d57efd77d1021a"
+ },
+ {
+  "id": "989f9dee1cd41e3f",
+  "split": "dev",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/989f9dee1cd41e3f.jpg"
+  },
+  "page": "https://www.flickr.com/photos/76082622@N08/7868636782",
+  "title": "IMG_1848",
+  "author": "Phelan Construction Saladworks",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "d47c1ca22a8ea15ef9b98520a82f36a7f4eb4bb5984dcc160dd1c1d8c9268dff"
+ },
+ {
+  "id": "ca4bd551c057c56e",
+  "split": "dev",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/ca4bd551c057c56e.jpg"
+  },
+  "page": "https://www.flickr.com/photos/stonesoupinstitute/8842422277",
+  "title": "tiny house framing in progress, winter 2013",
+  "author": "Stone Soup Institute",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "1f12813934da5bf076d326e72dd6432e809ae06b9f1c3a4fb6fb8d8e5cf15163"
+ },
+ {
+  "id": "07b1d9a2e5a5673a",
+  "split": "final",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/07b1d9a2e5a5673a.jpg"
+  },
+  "page": "https://www.flickr.com/photos/elviejoclub/569521908",
+  "title": "brazo demoledor de gran alcance",
+  "author": "anonimo anonimo",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "68b6573aae21814e6fe75e4f25d6627084cbf4472a3550e250f78fcc72dd3e6b"
+ },
+ {
+  "id": "20d5897655ffeb17",
+  "split": "final",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/20d5897655ffeb17.jpg"
+  },
+  "page": "https://www.flickr.com/photos/dakiny/8886803650",
+  "title": "引越",
+  "author": "Toshihiro Gamo",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c27ac5eb27f6f75ced8fd690f1d428d11e3bcc4806018323feb92c5a106d644f"
+ },
+ {
+  "id": "32d00dd0eb5954c8",
+  "split": "final",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/32d00dd0eb5954c8.jpg"
+  },
+  "page": "https://www.flickr.com/photos/routemaster/2444727231",
+  "title": "Going on base. US Navy MWR at RAF West Ruislip",
+  "author": "Liam Doyle",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "61e77a7ea65e7e6767e3708594b51ffda38e498a9f63fe13920af3522c4f24c5"
+ },
+ {
+  "id": "3cdb2c0f797c56d9",
+  "split": "final",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/3cdb2c0f797c56d9.jpg"
+  },
+  "page": "https://www.flickr.com/photos/hugo90/4469021430/",
+  "title": "1982 Chevy Van for sale",
+  "author": "JOHN LLOYD",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "39d8b4092a6b6f3610585644ee448efd037b96041dda9c2cd56e083625c69fd1"
+ },
+ {
+  "id": "61362bfc3e9f61c1",
+  "split": "final",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/61362bfc3e9f61c1.jpg"
+  },
+  "page": "https://www.flickr.com/photos/infrogmation/8154636062",
+  "title": "Mirliton Festival 2012 Brigade Coffee",
+  "author": "Infrogmation of New Orleans",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "3a0ab49a4b11972a2bac03fa7b8dd53258ba62302881a7bce1362b87c006b4eb"
+ },
+ {
+  "id": "ce566440464c478b",
+  "split": "final",
+  "role": "genuine",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/ce566440464c478b.jpg"
+  },
+  "page": "https://www.flickr.com/photos/12567713@N00/7135618183",
+  "title": "VW Winnebago",
+  "author": "born1945",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c60d7d34aa99df327ad4eaf42cc86addc7313560dcc685b2cd33633f983a3ed2"
+ },
+ {
+  "id": "0012f969efed247e",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Charles_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 148533760,
+   "bytes": 105689
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%E6%9F%A5%E7%90%86%E5%A4%A7%E6%A9%8B_Charles_Bridge_-_panoramio_(1).jpg",
+  "title": "File:查理大橋 Charles Bridge - panoramio (1).jpg",
+  "author": "lienyuan lee",
+  "licence": "CC BY 3.0(http://creativecommons.org/licenses/by/3.0)",
+  "sha256": "a1c8a868bb4c22c8a82b618891f947068523ce2a17b9e97c46d37032a30f9a24"
+ },
+ {
+  "id": "0017a084572c0793",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "West_Side_Market",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 185881600,
+   "bytes": 62742
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:West_Side_Market_(17020611750).jpg",
+  "title": "File:West Side Market (17020611750).jpg",
+  "author": "Erik Drost",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "9c4aab33f709ed4ac77759ab22367d17c2df8d3c7b7112e2617f3880539766f1"
+ },
+ {
+  "id": "00392d2bc2b2a666",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Patan_Durbar_Square",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 466359808,
+   "bytes": 118822
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Patan_Durbar_Square_IMG_1998_05.jpg",
+  "title": "File:Patan Durbar Square IMG 1998 05.jpg",
+  "author": "Harry Paudyal",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "25c5ff35a7eb8398e46fd888aaa0f87e123cc5e4090846b2bd4b9c8242991c1a"
+ },
+ {
+  "id": "003d41e47fe50e2e",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Tartini_Square",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 500166144,
+   "bytes": 105973
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Piran_(II)_(24736737494).jpg",
+  "title": "File:Piran (II) (24736737494).jpg",
+  "author": "Andreas Manessinger",
+  "licence": "CC BY-SA 2.0(http://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "099c92e76bde8c19fa9dbca11fef6e485163c239d829cc9c03fb58e571ff6649"
+ },
+ {
+  "id": "004252e02392508e",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Kontula",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 542382080,
+   "bytes": 128265
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Kontulan_Kukka,Keinulaudantie_4_-_panoramio.jpg",
+  "title": "File:Kontulan Kukka,Keinulaudantie 4 - panoramio.jpg",
+  "author": "jampe",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "aeacaf022a652883a4b16a217301069cfec85e10733cebbbc287d06725277287"
+ },
+ {
+  "id": "0042bfb17ff898cd",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "V%C3%A4ster%C3%A5s_slott",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 545145856,
+   "bytes": 134396
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:V%C3%A4ster%C3%A5s_slott_borgg%C3%A5rd6.jpg",
+  "title": "File:Västerås slott borggård6.jpg",
+  "author": "Torgny Forslund",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "9a12b5387bdc684456fd4cd1b9ea3e2c0ae8586e92b8270b9b919d5398b7544c"
+ },
+ {
+  "id": "004c00ef68aa237d",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Restaurant_del_Santuari_de_la_Miseric%C3%B2rdia",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 620083200,
+   "bytes": 127267
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:291_Creu_i_restaurant_del_santuari_de_la_Miseric%C3%B2rdia_(Canet_de_Mar).JPG",
+  "title": "File:291 Creu i restaurant del santuari de la Misericòrdia (Canet de Mar).JPG",
+  "author": "Enfo",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "184d162f69f44eb85c6fed33fc8039d63454eb168edb7735e2bf1c9d86971cc5"
+ },
+ {
+  "id": "004cf6a4880f4d12",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Museum_of_Folk_Architecture_and_Ethnography_in_Pyrohiv",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 631138816,
+   "bytes": 159226
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D1%82%D0%B0_%D0%B7_%D1%81%D0%B5%D0%BB%D0%B0_%D0%9C%D0%B8%D0%B7%D0%B8%D0%BD%D1%96%D0%B2%D0%BA%D0%B0_%D0%97%D0%B2%D0%B5%D0%BD%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83_%D0%A7%D0%B5%D1%80%D0%BA%D0%B0%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%96_(3).JPG",
+  "title": "File:Хата з села Мизинівка Звенигородського району Черкаської області (3).JPG",
+  "author": "Ivan Vasyliev",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "b67bd5c1e228cdb78cf5d213f59c7c637609bbb95a5d13607d96dbb6d5c2d5c8"
+ },
+ {
+  "id": "006b13ced05af641",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Regent_Street",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 875449856,
+   "bytes": 153596
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:London_-_panoramio_(246).jpg",
+  "title": "File:London - panoramio (246).jpg",
+  "author": "AwOiSoAk KaOsIoWa",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "d020580f56bc2c37bfc2fa721c387adbd4eb1e5e41242e2d820e1bafc2998205"
+ },
+ {
+  "id": "0083ff0e36c002e7",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Wenceslas_Square",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 6562816,
+   "bytes": 145320
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:V%C3%A1clavsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Praga_(mar%C3%A7_2013)_-_panoramio.jpg",
+  "title": "File:Václavské náměstí, Praga (març 2013) - panoramio.jpg",
+  "author": "EliziR",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "f9697c8fcedec7b44790e8a68ef00cc4f05a137ef4cbcfc00a92f5044408175b"
+ },
+ {
+  "id": "009a035bc05e9579",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Elisabeth_Bridge,_Budapest",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 192073728,
+   "bytes": 127002
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:I_bike_Budapest_2016,_2.jpg",
+  "title": "File:I bike Budapest 2016, 2.jpg",
+  "author": "Christo",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "a5c7ee6a55050173a67dbc3bb6f0d75356f2c42f0344baeafeb0a5409da581e0"
+ },
+ {
+  "id": "00afa14866ac6381",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "French_Market,_New_Orleans",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 368031232,
+   "bytes": 150009
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:New_Orleans_April_2018_-_In_the_market_30.jpg",
+  "title": "File:New Orleans April 2018 - In the market 30.jpg",
+  "author": "Jo Naylor",
+  "licence": "CC BY 2.0(https://creativecommons.org/licenses/by/2.0)",
+  "sha256": "2287698da84404994c8b549b21b30fa781a5ef0bc9947d28d7b2e4d664a7c564"
+ },
+ {
+  "id": "00c37d0d53f5ddba",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Humpback_Covered_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 530619392,
+   "bytes": 161169
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Humpback_Covered_Bridge_-_Covington,_Virginia_(14039933800).jpg",
+  "title": "File:Humpback Covered Bridge - Covington, Virginia (14039933800).jpg",
+  "author": "Doug Kerr from Albany, NY, United States",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "c926978921f406d3ba66b1c4ad99255d8668265c70f1c0d2ddd1f742119115dd"
+ },
+ {
+  "id": "00d25493e05dee23",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Shoryuji",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 649822208,
+   "bytes": 170893
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Shoryuji_06.JPG",
+  "title": "File:Shoryuji 06.JPG",
+  "author": "Reggaeman",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)/GFDL(http://www.gnu.org/copyleft/fdl.html)",
+  "sha256": "f41477576d8dea414237d4521b3d1cfad07a27ef3f658a2dab7eba6e8867748c"
+ },
+ {
+  "id": "00d8e118770c2013",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Christmas_market_in_Stuttgart",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 701110272,
+   "bytes": 132796
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_-_Stuttgart_-_panoramio_(14).jpg",
+  "title": "File:Weihnachtsmarkt - Stuttgart - panoramio (14).jpg",
+  "author": "Baden de",
+  "licence": "CC BY 3.0(http://creativecommons.org/licenses/by/3.0)",
+  "sha256": "31834f8c85264cd8bd838f777191bb1e9d571df8e3d4d317628e4eafe2a35503"
+ },
+ {
+  "id": "00f98dff934be7ae",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Prinzipalmarkt",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 961646080,
+   "bytes": 135977
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Germany_-_panoramio_(12).jpg",
+  "title": "File:Münster, Germany - panoramio (12).jpg",
+  "author": "Foto Fitti",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "479c79644f00998e3c5953f68a6c12252781b2d7beea1d303e5cb8ce8b55ed03"
+ },
+ {
+  "id": "00fdbd8e5313d480",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Marshfield_Motor_Speedway",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 998643200,
+   "bytes": 110095
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:MarshfieldMotorSpeedwayFlagstandCheckeredFlag.jpg",
+  "title": "File:MarshfieldMotorSpeedwayFlagstandCheckeredFlag.jpg",
+  "author": "Royalbroil",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "62f7e650396c1dd97f61a0b1e860102d896ed8dde3be6c289c2d725da60423ba"
+ },
+ {
+  "id": "00ff9783a7112a67",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "King_Street_Station_(Seattle)",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 1012308992,
+   "bytes": 123189
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:King_Street_Station_(34615844350).jpg",
+  "title": "File:King Street Station (34615844350).jpg",
+  "author": "Adam Moss from Tonawanda, New York, United States",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "a9ba50008a2759d1efda052f6870fd60cfb1244b505ca4c9f7555810f881c1a0"
+ },
+ {
+  "id": "0111bfcc975803d6",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Kwun_Tong",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 96422400,
+   "bytes": 93705
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%E5%AE%98%E5%A1%98%E7%A2%BC%E9%A0%AD%E5%B7%B4%E5%A3%AB%E7%AB%99_-_panoramio.jpg",
+  "title": "File:官塘碼頭巴士站 - panoramio.jpg",
+  "author": "ken93110",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "c9b79cae40df54147a1ca42c3dc4e48a04ab8dd6ad009697ce65a6c88e361a91"
+ },
+ {
+  "id": "013c99f0b516ef87",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Wilshire_Boulevard",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 434906624,
+   "bytes": 101709
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Wilshire_and_Vermont_091717.jpg",
+  "title": "File:Wilshire and Vermont 091717.jpg",
+  "author": "Downtowngal",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "fd3e5ebcb2946154d355e638f83b217ea86d00817e9b0e77ba194218fbd3e655"
+ },
+ {
+  "id": "014b3c46c17faa9f",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Samuel_Beckett_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 557351936,
+   "bytes": 138295
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Samuel_Beckett_Bridge_And_Convention_Centre_(133711855).jpeg",
+  "title": "File:Samuel Beckett Bridge And Convention Centre (133711855).jpeg",
+  "author": "Albert Bergonzo",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "88511964ef4022a0eb4b5ae391bbce764253972a909941ee7443c1563a98f82f"
+ },
+ {
+  "id": "014c73aefe25e44f",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Massif_de_l'Esterel",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 567650304,
+   "bytes": 118990
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:L'Est%C3%A9rel_1_(45).jpg",
+  "title": "File:L'Estérel 1 (45).jpg",
+  "author": "Martin1009",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "a244373fda67ba348eb59cda01f3a0414e26ba470b33b03eb982ec8125a9be6c"
+ },
+ {
+  "id": "014eac735c441cd9",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Alexanderplatz_(Berlin-Mitte)",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 586325504,
+   "bytes": 162494
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Berlin_im_Fr%C3%BChjahr_2014_-_in_Richtung_Alexanderplatz_-_panoramio.jpg",
+  "title": "File:Berlin im Frühjahr 2014 - in Richtung Alexanderplatz - panoramio.jpg",
+  "author": "Art-X",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "27114ebae7fa4344af99097959a8045808e6ae5f4c06466e370015200cbe6d1f"
+ },
+ {
+  "id": "0167130cddd1629c",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Kenilworth_Castle",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 785397248,
+   "bytes": 190156
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Kenilworth_-_panoramio_(15).jpg",
+  "title": "File:Kenilworth - panoramio (15).jpg",
+  "author": "Tanya Dedyukhina",
+  "licence": "CC BY 3.0(https://creativecommons.org/licenses/by/3.0)",
+  "sha256": "f4da8c9eeb0693de4432bdca956cb4cb68e0f8508ff3948a98c28421a0378a56"
+ },
+ {
+  "id": "017f8b90456e14c6",
+  "split": "final",
+  "role": "genuine",
+  "kind": "place",
+  "place": "Campeche_Island",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 984469504,
+   "bytes": 121737
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ilha_do_Campeche,_Florian%C3%B3polis_-_SC_(7).JPG",
+  "title": "File:Ilha do Campeche, Florianópolis - SC (7).JPG",
+  "author": "Núbia de Rodrigues Araújo",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "e2f6183efe0a2c0b40cbeb37677af579fc7c967d88abd7e7199a1218910ec1f2"
+ },
+ {
+  "id": "3cf3dabe7ca64e0d",
+  "split": "final",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/3cf3dabe7ca64e0d.jpg"
+  },
+  "page": "https://www.flickr.com/photos/shuichi/3873549032",
+  "title": "great wall of game shirts",
+  "author": "Shuichi Aizawa",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "25d532823665d07b0c2d36bdc0abebc9f784472556c82e7fdde2a7c3a33d2bff"
+ },
+ {
+  "id": "4e893a048022a7b3",
+  "split": "final",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/4e893a048022a7b3.jpg"
+  },
+  "page": "https://www.flickr.com/photos/markittleman/14876672858",
+  "title": "Lots to choose from",
+  "author": "Mark Ittleman",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c9a06bb97b6a0886038dca685c0434e64fb3d9191b0eec2a199dddb5874c46b8"
+ },
+ {
+  "id": "89ac39a9dc0d169c",
+  "split": "final",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/89ac39a9dc0d169c.jpg"
+  },
+  "page": "https://www.flickr.com/photos/jooon/4130972679",
+  "title": "Frukt och Grönt (och andra färger) i Östermalmshallen",
+  "author": "Jon Åslund",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "9fd8117ee8b40ced72b42ff0f8270987cd1276571de177e12100e3a635bc2873"
+ },
+ {
+  "id": "8f3abba6716f9a70",
+  "split": "final",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/8f3abba6716f9a70.jpg"
+  },
+  "page": "https://www.flickr.com/photos/janetmck/6956291901",
+  "title": "Wheelers Butchers",
+  "author": "Janet McKnight",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "e51bb39855e0f4b53f0d5f8b5ecd665f7711d47574960cfefaa317cb3e2aa06f"
+ },
+ {
+  "id": "a5a4f5f4d5e7d5c8",
+  "split": "final",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/a5a4f5f4d5e7d5c8.jpg"
+  },
+  "page": "https://www.flickr.com/photos/right-to-health/5225855137",
+  "title": "Tanzania",
+  "author": "RIGHT TO HEALTH",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "0ab5974081167aec4a518092c8625ebeb5be948376dadb21c5e690eb67d39652"
+ },
+ {
+  "id": "ab00674a177ba682",
+  "split": "final",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/ab00674a177ba682.jpg"
+  },
+  "page": "https://www.flickr.com/photos/nachoeuropa/15341652597",
+  "title": "La legumbre",
+  "author": "Colores Mari",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "d7e31227c9421dd81d901ca1c2221b8eda0c0109969d512a1629e0e2e0bcaef0"
+ },
+ {
+  "id": "ff1ebaae4b5dc3af",
+  "split": "final",
+  "role": "genuine",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/ff1ebaae4b5dc3af.jpg"
+  },
+  "page": "https://www.flickr.com/photos/glenirah/4141136398",
+  "title": "Paris France",
+  "author": "Glen Edelson",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "a13e872e17a934f9b2616ecf204447d0cab9420b233f3f9989785fc6734126a4"
+ },
+ {
+  "id": "301758e85ce06904",
+  "split": "final",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/301758e85ce06904.jpg"
+  },
+  "page": "https://www.flickr.com/photos/tahini/4305676614",
+  "title": "SDC13649",
+  "author": "Mr Thinktank",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "732ae5e0c853dcc0e2b1111d286c78d0164101eef565ebb18a185f5082cae9b8"
+ },
+ {
+  "id": "52a1569a47670842",
+  "split": "final",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/52a1569a47670842.jpg"
+  },
+  "page": "https://www.flickr.com/photos/scornish/1763514023",
+  "title": "South African Roads",
+  "author": "Steve Cornish",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "795ae0108047a2be95b91f8ca5fc7ddfc47c691ea3a35b4db5ff29624bef0762"
+ },
+ {
+  "id": "b2caebe94ae5b540",
+  "split": "final",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/b2caebe94ae5b540.jpg"
+  },
+  "page": "https://www.flickr.com/photos/yto/4895040651",
+  "title": "スカラベ先生のお友だちがいた。緑じゃなくて茶色。",
+  "author": "Tatsuo Yamashita",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "0558cad56b7a19d81d40d13c539c71841bb5abb943d953446d5b87cf4ebf4e99"
+ },
+ {
+  "id": "b4975dfb0094a7c8",
+  "split": "final",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/b4975dfb0094a7c8.jpg"
+  },
+  "page": "https://www.flickr.com/photos/ctheiss/2346970764",
+  "title": "Giant Crosswalk",
+  "author": "Corey Theiss",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "1eeab4837df9f030118d39aa9c780ae911d524e5197681defd2db6b82beb3eba"
+ },
+ {
+  "id": "d256db443fb49cde",
+  "split": "final",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/d256db443fb49cde.jpg"
+  },
+  "page": "https://www.flickr.com/photos/8706285@N06/3643750645",
+  "title": "The Scene of the Crash",
+  "author": "JD Lamb",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "29fab99609bfcc56e3235fbfd16b66ea37815589b0e2af0f8aeaea05fec721a5"
+ },
+ {
+  "id": "e11f725f4db3144a",
+  "split": "final",
+  "role": "genuine",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/e11f725f4db3144a.jpg"
+  },
+  "page": "https://www.flickr.com/photos/mattphotos/22011797",
+  "title": "40 france 2005 007",
+  "author": "matthew Hunt",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "b5d93aa586f212e65e034c446bf96d05d550cf980425264dcd28ed2e08260f3c"
+ },
+ {
+  "id": "41c0e774394f7dbc",
+  "split": "final",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/41c0e774394f7dbc.jpg"
+  },
+  "page": "https://www.flickr.com/photos/mmmavocado/15474553930",
+  "title": "cairn",
+  "author": "Malcolm Manners",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c677ce1e3a9f025bb504ee39f2e6395f3608e0041951966c0c0abb4fd202cfdd"
+ },
+ {
+  "id": "4407ec44f2327ca7",
+  "split": "final",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/4407ec44f2327ca7.jpg"
+  },
+  "page": "https://www.flickr.com/photos/kendylyoung/10235003236",
+  "title": "Patio",
+  "author": "Kendyl Young",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "7bf9379c20c46978dc5632666f23ac080f6d24d7abc3c7fd1905c33fff6ce4b0"
+ },
+ {
+  "id": "45dc61baa3318771",
+  "split": "final",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/45dc61baa3318771.jpg"
+  },
+  "page": "https://www.flickr.com/photos/isawnyu/5446790222",
+  "title": "The Palace at Felix Romuliana (XIII)",
+  "author": "Institute for the Study of the Ancient World",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "5821adc7c78c621fbd12249fedd309bc2d876f24e65b8fabf8176b68fcbc7c2f"
+ },
+ {
+  "id": "50e85d3e78a16fef",
+  "split": "final",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/50e85d3e78a16fef.jpg"
+  },
+  "page": "https://www.flickr.com/photos/medeamalmo/4203022168/",
+  "title": "Köket",
+  "author": "MEDEA Malmö",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "e48b73747e96e2fd91e5e024be003f15983be5b0016a4f3aead37d8d4876ecb2"
+ },
+ {
+  "id": "67cb83d74dc0b231",
+  "split": "final",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/67cb83d74dc0b231.jpg"
+  },
+  "page": "https://www.flickr.com/photos/16710211@N03/6204388559",
+  "title": "Dresser, Belmont House, Unst",
+  "author": "silkeybeto",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "2fc5cec4512fe2c2c7cf28c0e5e36a5d2e536c20d020efc81754cb741d02cecb"
+ },
+ {
+  "id": "a8cc20fa2de1fc7a",
+  "split": "final",
+  "role": "genuine",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/a8cc20fa2de1fc7a.jpg"
+  },
+  "page": "https://www.flickr.com/photos/qubodup/3200666051",
+  "title": "Wood planks (no flash)",
+  "author": "Iwan Gabovitch",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "45651c54bd746357b12f830bda3f696dfec50700f2ae0dbfc3c9a7333db77bdc"
+ },
+ {
+  "id": "33b42701e3e557e9",
+  "split": "final",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/33b42701e3e557e9.jpg"
+  },
+  "page": "https://www.flickr.com/photos/heleenmeijer/10647352216",
+  "title": "Gele bliksem",
+  "author": "Helena",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "a13feae893be461899b1cd7e7b6ac1c5ccf1bc130b7ee1f3659e6999f17eed6a"
+ },
+ {
+  "id": "42e4217f1202b8b2",
+  "split": "final",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/42e4217f1202b8b2.jpg"
+  },
+  "page": "https://www.flickr.com/photos/maurina/1231026888",
+  "title": "box box.jpg",
+  "author": "Maurina Rara",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "9ed4374b74c218ddd5dfe63127340eec270977f19d6974f2d0231b7f4c247ca6"
+ },
+ {
+  "id": "48f0f39aeea044dc",
+  "split": "final",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/48f0f39aeea044dc.jpg"
+  },
+  "page": "https://www.flickr.com/photos/springfieldhomer/4310791000",
+  "title": "got brat",
+  "author": "Bruce Fingerhood",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "214688e267072a3d4965045fcc08cf0b7830552e0d94fd738e096a819d96b81e"
+ },
+ {
+  "id": "9a730c8f65158d04",
+  "split": "final",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/9a730c8f65158d04.jpg"
+  },
+  "page": "https://www.flickr.com/photos/steeven-eleven/364443153/in/pool-crazytaiwan%7Csteeven-eleven",
+  "title": "Tutu move out of my way",
+  "author": "Vick the Viking",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "d8c0a844c041d400e8f62113f01ffbca54e08cff6e7c607ea7a813a804ddc118"
+ },
+ {
+  "id": "d8ae3fe5ccff5e59",
+  "split": "final",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/d8ae3fe5ccff5e59.jpg"
+  },
+  "page": "https://www.flickr.com/photos/bfishadow/16441938644",
+  "title": "Freebies",
+  "author": "bfishadow",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "cdf91d468316885ab5e12b6a62abd2ce1ebd4c01d950e9c8af689a5e51f35153"
+ },
+ {
+  "id": "d9b34160feaf9955",
+  "split": "final",
+  "role": "reused",
+  "kind": "delivery",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/d9b34160feaf9955.jpg"
+  },
+  "page": "https://www.flickr.com/photos/lodekka/7346300424",
+  "title": "EY08SXH 040612 CPS",
+  "author": "Chris Sampson",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "973c4bcf516e65f0910f9a74c36aa4a2c94765f6b227574d251f4b23a716d394"
+ },
+ {
+  "id": "0012d27139084247",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Kenilworth_Castle",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 147408384,
+   "bytes": 164549
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Kenilworth_-_panoramio_(22).jpg",
+  "title": "File:Kenilworth - panoramio (22).jpg",
+  "author": "Tanya Dedyukhina",
+  "licence": "CC BY 3.0(https://creativecommons.org/licenses/by/3.0)",
+  "sha256": "cc3a411058997ece377856aa7402d7967a3ec107f1e72d8309bf818c3c6f8e97"
+ },
+ {
+  "id": "001afcaa03e7f691",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Kwun_Tong",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 216302080,
+   "bytes": 106644
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Kwun_Tong,_Hong_Kong_-_panoramio_(87).jpg",
+  "title": "File:Kwun Tong, Hong Kong - panoramio (87).jpg",
+  "author": "ken93110",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "e07d2a0107cda2b9c73249a4271a02f23d5c331c13f952f10621dacbbe0cbfa9"
+ },
+ {
+  "id": "003245f7dc0bb876",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Shoryuji",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 407802880,
+   "bytes": 139516
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Shoryuji_13.jpg",
+  "title": "File:Shoryuji 13.jpg",
+  "author": "Reggaeman",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)/GFDL(http://www.gnu.org/copyleft/fdl.html)",
+  "sha256": "89678f33661dfaf0ca48434e26256a0e30154c32c9ece6a2d7464c47a2b6349a"
+ },
+ {
+  "id": "003bd64f852f6085",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "French_Market,_New_Orleans",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 488622592,
+   "bytes": 145605
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:French_Market_New_Orleans_17_Dec_2018_08.jpg",
+  "title": "File:French Market New Orleans 17 Dec 2018 08.jpg",
+  "author": "Infrogmation of New Orleans",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "1cc2ebbd36037f38897636fa3a311601cce914a97b8d68a3fccb17e246a36df4"
+ },
+ {
+  "id": "0043d07778706e95",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Samuel_Beckett_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 553674240,
+   "bytes": 113584
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:SamuelBecketBridge.jpg",
+  "title": "File:SamuelBecketBridge.jpg",
+  "author": "Alatryste",
+  "licence": "CC BY 3.0(http://creativecommons.org/licenses/by/3.0)",
+  "sha256": "2711ae42df89cfc3ac753143fd3a074c46d1b31da41abb85097ddb908fbb9d5b"
+ },
+ {
+  "id": "005ff4bb6ab67c43",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Humpback_Covered_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 786696192,
+   "bytes": 142845
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Humpback_Covered_Bridge_-_Covington,_Virginia_(14039942280).jpg",
+  "title": "File:Humpback Covered Bridge - Covington, Virginia (14039942280).jpg",
+  "author": "Doug Kerr from Albany, NY, United States",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "9fa831dbc69e13e004307e7400e5b65f0fe6ff5f58be0427e4af7da6b1156afa"
+ },
+ {
+  "id": "007b9babe662fdc5",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Massif_de_l'Esterel",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 1005971456,
+   "bytes": 121504
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:L'Est%C3%A9rel_1_(41).jpg",
+  "title": "File:L'Estérel 1 (41).jpg",
+  "author": "Martin1009",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "77b1fec1f3cb3bc58dd289ee3bc38fae436ba00bf835a13763f79351ffaaf17a"
+ },
+ {
+  "id": "00809eb7fd7951f5",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "V%C3%A4ster%C3%A5s_slott",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_000.tar",
+   "offset": 1047734784,
+   "bytes": 187670
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:V%C3%A4ster%C3%A5s_slott_mur2.jpg",
+  "title": "File:Västerås slott mur2.jpg",
+  "author": "Torgny Forslund",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "8de7cd6d9352102caa89459055e4c68a14f6b1a8f3e4fadd2db06f06421c03ed"
+ },
+ {
+  "id": "008a87e87cf0a62c",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Charles_Bridge",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 60508672,
+   "bytes": 115430
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Charles_Bridge_%E6%9F%BB%E7%90%86%E5%A4%A7%E6%A9%8B_-_panoramio.jpg",
+  "title": "File:Charles Bridge 査理大橋 - panoramio.jpg",
+  "author": "lienyuan lee",
+  "licence": "CC BY 3.0(http://creativecommons.org/licenses/by/3.0)",
+  "sha256": "83fbad6654bf64e0d45905d5fc307851333b284dae2ab5de5a9f25233917505e"
+ },
+ {
+  "id": "00917d791d5ed3be",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "West_Side_Market",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 115053056,
+   "bytes": 95620
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:West_Side_Market_(39276091981).jpg",
+  "title": "File:West Side Market (39276091981).jpg",
+  "author": "Erik Drost",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "37bce622d1bb59546ca40e460930741254ff2c78dcf8e319d11dcdf63d456382"
+ },
+ {
+  "id": "009e46fdc997b281",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Wenceslas_Square",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 224869888,
+   "bytes": 128949
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Blick_vom_Nationalmuseum_%C3%BCber_den_Wenzelsplatz_Richtung_M%C5%AFstek,_Praha,_Prague,_Prag_-_panoramio_(1).jpg",
+  "title": "File:Blick vom Nationalmuseum über den Wenzelsplatz Richtung Můstek, Praha, Prague, Prag - panoramio (1).jpg",
+  "author": "Besenbinder",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "363d4a8a7ab09b242ea442ec60e8645fea38e1d010245d151dff96e8d1baa888"
+ },
+ {
+  "id": "00af9e13b4130818",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Wilshire_Boulevard",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 367800832,
+   "bytes": 120632
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ebell_of_Los_Angeles,_Los_Angeles.JPG",
+  "title": "File:Ebell of Los Angeles, Los Angeles.JPG",
+  "author": "Los Angeles",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)/GFDL(http://www.gnu.org/copyleft/fdl.html)",
+  "sha256": "e95437a1cd4d807b338f1f2bf797efe22614d2d441cc133995034d1fbbd7066a"
+ },
+ {
+  "id": "00da3bcc0568c75f",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Museum_of_Folk_Architecture_and_Ethnography_in_Pyrohiv",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 710901760,
+   "bytes": 155503
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D1%82%D0%B0_%D0%B7_%D1%81%D0%B5%D0%BB%D0%B0_%D0%9B%D0%B8%D0%BF%D0%BE%D0%B2%D0%B8%D1%86%D1%8F_%D0%A0%D0%BE%D0%B6%D0%BD%D1%8F%D1%82%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE-%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%96_(1).JPG",
+  "title": "File:Хата з села Липовиця Рожнятівського району Івано-Франківської області (1).JPG",
+  "author": "Ivan Vasyliev",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "52fd609ad565b5c2abd1daeacc3f7d3deef8a72031e84843a8e8d59f152aaa29"
+ },
+ {
+  "id": "00df0837e30ff105",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Christmas_market_in_Stuttgart",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 745414144,
+   "bytes": 103192
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Stuttgart_-_panoramio_(35).jpg",
+  "title": "File:Weihnachtsmarkt Stuttgart - panoramio (35).jpg",
+  "author": "Baden de",
+  "licence": "CC BY 3.0(http://creativecommons.org/licenses/by/3.0)",
+  "sha256": "74df105f7253c3fedc181b1b12dda029239686834ef9e1a38c1fb03f368d5782"
+ },
+ {
+  "id": "00e4d441d802afa8",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Prinzipalmarkt",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 794610176,
+   "bytes": 134643
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Germany_-_panoramio_-_Foto_Fitti_(13).jpg",
+  "title": "File:Münster, Germany - panoramio - Foto Fitti (13).jpg",
+  "author": "Foto Fitti",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "c9debc5c55c639949b144d9a4062424ee84a88d339206dd90006b166016d83d7"
+ },
+ {
+  "id": "00f09f5520ff4ab8",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Elisabeth_Bridge,_Budapest",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_001.tar",
+   "offset": 891164672,
+   "bytes": 136424
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:View_from_Citadella_on_Budapest_2005_132.jpg",
+  "title": "File:View from Citadella on Budapest 2005 132.jpg",
+  "author": "Norbert Aepli, Switzerland (User:Noebu)",
+  "licence": "CC BY 2.5(http://creativecommons.org/licenses/by/2.5)",
+  "sha256": "c2659fdc4e0e0542a16f43394798145ebc3350c5f339c31d4f7a7bdc560a8787"
+ },
+ {
+  "id": "0110519016d4d421",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Marshfield_Motor_Speedway",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 85414400,
+   "bytes": 91737
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Marshfield_Motor_Speedway_Ticket_Booth_and_Entrance_2012.jpg",
+  "title": "File:Marshfield Motor Speedway Ticket Booth and Entrance 2012.jpg",
+  "author": "Royalbroil",
+  "licence": "CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "6ef60ff21fd5c20a12471dcc1cd79bdf200a43c5c39cbff51af62adf336c88f3"
+ },
+ {
+  "id": "01382d2b80c6257d",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Campeche_Island",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 403031552,
+   "bytes": 130624
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Ilha_do_Campeche,_Florian%C3%B3polis_-_SC_(6).JPG",
+  "title": "File:Ilha do Campeche, Florianópolis - SC (6).JPG",
+  "author": "Núbia de Rodrigues Araújo",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "d8ba6bdff4733856c0a69e85bff16c4efd201e244b86a37c04c8f9c6d803e7fa"
+ },
+ {
+  "id": "0145f0c31bc7008b",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Kontula",
+  "placeKind": "same photographer",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 511938560,
+   "bytes": 112748
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Kotikonnuntie_-_panoramio_(5).jpg",
+  "title": "File:Kotikonnuntie - panoramio (5).jpg",
+  "author": "jampe",
+  "licence": "CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "8b929d751a004e6dde0b4be415862bd61180b05e40a777a6f94547154e4ae01a"
+ },
+ {
+  "id": "014f9f5335c3e99c",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Tartini_Square",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 593780736,
+   "bytes": 99817
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Piran_(7)_(3956409300).jpg",
+  "title": "File:Piran (7) (3956409300).jpg",
+  "author": "János Korom Dr. from Wien, Austria",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "3808c2818e0b60b6df21014eca9d18b62734d376e695f5d68bc8d14ab7aeed38"
+ },
+ {
+  "id": "0165feb3e665e4da",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Restaurant_del_Santuari_de_la_Miseric%C3%B2rdia",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 775753216,
+   "bytes": 142968
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Restaurante_del_Santuario_de_la_Misericordia_(2).jpg",
+  "title": "File:Restaurante del Santuario de la Misericordia (2).jpg",
+  "author": "Alberto-g-rovi",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "8fefa3c9cffea049f1ba9967be844996385707feef4a6caf8fab06c752ea24de"
+ },
+ {
+  "id": "016f909b3b04b0f2",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Alexanderplatz_(Berlin-Mitte)",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 857515520,
+   "bytes": 109733
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:3668_Berlin.JPG",
+  "title": "File:3668 Berlin.JPG",
+  "author": "Spyrosdrakopoulos",
+  "licence": "CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0)",
+  "sha256": "b4dbca8bf91c08014d8028226ef09d78349ea9c7dab7e9a0c06d3d56aecd89da"
+ },
+ {
+  "id": "017635a03c0aab46",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "King_Street_Station_(Seattle)",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 911631872,
+   "bytes": 184611
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:King_Street_Station_(34865561191).jpg",
+  "title": "File:King Street Station (34865561191).jpg",
+  "author": "Adam Moss from Tonawanda, New York, United States",
+  "licence": "CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0)",
+  "sha256": "f2288bdf99b24bfdb8bfd10f54df8573f66a4e76224327a9c9e800c3170682d1"
+ },
+ {
+  "id": "0178a54b44c916bd",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Patan_Durbar_Square",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 930157568,
+   "bytes": 107630
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Patan_Kathmandu_Nepal_2012_(8636344740).jpg",
+  "title": "File:Patan Kathmandu Nepal 2012 (8636344740).jpg",
+  "author": "S Pakhrin from DC, USA",
+  "licence": "CC BY 2.0(http://creativecommons.org/licenses/by/2.0)",
+  "sha256": "4e2409845c79492b79451d0d32b209fb9f345c589d48bc310105c8932013a53c"
+ },
+ {
+  "id": "017e42c6062d1872",
+  "split": "final",
+  "role": "reused",
+  "kind": "place",
+  "place": "Regent_Street",
+  "placeKind": "street, shop or market",
+  "source": "Wikimedia Commons (via Google Landmarks v2)",
+  "fetch": {
+   "url": "https://s3.amazonaws.com/google-landmark/train/images_002.tar",
+   "offset": 973381632,
+   "bytes": 113381
+  },
+  "page": "http://commons.wikimedia.org/wiki/File:Commercial_waste_collection_bags_on_Regent_Street,_London.jpg",
+  "title": "File:Commercial waste collection bags on Regent Street, London.jpg",
+  "author": "Mark Ahsmann",
+  "licence": "CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)",
+  "sha256": "8932d004d80faa9d7071c89afda88c9b26d02ba55e8882afbe813545a8e649c5"
+ },
+ {
+  "id": "2cc36fca74d62ba9",
+  "split": "final",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/2cc36fca74d62ba9.jpg"
+  },
+  "page": "https://www.flickr.com/photos/andwat/390869792",
+  "title": "British section of international food aisle",
+  "author": "Andrew Watson",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "dd9beb1bb4240a8a7099bff87fc1364a75c3f8487c62fdae4e54bcef7547047e"
+ },
+ {
+  "id": "4cec9514046fa984",
+  "split": "final",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/4cec9514046fa984.jpg"
+  },
+  "page": "https://www.flickr.com/photos/jeanlouis_zimmermann/18795878854",
+  "title": "Centre commercial Grand Littoral ( Marseille,GR13)",
+  "author": "jean-louis Zimmermann",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "b55431cf777a40d3ced798a94c4d21026ff2752a71c27057aa922baaa06ce456"
+ },
+ {
+  "id": "e961bdb1b56a58a6",
+  "split": "final",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/e961bdb1b56a58a6.jpg"
+  },
+  "page": "https://www.flickr.com/photos/63837784@N08/16086951033",
+  "title": "Kenton-Merriman Block (OHPTC)",
+  "author": "Ohio Redevelopment Projects - ODSA",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "b44835be7f40f11db4af8c119a319e6981d58e6256991b3bd91992974ddc283e"
+ },
+ {
+  "id": "ee7c325065f2c1a6",
+  "split": "final",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/ee7c325065f2c1a6.jpg"
+  },
+  "page": "https://www.flickr.com/photos/jeepersmedia/16199172997",
+  "title": "Delsym Cough Cold Medicine Medication suppressant Display",
+  "author": "Mike Mozart",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "56872df680dccdddb03296a1b26bf04a162a0a1bdfcfe926cacec738ac07cd33"
+ },
+ {
+  "id": "f9cb3d6cea5a0566",
+  "split": "final",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/f9cb3d6cea5a0566.jpg"
+  },
+  "page": "https://www.flickr.com/photos/epicfireworks/6829339472",
+  "title": "Fresh Chinese Bread- Epic Fireworks China Trip 2012",
+  "author": "Epic Fireworks",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "9a5c3c0af9519c231cc6bad04fb93ea2a9d359083fdbfbb16f71b5573140a7e3"
+ },
+ {
+  "id": "fe8cfb3c4edac94e",
+  "split": "final",
+  "role": "reused",
+  "kind": "shop",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/fe8cfb3c4edac94e.jpg"
+  },
+  "page": "https://www.flickr.com/photos/blueberryfiles/14364304548",
+  "title": "Munjoy Hill Superette open!",
+  "author": "Kate",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "6d62713f5fcb8beba82a4d88fde3e78c2bd331669191da5d896e4b7256711c02"
+ },
+ {
+  "id": "20b9823ad4eacf2a",
+  "split": "final",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/20b9823ad4eacf2a.jpg"
+  },
+  "page": "https://www.flickr.com/photos/peterito/438695250",
+  "title": "Good new shared footway along West End Road",
+  "author": "Peter Miller",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "63466f9e4e88bc8bc493656c3f6c884eba8c62b9ee16ef0884387da6d3f89536"
+ },
+ {
+  "id": "821ef91517428315",
+  "split": "final",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/821ef91517428315.jpg"
+  },
+  "page": "https://www.flickr.com/photos/twak/7480170902",
+  "title": "Byres road/great western intersection",
+  "author": "twak",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "76757b0f4b33cd8cb935be0435bd0fb53737da027a44ce7331ae2b548ed77809"
+ },
+ {
+  "id": "b419e13ed47a36d8",
+  "split": "final",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/b419e13ed47a36d8.jpg"
+  },
+  "page": "https://www.flickr.com/photos/32926922@N08/5482477164",
+  "title": "大黒",
+  "author": "バイク便八王子立川所沢",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "fa4094ba340528cc7601a0505736be8a99b054dc6a118c86981ac7ebdec8f4da"
+ },
+ {
+  "id": "c3b5b9ff0bde5eca",
+  "split": "final",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/c3b5b9ff0bde5eca.jpg"
+  },
+  "page": "https://www.flickr.com/photos/migulski/2497625598",
+  "title": "Haarlem City Hall (Left), Seen From Grote Markt",
+  "author": "Bogdan Migulski",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "fdc5753a240f1e21749645b1330450ba59231837eb002d845ec0f3d86fed01d8"
+ },
+ {
+  "id": "d4aef720bae8a1fb",
+  "split": "final",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/d4aef720bae8a1fb.jpg"
+  },
+  "page": "https://www.flickr.com/photos/97481684@N08/15285363519",
+  "title": "5952932488_767db65b48_b",
+  "author": "Tina Franklin",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "c18e55706e874ca4e1839d4f579377ffa98a6872cf638655ed312d7dbf289942"
+ },
+ {
+  "id": "eb0398149a35284d",
+  "split": "final",
+  "role": "reused",
+  "kind": "street",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/eb0398149a35284d.jpg"
+  },
+  "page": "https://www.flickr.com/photos/buffawhat/3313288507",
+  "title": "Snap! - White Ninja Spotting",
+  "author": "Sean-Franc Strang",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "3ae482acfb5dcf8b3f374007804f7bc4066d81e6f62a483c7da9157c67c1d250"
+ },
+ {
+  "id": "17a19273286e8b0d",
+  "split": "final",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/17a19273286e8b0d.jpg"
+  },
+  "page": "https://www.flickr.com/photos/wannesdeprez/4308355071",
+  "title": "Closet 1 of 4",
+  "author": "Wannes Deprez",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "4b3b650c71993ddd06e4fe66459d3f9ee6b59efd0750e11ca39ad0d2ff295355"
+ },
+ {
+  "id": "6ef88d5a5d8edbc9",
+  "split": "final",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/6ef88d5a5d8edbc9.jpg"
+  },
+  "page": "https://www.flickr.com/photos/drumminhands/5081753371",
+  "title": "Photo 5 - 2010-10-14",
+  "author": "Chris Evans",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "19ccb7348158d62c83bc2b7cc3818a2c4628bd5f25fb7b20a0c1aeb816fe2abd"
+ },
+ {
+  "id": "89878d47328f3ace",
+  "split": "final",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/89878d47328f3ace.jpg"
+  },
+  "page": "https://www.flickr.com/photos/jaycross/8256581216",
+  "title": "Standing desk at Internet Time Lab",
+  "author": "Jay Cross",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "99f9e1788f1bb8241b4f2ce1734374eb4fcfb8131792cebc7b2a3078c2b28f63"
+ },
+ {
+  "id": "8d1732779f3f4dee",
+  "split": "final",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/8d1732779f3f4dee.jpg"
+  },
+  "page": "https://www.flickr.com/photos/40813744@N06/8705168895",
+  "title": "Untitled",
+  "author": "Nathaniel Robertson",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "e44b6ad635b802f96d27e8a5603c85d4ba8e706c3c5e5a90e126f2583b02fe55"
+ },
+ {
+  "id": "a6b245401170b5fa",
+  "split": "final",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/a6b245401170b5fa.jpg"
+  },
+  "page": "https://www.flickr.com/photos/amywindsor/7474179218",
+  "title": "Courtesy of the Des Moines Habitat for Humanity ReStore: Vanity & top $35, faucet $20. I painted over the old finish with Cabinet/Trim paint (Bella Luna from Ace). I love a great deal!",
+  "author": "Amy Spreitzer Windsor",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "5574c67ec5e8af15dc2e01fa6e63b6a1bd582f5aa8c93f65899ce27073b9857b"
+ },
+ {
+  "id": "c8096c36b36d8f3b",
+  "split": "final",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/validation/c8096c36b36d8f3b.jpg"
+  },
+  "page": "https://www.flickr.com/photos/jthetzel/7807920818",
+  "title": "Dresser",
+  "author": "Jeremy T. Hetzel",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "b9e35de0191a49be25e04cf329965bf39e1cd9756eb41e9934238a60313a8267"
+ },
+ {
+  "id": "ce84f3b89a331181",
+  "split": "final",
+  "role": "reused",
+  "kind": "work",
+  "source": "Flickr (via Open Images)",
+  "fetch": {
+   "url": "https://open-images-dataset.s3.amazonaws.com/test/ce84f3b89a331181.jpg"
+  },
+  "page": "https://www.flickr.com/photos/62418070@N00/4647034893",
+  "title": "Chelsea Flower Show",
+  "author": "Abigail Silvester",
+  "licence": "https://creativecommons.org/licenses/by/2.0/",
+  "sha256": "70ec088457cfcc9f496b1c89aa92dee5193292c807edc8a81ab24f3ad2dac808"
+ }
+]

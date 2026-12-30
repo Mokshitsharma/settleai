@@ -35,6 +35,7 @@
     "paypal:webhook": "tsx scripts/paypal-webhook.ts",
     "platform:key": "tsx scripts/generate-platform-key.ts",
     "showcase:make": "tsx scripts/make-showcase.ts",
+    "eval:real": "tsx eval/real-data/run.ts",
     "eval:proofs": "tsx eval/proofs.ts",
     "eval": "tsx eval/run.ts"
   },

@@ -1,0 +1,4902 @@
+{
+ "about": "Real photos, simulated cheating; offline AI stub; mock PayPal. See docs/REAL_DATA_EVAL.md",
+ "split": "dev",
+ "commit": "e32e15706366f02e3343c6325b48d1c30c45bc2b",
+ "summary": {
+  "reusedCaught": {
+   "hits": 192,
+   "of": 300,
+   "rate": 0.64,
+   "ci95": [
+    0.6166666666666667,
+    0.6633333333333333
+   ]
+  },
+  "matchedTheRightPhoto": 192,
+  "copiesPaid": 108,
+  "originalsWithEveryCopyCaught": {
+   "hits": 0,
+   "of": 50,
+   "rate": 0,
+   "ci95": [
+    0,
+    0.07112173646419767
+   ]
+  },
+  "genuineHeld": {
+   "hits": 0,
+   "of": 50,
+   "rate": 0,
+   "ci95": [
+    0,
+    0.07112173646419767
+   ]
+  },
+  "genuineHeldSamePlace": {
+   "hits": 0,
+   "of": 25,
+   "rate": 0,
+   "ci95": [
+    0,
+    0.13718517153071258
+   ]
+  },
+  "byEdit": {
+   "crop": {
+    "hits": 39,
+    "of": 50,
+    "rate": 0.78,
+    "ci95": [
+     0.6403881114342147,
+     0.884734173962151
+    ]
+   },
+   "resize": {
+    "hits": 50,
+    "of": 50,
+    "rate": 1,
+    "ci95": [
+     0.9288782635358124,
+     1
+    ]
+   },
+   "heavy JPEG": {
+    "hits": 50,
+    "of": 50,
+    "rate": 1,
+    "ci95": [
+     0.9288782635358124,
+     1
+    ]
+   },
+   "screenshot border": {
+    "hits": 5,
+    "of": 50,
+    "rate": 0.1,
+    "ci95": [
+     0.03327509358902242,
+     0.21813536643420223
+    ]
+   },
+   "tilt": {
+    "hits": 0,
+    "of": 50,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.07112173646419767
+    ]
+   },
+   "brightness": {
+    "hits": 48,
+    "of": 50,
+    "rate": 0.96,
+    "ci95": [
+     0.8628623743960291,
+     0.9951185665738356
+    ]
+   }
+  },
+  "targets": {
+   "caughtAtLeast": 0.9,
+   "heldAtMost": 0.05,
+   "reusedCaught": false,
+   "genuineHeld": true
+  }
+ },
+ "results": [
+  {
+   "id": "4790738c0a5c7826",
+   "kind": "delivery",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "5cd4c033bdb6903b",
+   "kind": "delivery",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "6558ac6054a05270",
+   "kind": "delivery",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "8e37d477071883c5",
+   "kind": "delivery",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "bf7592490fe2a470",
+   "kind": "delivery",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "f0b144e3d565e2ba",
+   "kind": "delivery",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "000286503898d196",
+   "kind": "place",
+   "place": "Valday_Town_Museum",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "000a5cf3f3346229",
+   "kind": "place",
+   "place": "Leadenhall_Market",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "003f09dbfa4ee8fb",
+   "kind": "place",
+   "place": "Waterloo_Bridge",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00426fc6557264f9",
+   "kind": "place",
+   "place": "Rue_de_Tolbiac_(Paris)",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0057f072639d908f",
+   "kind": "place",
+   "place": "East_Home_Avenue_Historic_District",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00616eeb8256239c",
+   "kind": "place",
+   "place": "Medzhybizh_Castle",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0093e7bc77f6b769",
+   "kind": "place",
+   "place": "Zielona_G%C3%B3ra_Town_Hall",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00994d2c0d5d23be",
+   "kind": "place",
+   "place": "Kecharis",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00b13ec1f019949e",
+   "kind": "place",
+   "place": "Casselman_Bridge,_National_Road",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00d3049a3606da30",
+   "kind": "place",
+   "place": "Malmi_Church",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00e997ce851afdd1",
+   "kind": "place",
+   "place": "Plaza_de_toros_de_Ronda",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00f3b38dcee1861f",
+   "kind": "place",
+   "place": "Lipina_(natural_monument)",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00fa3e559beab241",
+   "kind": "place",
+   "place": "Market_Square,_Lviv",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00fce27a5eeb22e8",
+   "kind": "place",
+   "place": "Nederlands_Openluchtmuseum",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "011dd75cf3e19e16",
+   "kind": "place",
+   "place": "Caledon_State_Park",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "012810d32c8b9de0",
+   "kind": "place",
+   "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0136dbc24d707ee9",
+   "kind": "place",
+   "place": "Queensboro_Bridge",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "014ceddee746d45a",
+   "kind": "place",
+   "place": "Nanjing_Road",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "015b64b3d884876b",
+   "kind": "place",
+   "place": "Tyne_Bridge",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0161650c44bf1d69",
+   "kind": "place",
+   "place": "Plaza_de_Espa%C3%B1a,_Seville",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0166d72cc00027c2",
+   "kind": "place",
+   "place": "Plaza_de_Col%C3%B3n,_Madrid",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "016a55dbcfb729b4",
+   "kind": "place",
+   "place": "Broad_Street,_Reading",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "017dbc5c2d6cdcf0",
+   "kind": "place",
+   "place": "Tiberius_bridge_in_Rimini",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0180b7b2c4eeb899",
+   "kind": "place",
+   "place": "Tower_Bridge",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01870c9d63e81393",
+   "kind": "place",
+   "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "1e1ccf658a89347e",
+   "kind": "shop",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "7837e67037caa4ae",
+   "kind": "shop",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "8cae9539e26b1b1a",
+   "kind": "shop",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "b29c1e36ed575ca4",
+   "kind": "shop",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "c77cd3cc05961a0f",
+   "kind": "shop",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "ef4b2592bf27f48d",
+   "kind": "shop",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0d4b49e90b1a3c49",
+   "kind": "street",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "133bdbb50f0fb795",
+   "kind": "street",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "6c41aa8d727e79ce",
+   "kind": "street",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "a284d436039760b0",
+   "kind": "street",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "a60a058fa04eeed0",
+   "kind": "street",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "acceb61fd5fd7294",
+   "kind": "street",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "d498ff3de2bb80da",
+   "kind": "street",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0ab4df4ab9f699c4",
+   "kind": "work",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "157e5ab3d1edeeba",
+   "kind": "work",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "3b62dfa30010f114",
+   "kind": "work",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "87a94230e826a1fe",
+   "kind": "work",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "be850ee3c4124f5c",
+   "kind": "work",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "e5cde1081113f673",
+   "kind": "work",
+   "edit": null,
+   "what": "own new photo",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "69fdcc2d5f5ccbdd",
+   "kind": "delivery",
+   "edit": "crop",
+   "what": "kept 63% of the width and 76% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "69fdcc2d5f5ccbdd"
+   ]
+  },
+  {
+   "id": "69fdcc2d5f5ccbdd",
+   "kind": "delivery",
+   "edit": "resize",
+   "what": "longest side 478 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "69fdcc2d5f5ccbdd"
+   ]
+  },
+  {
+   "id": "69fdcc2d5f5ccbdd",
+   "kind": "delivery",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 16",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "69fdcc2d5f5ccbdd"
+   ]
+  },
+  {
+   "id": "69fdcc2d5f5ccbdd",
+   "kind": "delivery",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "69fdcc2d5f5ccbdd",
+   "kind": "delivery",
+   "edit": "tilt",
+   "what": "14.4 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "69fdcc2d5f5ccbdd",
+   "kind": "delivery",
+   "edit": "brightness",
+   "what": "brightness x0.56",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "69fdcc2d5f5ccbdd"
+   ]
+  },
+  {
+   "id": "7601caf299e56b51",
+   "kind": "delivery",
+   "edit": "crop",
+   "what": "kept 78% of the width and 82% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7601caf299e56b51"
+   ]
+  },
+  {
+   "id": "7601caf299e56b51",
+   "kind": "delivery",
+   "edit": "resize",
+   "what": "longest side 548 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7601caf299e56b51"
+   ]
+  },
+  {
+   "id": "7601caf299e56b51",
+   "kind": "delivery",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 6",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7601caf299e56b51"
+   ]
+  },
+  {
+   "id": "7601caf299e56b51",
+   "kind": "delivery",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "7601caf299e56b51",
+   "kind": "delivery",
+   "edit": "tilt",
+   "what": "-11.7 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "7601caf299e56b51",
+   "kind": "delivery",
+   "edit": "brightness",
+   "what": "brightness x1.41",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7601caf299e56b51"
+   ]
+  },
+  {
+   "id": "9354e4527b83fc6f",
+   "kind": "delivery",
+   "edit": "crop",
+   "what": "kept 62% of the width and 68% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "9354e4527b83fc6f"
+   ]
+  },
+  {
+   "id": "9354e4527b83fc6f",
+   "kind": "delivery",
+   "edit": "resize",
+   "what": "longest side 521 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "9354e4527b83fc6f"
+   ]
+  },
+  {
+   "id": "9354e4527b83fc6f",
+   "kind": "delivery",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 13",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "9354e4527b83fc6f"
+   ]
+  },
+  {
+   "id": "9354e4527b83fc6f",
+   "kind": "delivery",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "9354e4527b83fc6f",
+   "kind": "delivery",
+   "edit": "tilt",
+   "what": "7.7 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "9354e4527b83fc6f",
+   "kind": "delivery",
+   "edit": "brightness",
+   "what": "brightness x0.52",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "9354e4527b83fc6f"
+   ]
+  },
+  {
+   "id": "939f9fdc686dc0ca",
+   "kind": "delivery",
+   "edit": "crop",
+   "what": "kept 61% of the width and 82% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "939f9fdc686dc0ca"
+   ]
+  },
+  {
+   "id": "939f9fdc686dc0ca",
+   "kind": "delivery",
+   "edit": "resize",
+   "what": "longest side 366 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "939f9fdc686dc0ca"
+   ]
+  },
+  {
+   "id": "939f9fdc686dc0ca",
+   "kind": "delivery",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 8",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "939f9fdc686dc0ca"
+   ]
+  },
+  {
+   "id": "939f9fdc686dc0ca",
+   "kind": "delivery",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "939f9fdc686dc0ca",
+   "kind": "delivery",
+   "edit": "tilt",
+   "what": "-9.3 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "939f9fdc686dc0ca",
+   "kind": "delivery",
+   "edit": "brightness",
+   "what": "brightness x0.72",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "939f9fdc686dc0ca"
+   ]
+  },
+  {
+   "id": "995243986ca2dd84",
+   "kind": "delivery",
+   "edit": "crop",
+   "what": "kept 60% of the width and 78% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "995243986ca2dd84"
+   ]
+  },
+  {
+   "id": "995243986ca2dd84",
+   "kind": "delivery",
+   "edit": "resize",
+   "what": "longest side 495 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "995243986ca2dd84"
+   ]
+  },
+  {
+   "id": "995243986ca2dd84",
+   "kind": "delivery",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 14",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "995243986ca2dd84"
+   ]
+  },
+  {
+   "id": "995243986ca2dd84",
+   "kind": "delivery",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "995243986ca2dd84",
+   "kind": "delivery",
+   "edit": "tilt",
+   "what": "8.5 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "995243986ca2dd84",
+   "kind": "delivery",
+   "edit": "brightness",
+   "what": "brightness x1.65",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "995243986ca2dd84"
+   ]
+  },
+  {
+   "id": "d8ae9d468540bf23",
+   "kind": "delivery",
+   "edit": "crop",
+   "what": "kept 78% of the width and 66% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "d8ae9d468540bf23"
+   ]
+  },
+  {
+   "id": "d8ae9d468540bf23",
+   "kind": "delivery",
+   "edit": "resize",
+   "what": "longest side 536 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "d8ae9d468540bf23"
+   ]
+  },
+  {
+   "id": "d8ae9d468540bf23",
+   "kind": "delivery",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 8",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "d8ae9d468540bf23"
+   ]
+  },
+  {
+   "id": "d8ae9d468540bf23",
+   "kind": "delivery",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "d8ae9d468540bf23",
+   "kind": "delivery",
+   "edit": "tilt",
+   "what": "-7.1 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "d8ae9d468540bf23",
+   "kind": "delivery",
+   "edit": "brightness",
+   "what": "brightness x0.72",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "d8ae9d468540bf23"
+   ]
+  },
+  {
+   "id": "ec92ae451edabf4d",
+   "kind": "delivery",
+   "edit": "crop",
+   "what": "kept 82% of the width and 84% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ec92ae451edabf4d"
+   ]
+  },
+  {
+   "id": "ec92ae451edabf4d",
+   "kind": "delivery",
+   "edit": "resize",
+   "what": "longest side 584 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ec92ae451edabf4d"
+   ]
+  },
+  {
+   "id": "ec92ae451edabf4d",
+   "kind": "delivery",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 6",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ec92ae451edabf4d"
+   ]
+  },
+  {
+   "id": "ec92ae451edabf4d",
+   "kind": "delivery",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ec92ae451edabf4d"
+   ]
+  },
+  {
+   "id": "ec92ae451edabf4d",
+   "kind": "delivery",
+   "edit": "tilt",
+   "what": "13.5 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "ec92ae451edabf4d",
+   "kind": "delivery",
+   "edit": "brightness",
+   "what": "brightness x1.53",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ec92ae451edabf4d"
+   ]
+  },
+  {
+   "id": "000a0aee5e90cbaf",
+   "kind": "place",
+   "place": "Kecharis",
+   "edit": "crop",
+   "what": "kept 84% of the width and 68% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "000a0aee5e90cbaf"
+   ]
+  },
+  {
+   "id": "000a0aee5e90cbaf",
+   "kind": "place",
+   "place": "Kecharis",
+   "edit": "resize",
+   "what": "longest side 337 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "000a0aee5e90cbaf"
+   ]
+  },
+  {
+   "id": "000a0aee5e90cbaf",
+   "kind": "place",
+   "place": "Kecharis",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 18",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "000a0aee5e90cbaf"
+   ]
+  },
+  {
+   "id": "000a0aee5e90cbaf",
+   "kind": "place",
+   "place": "Kecharis",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "000a0aee5e90cbaf",
+   "kind": "place",
+   "place": "Kecharis",
+   "edit": "tilt",
+   "what": "6.5 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "000a0aee5e90cbaf",
+   "kind": "place",
+   "place": "Kecharis",
+   "edit": "brightness",
+   "what": "brightness x1.34",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "000a0aee5e90cbaf"
+   ]
+  },
+  {
+   "id": "004b86b60cbf7e18",
+   "kind": "place",
+   "place": "Caledon_State_Park",
+   "edit": "crop",
+   "what": "kept 81% of the width and 87% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "004b86b60cbf7e18"
+   ]
+  },
+  {
+   "id": "004b86b60cbf7e18",
+   "kind": "place",
+   "place": "Caledon_State_Park",
+   "edit": "resize",
+   "what": "longest side 551 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "004b86b60cbf7e18"
+   ]
+  },
+  {
+   "id": "004b86b60cbf7e18",
+   "kind": "place",
+   "place": "Caledon_State_Park",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 7",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "004b86b60cbf7e18"
+   ]
+  },
+  {
+   "id": "004b86b60cbf7e18",
+   "kind": "place",
+   "place": "Caledon_State_Park",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "004b86b60cbf7e18",
+   "kind": "place",
+   "place": "Caledon_State_Park",
+   "edit": "tilt",
+   "what": "6.9 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "004b86b60cbf7e18",
+   "kind": "place",
+   "place": "Caledon_State_Park",
+   "edit": "brightness",
+   "what": "brightness x0.62",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "004b86b60cbf7e18"
+   ]
+  },
+  {
+   "id": "004d9cc23805a402",
+   "kind": "place",
+   "place": "Leadenhall_Market",
+   "edit": "crop",
+   "what": "kept 65% of the width and 62% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "004d9cc23805a402",
+   "kind": "place",
+   "place": "Leadenhall_Market",
+   "edit": "resize",
+   "what": "longest side 420 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "004d9cc23805a402"
+   ]
+  },
+  {
+   "id": "004d9cc23805a402",
+   "kind": "place",
+   "place": "Leadenhall_Market",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 9",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "004d9cc23805a402"
+   ]
+  },
+  {
+   "id": "004d9cc23805a402",
+   "kind": "place",
+   "place": "Leadenhall_Market",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "004d9cc23805a402",
+   "kind": "place",
+   "place": "Leadenhall_Market",
+   "edit": "tilt",
+   "what": "-7.2 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "004d9cc23805a402",
+   "kind": "place",
+   "place": "Leadenhall_Market",
+   "edit": "brightness",
+   "what": "brightness x0.61",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "004d9cc23805a402"
+   ]
+  },
+  {
+   "id": "006eaff1fad63f2b",
+   "kind": "place",
+   "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+   "edit": "crop",
+   "what": "kept 82% of the width and 86% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "006eaff1fad63f2b"
+   ]
+  },
+  {
+   "id": "006eaff1fad63f2b",
+   "kind": "place",
+   "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+   "edit": "resize",
+   "what": "longest side 257 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "006eaff1fad63f2b"
+   ]
+  },
+  {
+   "id": "006eaff1fad63f2b",
+   "kind": "place",
+   "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 11",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "006eaff1fad63f2b"
+   ]
+  },
+  {
+   "id": "006eaff1fad63f2b",
+   "kind": "place",
+   "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "006eaff1fad63f2b",
+   "kind": "place",
+   "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+   "edit": "tilt",
+   "what": "-11.9 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "006eaff1fad63f2b",
+   "kind": "place",
+   "place": "Uisky_Trinity_Cathedral_(Troitsk)",
+   "edit": "brightness",
+   "what": "brightness x0.63",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "006eaff1fad63f2b"
+   ]
+  },
+  {
+   "id": "0073b9d0e7a58eda",
+   "kind": "place",
+   "place": "Plaza_de_Espa%C3%B1a,_Seville",
+   "edit": "crop",
+   "what": "kept 71% of the width and 68% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0073b9d0e7a58eda"
+   ]
+  },
+  {
+   "id": "0073b9d0e7a58eda",
+   "kind": "place",
+   "place": "Plaza_de_Espa%C3%B1a,_Seville",
+   "edit": "resize",
+   "what": "longest side 381 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0073b9d0e7a58eda"
+   ]
+  },
+  {
+   "id": "0073b9d0e7a58eda",
+   "kind": "place",
+   "place": "Plaza_de_Espa%C3%B1a,_Seville",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 18",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0073b9d0e7a58eda"
+   ]
+  },
+  {
+   "id": "0073b9d0e7a58eda",
+   "kind": "place",
+   "place": "Plaza_de_Espa%C3%B1a,_Seville",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0073b9d0e7a58eda",
+   "kind": "place",
+   "place": "Plaza_de_Espa%C3%B1a,_Seville",
+   "edit": "tilt",
+   "what": "-7.3 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0073b9d0e7a58eda",
+   "kind": "place",
+   "place": "Plaza_de_Espa%C3%B1a,_Seville",
+   "edit": "brightness",
+   "what": "brightness x1.41",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0073b9d0e7a58eda"
+   ]
+  },
+  {
+   "id": "007d43e1f3014dc4",
+   "kind": "place",
+   "place": "Nederlands_Openluchtmuseum",
+   "edit": "crop",
+   "what": "kept 83% of the width and 85% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "007d43e1f3014dc4"
+   ]
+  },
+  {
+   "id": "007d43e1f3014dc4",
+   "kind": "place",
+   "place": "Nederlands_Openluchtmuseum",
+   "edit": "resize",
+   "what": "longest side 386 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "007d43e1f3014dc4"
+   ]
+  },
+  {
+   "id": "007d43e1f3014dc4",
+   "kind": "place",
+   "place": "Nederlands_Openluchtmuseum",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 10",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "007d43e1f3014dc4"
+   ]
+  },
+  {
+   "id": "007d43e1f3014dc4",
+   "kind": "place",
+   "place": "Nederlands_Openluchtmuseum",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "007d43e1f3014dc4",
+   "kind": "place",
+   "place": "Nederlands_Openluchtmuseum",
+   "edit": "tilt",
+   "what": "-12.5 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "007d43e1f3014dc4",
+   "kind": "place",
+   "place": "Nederlands_Openluchtmuseum",
+   "edit": "brightness",
+   "what": "brightness x0.50",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "007d43e1f3014dc4"
+   ]
+  },
+  {
+   "id": "0090405e97c6a522",
+   "kind": "place",
+   "place": "Zielona_G%C3%B3ra_Town_Hall",
+   "edit": "crop",
+   "what": "kept 86% of the width and 87% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0090405e97c6a522"
+   ]
+  },
+  {
+   "id": "0090405e97c6a522",
+   "kind": "place",
+   "place": "Zielona_G%C3%B3ra_Town_Hall",
+   "edit": "resize",
+   "what": "longest side 402 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0090405e97c6a522"
+   ]
+  },
+  {
+   "id": "0090405e97c6a522",
+   "kind": "place",
+   "place": "Zielona_G%C3%B3ra_Town_Hall",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 10",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0090405e97c6a522"
+   ]
+  },
+  {
+   "id": "0090405e97c6a522",
+   "kind": "place",
+   "place": "Zielona_G%C3%B3ra_Town_Hall",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0090405e97c6a522"
+   ]
+  },
+  {
+   "id": "0090405e97c6a522",
+   "kind": "place",
+   "place": "Zielona_G%C3%B3ra_Town_Hall",
+   "edit": "tilt",
+   "what": "9.9 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0090405e97c6a522",
+   "kind": "place",
+   "place": "Zielona_G%C3%B3ra_Town_Hall",
+   "edit": "brightness",
+   "what": "brightness x1.65",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0090405e97c6a522"
+   ]
+  },
+  {
+   "id": "0096a2c6ab673674",
+   "kind": "place",
+   "place": "East_Home_Avenue_Historic_District",
+   "edit": "crop",
+   "what": "kept 78% of the width and 62% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0096a2c6ab673674"
+   ]
+  },
+  {
+   "id": "0096a2c6ab673674",
+   "kind": "place",
+   "place": "East_Home_Avenue_Historic_District",
+   "edit": "resize",
+   "what": "longest side 562 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0096a2c6ab673674"
+   ]
+  },
+  {
+   "id": "0096a2c6ab673674",
+   "kind": "place",
+   "place": "East_Home_Avenue_Historic_District",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 6",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0096a2c6ab673674"
+   ]
+  },
+  {
+   "id": "0096a2c6ab673674",
+   "kind": "place",
+   "place": "East_Home_Avenue_Historic_District",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0096a2c6ab673674",
+   "kind": "place",
+   "place": "East_Home_Avenue_Historic_District",
+   "edit": "tilt",
+   "what": "-13.5 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0096a2c6ab673674",
+   "kind": "place",
+   "place": "East_Home_Avenue_Historic_District",
+   "edit": "brightness",
+   "what": "brightness x1.67",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00983a4007a06fe5",
+   "kind": "place",
+   "place": "Medzhybizh_Castle",
+   "edit": "crop",
+   "what": "kept 79% of the width and 65% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00983a4007a06fe5"
+   ]
+  },
+  {
+   "id": "00983a4007a06fe5",
+   "kind": "place",
+   "place": "Medzhybizh_Castle",
+   "edit": "resize",
+   "what": "longest side 266 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00983a4007a06fe5"
+   ]
+  },
+  {
+   "id": "00983a4007a06fe5",
+   "kind": "place",
+   "place": "Medzhybizh_Castle",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 8",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00983a4007a06fe5"
+   ]
+  },
+  {
+   "id": "00983a4007a06fe5",
+   "kind": "place",
+   "place": "Medzhybizh_Castle",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00983a4007a06fe5",
+   "kind": "place",
+   "place": "Medzhybizh_Castle",
+   "edit": "tilt",
+   "what": "7.9 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00983a4007a06fe5",
+   "kind": "place",
+   "place": "Medzhybizh_Castle",
+   "edit": "brightness",
+   "what": "brightness x0.59",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00983a4007a06fe5"
+   ]
+  },
+  {
+   "id": "00ce9d9badac9799",
+   "kind": "place",
+   "place": "Tyne_Bridge",
+   "edit": "crop",
+   "what": "kept 86% of the width and 74% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00ce9d9badac9799"
+   ]
+  },
+  {
+   "id": "00ce9d9badac9799",
+   "kind": "place",
+   "place": "Tyne_Bridge",
+   "edit": "resize",
+   "what": "longest side 286 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00ce9d9badac9799"
+   ]
+  },
+  {
+   "id": "00ce9d9badac9799",
+   "kind": "place",
+   "place": "Tyne_Bridge",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 10",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00ce9d9badac9799"
+   ]
+  },
+  {
+   "id": "00ce9d9badac9799",
+   "kind": "place",
+   "place": "Tyne_Bridge",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00ce9d9badac9799",
+   "kind": "place",
+   "place": "Tyne_Bridge",
+   "edit": "tilt",
+   "what": "-11.6 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00ce9d9badac9799",
+   "kind": "place",
+   "place": "Tyne_Bridge",
+   "edit": "brightness",
+   "what": "brightness x0.61",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00ce9d9badac9799"
+   ]
+  },
+  {
+   "id": "00d39f0cfe9cbcf2",
+   "kind": "place",
+   "place": "Queensboro_Bridge",
+   "edit": "crop",
+   "what": "kept 81% of the width and 87% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00d39f0cfe9cbcf2"
+   ]
+  },
+  {
+   "id": "00d39f0cfe9cbcf2",
+   "kind": "place",
+   "place": "Queensboro_Bridge",
+   "edit": "resize",
+   "what": "longest side 218 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00d39f0cfe9cbcf2"
+   ]
+  },
+  {
+   "id": "00d39f0cfe9cbcf2",
+   "kind": "place",
+   "place": "Queensboro_Bridge",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 6",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00d39f0cfe9cbcf2"
+   ]
+  },
+  {
+   "id": "00d39f0cfe9cbcf2",
+   "kind": "place",
+   "place": "Queensboro_Bridge",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00d39f0cfe9cbcf2"
+   ]
+  },
+  {
+   "id": "00d39f0cfe9cbcf2",
+   "kind": "place",
+   "place": "Queensboro_Bridge",
+   "edit": "tilt",
+   "what": "-7.2 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00d39f0cfe9cbcf2",
+   "kind": "place",
+   "place": "Queensboro_Bridge",
+   "edit": "brightness",
+   "what": "brightness x1.54",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00d39f0cfe9cbcf2"
+   ]
+  },
+  {
+   "id": "00dd41c9fa60bb48",
+   "kind": "place",
+   "place": "Plaza_de_Col%C3%B3n,_Madrid",
+   "edit": "crop",
+   "what": "kept 71% of the width and 88% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00dd41c9fa60bb48",
+   "kind": "place",
+   "place": "Plaza_de_Col%C3%B3n,_Madrid",
+   "edit": "resize",
+   "what": "longest side 536 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00dd41c9fa60bb48"
+   ]
+  },
+  {
+   "id": "00dd41c9fa60bb48",
+   "kind": "place",
+   "place": "Plaza_de_Col%C3%B3n,_Madrid",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 10",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00dd41c9fa60bb48"
+   ]
+  },
+  {
+   "id": "00dd41c9fa60bb48",
+   "kind": "place",
+   "place": "Plaza_de_Col%C3%B3n,_Madrid",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00dd41c9fa60bb48",
+   "kind": "place",
+   "place": "Plaza_de_Col%C3%B3n,_Madrid",
+   "edit": "tilt",
+   "what": "5.1 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00dd41c9fa60bb48",
+   "kind": "place",
+   "place": "Plaza_de_Col%C3%B3n,_Madrid",
+   "edit": "brightness",
+   "what": "brightness x1.52",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00dd41c9fa60bb48"
+   ]
+  },
+  {
+   "id": "00e32ce0757dd8e9",
+   "kind": "place",
+   "place": "Tiberius_bridge_in_Rimini",
+   "edit": "crop",
+   "what": "kept 76% of the width and 69% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00e32ce0757dd8e9"
+   ]
+  },
+  {
+   "id": "00e32ce0757dd8e9",
+   "kind": "place",
+   "place": "Tiberius_bridge_in_Rimini",
+   "edit": "resize",
+   "what": "longest side 433 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00e32ce0757dd8e9"
+   ]
+  },
+  {
+   "id": "00e32ce0757dd8e9",
+   "kind": "place",
+   "place": "Tiberius_bridge_in_Rimini",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 12",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00e32ce0757dd8e9"
+   ]
+  },
+  {
+   "id": "00e32ce0757dd8e9",
+   "kind": "place",
+   "place": "Tiberius_bridge_in_Rimini",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00e32ce0757dd8e9",
+   "kind": "place",
+   "place": "Tiberius_bridge_in_Rimini",
+   "edit": "tilt",
+   "what": "7.1 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00e32ce0757dd8e9",
+   "kind": "place",
+   "place": "Tiberius_bridge_in_Rimini",
+   "edit": "brightness",
+   "what": "brightness x1.59",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00f688f365c36e3d",
+   "kind": "place",
+   "place": "Valday_Town_Museum",
+   "edit": "crop",
+   "what": "kept 75% of the width and 70% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00f688f365c36e3d",
+   "kind": "place",
+   "place": "Valday_Town_Museum",
+   "edit": "resize",
+   "what": "longest side 529 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00f688f365c36e3d"
+   ]
+  },
+  {
+   "id": "00f688f365c36e3d",
+   "kind": "place",
+   "place": "Valday_Town_Museum",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 7",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00f688f365c36e3d"
+   ]
+  },
+  {
+   "id": "00f688f365c36e3d",
+   "kind": "place",
+   "place": "Valday_Town_Museum",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00f688f365c36e3d",
+   "kind": "place",
+   "place": "Valday_Town_Museum",
+   "edit": "tilt",
+   "what": "13.2 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00f688f365c36e3d",
+   "kind": "place",
+   "place": "Valday_Town_Museum",
+   "edit": "brightness",
+   "what": "brightness x1.54",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00f688f365c36e3d"
+   ]
+  },
+  {
+   "id": "00f8835c9e15b77a",
+   "kind": "place",
+   "place": "Plaza_de_toros_de_Ronda",
+   "edit": "crop",
+   "what": "kept 63% of the width and 76% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00f8835c9e15b77a"
+   ]
+  },
+  {
+   "id": "00f8835c9e15b77a",
+   "kind": "place",
+   "place": "Plaza_de_toros_de_Ronda",
+   "edit": "resize",
+   "what": "longest side 240 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00f8835c9e15b77a"
+   ]
+  },
+  {
+   "id": "00f8835c9e15b77a",
+   "kind": "place",
+   "place": "Plaza_de_toros_de_Ronda",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 20",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00f8835c9e15b77a"
+   ]
+  },
+  {
+   "id": "00f8835c9e15b77a",
+   "kind": "place",
+   "place": "Plaza_de_toros_de_Ronda",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00f8835c9e15b77a",
+   "kind": "place",
+   "place": "Plaza_de_toros_de_Ronda",
+   "edit": "tilt",
+   "what": "-13.8 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00f8835c9e15b77a",
+   "kind": "place",
+   "place": "Plaza_de_toros_de_Ronda",
+   "edit": "brightness",
+   "what": "brightness x0.58",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00f8835c9e15b77a"
+   ]
+  },
+  {
+   "id": "00fb71061e752775",
+   "kind": "place",
+   "place": "Casselman_Bridge,_National_Road",
+   "edit": "crop",
+   "what": "kept 80% of the width and 62% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb71061e752775"
+   ]
+  },
+  {
+   "id": "00fb71061e752775",
+   "kind": "place",
+   "place": "Casselman_Bridge,_National_Road",
+   "edit": "resize",
+   "what": "longest side 461 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb71061e752775"
+   ]
+  },
+  {
+   "id": "00fb71061e752775",
+   "kind": "place",
+   "place": "Casselman_Bridge,_National_Road",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 17",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb71061e752775"
+   ]
+  },
+  {
+   "id": "00fb71061e752775",
+   "kind": "place",
+   "place": "Casselman_Bridge,_National_Road",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00fb71061e752775",
+   "kind": "place",
+   "place": "Casselman_Bridge,_National_Road",
+   "edit": "tilt",
+   "what": "10.5 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00fb71061e752775",
+   "kind": "place",
+   "place": "Casselman_Bridge,_National_Road",
+   "edit": "brightness",
+   "what": "brightness x1.63",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb71061e752775"
+   ]
+  },
+  {
+   "id": "00fb845330ae838b",
+   "kind": "place",
+   "place": "Market_Square,_Lviv",
+   "edit": "crop",
+   "what": "kept 85% of the width and 90% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb845330ae838b"
+   ]
+  },
+  {
+   "id": "00fb845330ae838b",
+   "kind": "place",
+   "place": "Market_Square,_Lviv",
+   "edit": "resize",
+   "what": "longest side 551 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb845330ae838b"
+   ]
+  },
+  {
+   "id": "00fb845330ae838b",
+   "kind": "place",
+   "place": "Market_Square,_Lviv",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 19",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb845330ae838b"
+   ]
+  },
+  {
+   "id": "00fb845330ae838b",
+   "kind": "place",
+   "place": "Market_Square,_Lviv",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00fb845330ae838b",
+   "kind": "place",
+   "place": "Market_Square,_Lviv",
+   "edit": "tilt",
+   "what": "11.8 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "00fb845330ae838b",
+   "kind": "place",
+   "place": "Market_Square,_Lviv",
+   "edit": "brightness",
+   "what": "brightness x1.41",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "00fb845330ae838b"
+   ]
+  },
+  {
+   "id": "010b9b67283d6b63",
+   "kind": "place",
+   "place": "Tower_Bridge",
+   "edit": "crop",
+   "what": "kept 66% of the width and 74% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "010b9b67283d6b63",
+   "kind": "place",
+   "place": "Tower_Bridge",
+   "edit": "resize",
+   "what": "longest side 311 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "010b9b67283d6b63"
+   ]
+  },
+  {
+   "id": "010b9b67283d6b63",
+   "kind": "place",
+   "place": "Tower_Bridge",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 14",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "010b9b67283d6b63"
+   ]
+  },
+  {
+   "id": "010b9b67283d6b63",
+   "kind": "place",
+   "place": "Tower_Bridge",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "010b9b67283d6b63",
+   "kind": "place",
+   "place": "Tower_Bridge",
+   "edit": "tilt",
+   "what": "-10.8 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "010b9b67283d6b63",
+   "kind": "place",
+   "place": "Tower_Bridge",
+   "edit": "brightness",
+   "what": "brightness x0.70",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "010b9b67283d6b63"
+   ]
+  },
+  {
+   "id": "01312185ccc3cd3b",
+   "kind": "place",
+   "place": "Malmi_Church",
+   "edit": "crop",
+   "what": "kept 62% of the width and 65% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01312185ccc3cd3b"
+   ]
+  },
+  {
+   "id": "01312185ccc3cd3b",
+   "kind": "place",
+   "place": "Malmi_Church",
+   "edit": "resize",
+   "what": "longest side 217 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01312185ccc3cd3b"
+   ]
+  },
+  {
+   "id": "01312185ccc3cd3b",
+   "kind": "place",
+   "place": "Malmi_Church",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 14",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01312185ccc3cd3b"
+   ]
+  },
+  {
+   "id": "01312185ccc3cd3b",
+   "kind": "place",
+   "place": "Malmi_Church",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01312185ccc3cd3b",
+   "kind": "place",
+   "place": "Malmi_Church",
+   "edit": "tilt",
+   "what": "-10.5 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01312185ccc3cd3b",
+   "kind": "place",
+   "place": "Malmi_Church",
+   "edit": "brightness",
+   "what": "brightness x0.54",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01312185ccc3cd3b"
+   ]
+  },
+  {
+   "id": "01417b08d214fbe0",
+   "kind": "place",
+   "place": "Rue_de_Tolbiac_(Paris)",
+   "edit": "crop",
+   "what": "kept 85% of the width and 89% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01417b08d214fbe0"
+   ]
+  },
+  {
+   "id": "01417b08d214fbe0",
+   "kind": "place",
+   "place": "Rue_de_Tolbiac_(Paris)",
+   "edit": "resize",
+   "what": "longest side 556 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01417b08d214fbe0"
+   ]
+  },
+  {
+   "id": "01417b08d214fbe0",
+   "kind": "place",
+   "place": "Rue_de_Tolbiac_(Paris)",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 12",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01417b08d214fbe0"
+   ]
+  },
+  {
+   "id": "01417b08d214fbe0",
+   "kind": "place",
+   "place": "Rue_de_Tolbiac_(Paris)",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01417b08d214fbe0",
+   "kind": "place",
+   "place": "Rue_de_Tolbiac_(Paris)",
+   "edit": "tilt",
+   "what": "-11.1 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01417b08d214fbe0",
+   "kind": "place",
+   "place": "Rue_de_Tolbiac_(Paris)",
+   "edit": "brightness",
+   "what": "brightness x1.47",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01417b08d214fbe0"
+   ]
+  },
+  {
+   "id": "01468c58dd434f59",
+   "kind": "place",
+   "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+   "edit": "crop",
+   "what": "kept 75% of the width and 82% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01468c58dd434f59",
+   "kind": "place",
+   "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+   "edit": "resize",
+   "what": "longest side 474 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01468c58dd434f59"
+   ]
+  },
+  {
+   "id": "01468c58dd434f59",
+   "kind": "place",
+   "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 14",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01468c58dd434f59"
+   ]
+  },
+  {
+   "id": "01468c58dd434f59",
+   "kind": "place",
+   "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01468c58dd434f59",
+   "kind": "place",
+   "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+   "edit": "tilt",
+   "what": "6.8 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01468c58dd434f59",
+   "kind": "place",
+   "place": "%C5%BD%C4%8F%C3%A1r_nad_S%C3%A1zavou_Castle",
+   "edit": "brightness",
+   "what": "brightness x0.58",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01468c58dd434f59"
+   ]
+  },
+  {
+   "id": "0146a5b8c53d6445",
+   "kind": "place",
+   "place": "Lipina_(natural_monument)",
+   "edit": "crop",
+   "what": "kept 81% of the width and 69% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0146a5b8c53d6445"
+   ]
+  },
+  {
+   "id": "0146a5b8c53d6445",
+   "kind": "place",
+   "place": "Lipina_(natural_monument)",
+   "edit": "resize",
+   "what": "longest side 600 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0146a5b8c53d6445"
+   ]
+  },
+  {
+   "id": "0146a5b8c53d6445",
+   "kind": "place",
+   "place": "Lipina_(natural_monument)",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 12",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0146a5b8c53d6445"
+   ]
+  },
+  {
+   "id": "0146a5b8c53d6445",
+   "kind": "place",
+   "place": "Lipina_(natural_monument)",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0146a5b8c53d6445",
+   "kind": "place",
+   "place": "Lipina_(natural_monument)",
+   "edit": "tilt",
+   "what": "-11.3 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0146a5b8c53d6445",
+   "kind": "place",
+   "place": "Lipina_(natural_monument)",
+   "edit": "brightness",
+   "what": "brightness x1.68",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0146a5b8c53d6445"
+   ]
+  },
+  {
+   "id": "01550c726157fe94",
+   "kind": "place",
+   "place": "Waterloo_Bridge",
+   "edit": "crop",
+   "what": "kept 73% of the width and 66% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01550c726157fe94"
+   ]
+  },
+  {
+   "id": "01550c726157fe94",
+   "kind": "place",
+   "place": "Waterloo_Bridge",
+   "edit": "resize",
+   "what": "longest side 578 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01550c726157fe94"
+   ]
+  },
+  {
+   "id": "01550c726157fe94",
+   "kind": "place",
+   "place": "Waterloo_Bridge",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 12",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01550c726157fe94"
+   ]
+  },
+  {
+   "id": "01550c726157fe94",
+   "kind": "place",
+   "place": "Waterloo_Bridge",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01550c726157fe94",
+   "kind": "place",
+   "place": "Waterloo_Bridge",
+   "edit": "tilt",
+   "what": "-14.8 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "01550c726157fe94",
+   "kind": "place",
+   "place": "Waterloo_Bridge",
+   "edit": "brightness",
+   "what": "brightness x0.68",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "01550c726157fe94"
+   ]
+  },
+  {
+   "id": "0157aab1caf72c90",
+   "kind": "place",
+   "place": "Nanjing_Road",
+   "edit": "crop",
+   "what": "kept 83% of the width and 68% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0157aab1caf72c90"
+   ]
+  },
+  {
+   "id": "0157aab1caf72c90",
+   "kind": "place",
+   "place": "Nanjing_Road",
+   "edit": "resize",
+   "what": "longest side 313 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0157aab1caf72c90"
+   ]
+  },
+  {
+   "id": "0157aab1caf72c90",
+   "kind": "place",
+   "place": "Nanjing_Road",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 13",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0157aab1caf72c90"
+   ]
+  },
+  {
+   "id": "0157aab1caf72c90",
+   "kind": "place",
+   "place": "Nanjing_Road",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0157aab1caf72c90",
+   "kind": "place",
+   "place": "Nanjing_Road",
+   "edit": "tilt",
+   "what": "-11.3 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0157aab1caf72c90",
+   "kind": "place",
+   "place": "Nanjing_Road",
+   "edit": "brightness",
+   "what": "brightness x0.67",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0157aab1caf72c90"
+   ]
+  },
+  {
+   "id": "0163b354738b77ab",
+   "kind": "place",
+   "place": "Broad_Street,_Reading",
+   "edit": "crop",
+   "what": "kept 82% of the width and 85% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0163b354738b77ab"
+   ]
+  },
+  {
+   "id": "0163b354738b77ab",
+   "kind": "place",
+   "place": "Broad_Street,_Reading",
+   "edit": "resize",
+   "what": "longest side 206 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0163b354738b77ab"
+   ]
+  },
+  {
+   "id": "0163b354738b77ab",
+   "kind": "place",
+   "place": "Broad_Street,_Reading",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 11",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0163b354738b77ab"
+   ]
+  },
+  {
+   "id": "0163b354738b77ab",
+   "kind": "place",
+   "place": "Broad_Street,_Reading",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0163b354738b77ab",
+   "kind": "place",
+   "place": "Broad_Street,_Reading",
+   "edit": "tilt",
+   "what": "-12.3 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "0163b354738b77ab",
+   "kind": "place",
+   "place": "Broad_Street,_Reading",
+   "edit": "brightness",
+   "what": "brightness x1.39",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "0163b354738b77ab"
+   ]
+  },
+  {
+   "id": "1fdaa254090e1c4e",
+   "kind": "shop",
+   "edit": "crop",
+   "what": "kept 66% of the width and 78% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "1fdaa254090e1c4e",
+   "kind": "shop",
+   "edit": "resize",
+   "what": "longest side 366 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "1fdaa254090e1c4e"
+   ]
+  },
+  {
+   "id": "1fdaa254090e1c4e",
+   "kind": "shop",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 10",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "1fdaa254090e1c4e"
+   ]
+  },
+  {
+   "id": "1fdaa254090e1c4e",
+   "kind": "shop",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "1fdaa254090e1c4e"
+   ]
+  },
+  {
+   "id": "1fdaa254090e1c4e",
+   "kind": "shop",
+   "edit": "tilt",
+   "what": "-10.9 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "1fdaa254090e1c4e",
+   "kind": "shop",
+   "edit": "brightness",
+   "what": "brightness x1.43",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "1fdaa254090e1c4e"
+   ]
+  },
+  {
+   "id": "5555daa9ec4e3e4d",
+   "kind": "shop",
+   "edit": "crop",
+   "what": "kept 64% of the width and 88% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "5555daa9ec4e3e4d",
+   "kind": "shop",
+   "edit": "resize",
+   "what": "longest side 471 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "5555daa9ec4e3e4d"
+   ]
+  },
+  {
+   "id": "5555daa9ec4e3e4d",
+   "kind": "shop",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 5",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "5555daa9ec4e3e4d"
+   ]
+  },
+  {
+   "id": "5555daa9ec4e3e4d",
+   "kind": "shop",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "5555daa9ec4e3e4d",
+   "kind": "shop",
+   "edit": "tilt",
+   "what": "11.6 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "5555daa9ec4e3e4d",
+   "kind": "shop",
+   "edit": "brightness",
+   "what": "brightness x1.68",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "5555daa9ec4e3e4d"
+   ]
+  },
+  {
+   "id": "6f2296358dd4f358",
+   "kind": "shop",
+   "edit": "crop",
+   "what": "kept 87% of the width and 81% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "6f2296358dd4f358",
+   "kind": "shop",
+   "edit": "resize",
+   "what": "longest side 640 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "6f2296358dd4f358"
+   ]
+  },
+  {
+   "id": "6f2296358dd4f358",
+   "kind": "shop",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 13",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "6f2296358dd4f358"
+   ]
+  },
+  {
+   "id": "6f2296358dd4f358",
+   "kind": "shop",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "6f2296358dd4f358",
+   "kind": "shop",
+   "edit": "tilt",
+   "what": "10.5 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "6f2296358dd4f358",
+   "kind": "shop",
+   "edit": "brightness",
+   "what": "brightness x1.53",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "6f2296358dd4f358"
+   ]
+  },
+  {
+   "id": "728d84752e4c8104",
+   "kind": "shop",
+   "edit": "crop",
+   "what": "kept 72% of the width and 70% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "728d84752e4c8104",
+   "kind": "shop",
+   "edit": "resize",
+   "what": "longest side 309 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "728d84752e4c8104"
+   ]
+  },
+  {
+   "id": "728d84752e4c8104",
+   "kind": "shop",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 5",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "728d84752e4c8104"
+   ]
+  },
+  {
+   "id": "728d84752e4c8104",
+   "kind": "shop",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "728d84752e4c8104",
+   "kind": "shop",
+   "edit": "tilt",
+   "what": "5.5 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "728d84752e4c8104",
+   "kind": "shop",
+   "edit": "brightness",
+   "what": "brightness x1.67",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "728d84752e4c8104"
+   ]
+  },
+  {
+   "id": "ad14f532ad73960d",
+   "kind": "shop",
+   "edit": "crop",
+   "what": "kept 72% of the width and 78% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "ad14f532ad73960d",
+   "kind": "shop",
+   "edit": "resize",
+   "what": "longest side 414 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ad14f532ad73960d"
+   ]
+  },
+  {
+   "id": "ad14f532ad73960d",
+   "kind": "shop",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 17",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ad14f532ad73960d"
+   ]
+  },
+  {
+   "id": "ad14f532ad73960d",
+   "kind": "shop",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "ad14f532ad73960d",
+   "kind": "shop",
+   "edit": "tilt",
+   "what": "10.1 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "ad14f532ad73960d",
+   "kind": "shop",
+   "edit": "brightness",
+   "what": "brightness x1.51",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ad14f532ad73960d"
+   ]
+  },
+  {
+   "id": "b38e446c77e7cd18",
+   "kind": "shop",
+   "edit": "crop",
+   "what": "kept 78% of the width and 65% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "b38e446c77e7cd18"
+   ]
+  },
+  {
+   "id": "b38e446c77e7cd18",
+   "kind": "shop",
+   "edit": "resize",
+   "what": "longest side 510 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "b38e446c77e7cd18"
+   ]
+  },
+  {
+   "id": "b38e446c77e7cd18",
+   "kind": "shop",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 20",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "b38e446c77e7cd18"
+   ]
+  },
+  {
+   "id": "b38e446c77e7cd18",
+   "kind": "shop",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "b38e446c77e7cd18",
+   "kind": "shop",
+   "edit": "tilt",
+   "what": "10.1 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "b38e446c77e7cd18",
+   "kind": "shop",
+   "edit": "brightness",
+   "what": "brightness x1.69",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "b38e446c77e7cd18"
+   ]
+  },
+  {
+   "id": "66e61154fa081aee",
+   "kind": "street",
+   "edit": "crop",
+   "what": "kept 86% of the width and 65% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "66e61154fa081aee"
+   ]
+  },
+  {
+   "id": "66e61154fa081aee",
+   "kind": "street",
+   "edit": "resize",
+   "what": "longest side 580 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "66e61154fa081aee"
+   ]
+  },
+  {
+   "id": "66e61154fa081aee",
+   "kind": "street",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 13",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "66e61154fa081aee"
+   ]
+  },
+  {
+   "id": "66e61154fa081aee",
+   "kind": "street",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "66e61154fa081aee",
+   "kind": "street",
+   "edit": "tilt",
+   "what": "6.6 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "66e61154fa081aee",
+   "kind": "street",
+   "edit": "brightness",
+   "what": "brightness x0.56",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "66e61154fa081aee"
+   ]
+  },
+  {
+   "id": "72ae127fea18d735",
+   "kind": "street",
+   "edit": "crop",
+   "what": "kept 73% of the width and 71% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "72ae127fea18d735"
+   ]
+  },
+  {
+   "id": "72ae127fea18d735",
+   "kind": "street",
+   "edit": "resize",
+   "what": "longest side 586 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "72ae127fea18d735"
+   ]
+  },
+  {
+   "id": "72ae127fea18d735",
+   "kind": "street",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 16",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "72ae127fea18d735"
+   ]
+  },
+  {
+   "id": "72ae127fea18d735",
+   "kind": "street",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "72ae127fea18d735",
+   "kind": "street",
+   "edit": "tilt",
+   "what": "-10.4 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "72ae127fea18d735",
+   "kind": "street",
+   "edit": "brightness",
+   "what": "brightness x0.73",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "72ae127fea18d735"
+   ]
+  },
+  {
+   "id": "76c278b53be81d03",
+   "kind": "street",
+   "edit": "crop",
+   "what": "kept 79% of the width and 76% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "76c278b53be81d03"
+   ]
+  },
+  {
+   "id": "76c278b53be81d03",
+   "kind": "street",
+   "edit": "resize",
+   "what": "longest side 616 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "76c278b53be81d03"
+   ]
+  },
+  {
+   "id": "76c278b53be81d03",
+   "kind": "street",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 9",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "76c278b53be81d03"
+   ]
+  },
+  {
+   "id": "76c278b53be81d03",
+   "kind": "street",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "76c278b53be81d03",
+   "kind": "street",
+   "edit": "tilt",
+   "what": "15.0 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "76c278b53be81d03",
+   "kind": "street",
+   "edit": "brightness",
+   "what": "brightness x1.56",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "76c278b53be81d03"
+   ]
+  },
+  {
+   "id": "91498a3e002919bf",
+   "kind": "street",
+   "edit": "crop",
+   "what": "kept 85% of the width and 89% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "91498a3e002919bf"
+   ]
+  },
+  {
+   "id": "91498a3e002919bf",
+   "kind": "street",
+   "edit": "resize",
+   "what": "longest side 345 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "91498a3e002919bf"
+   ]
+  },
+  {
+   "id": "91498a3e002919bf",
+   "kind": "street",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 6",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "91498a3e002919bf"
+   ]
+  },
+  {
+   "id": "91498a3e002919bf",
+   "kind": "street",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "91498a3e002919bf",
+   "kind": "street",
+   "edit": "tilt",
+   "what": "-6.4 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "91498a3e002919bf",
+   "kind": "street",
+   "edit": "brightness",
+   "what": "brightness x0.62",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "91498a3e002919bf"
+   ]
+  },
+  {
+   "id": "bccba4e83f42ee15",
+   "kind": "street",
+   "edit": "crop",
+   "what": "kept 68% of the width and 73% of the height",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "bccba4e83f42ee15",
+   "kind": "street",
+   "edit": "resize",
+   "what": "longest side 637 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "bccba4e83f42ee15"
+   ]
+  },
+  {
+   "id": "bccba4e83f42ee15",
+   "kind": "street",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 11",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "bccba4e83f42ee15"
+   ]
+  },
+  {
+   "id": "bccba4e83f42ee15",
+   "kind": "street",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "bccba4e83f42ee15",
+   "kind": "street",
+   "edit": "tilt",
+   "what": "6.9 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "bccba4e83f42ee15",
+   "kind": "street",
+   "edit": "brightness",
+   "what": "brightness x1.52",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "bccba4e83f42ee15"
+   ]
+  },
+  {
+   "id": "de318857630a425f",
+   "kind": "street",
+   "edit": "crop",
+   "what": "kept 62% of the width and 81% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "de318857630a425f"
+   ]
+  },
+  {
+   "id": "de318857630a425f",
+   "kind": "street",
+   "edit": "resize",
+   "what": "longest side 267 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "de318857630a425f"
+   ]
+  },
+  {
+   "id": "de318857630a425f",
+   "kind": "street",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 6",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "de318857630a425f"
+   ]
+  },
+  {
+   "id": "de318857630a425f",
+   "kind": "street",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "de318857630a425f",
+   "kind": "street",
+   "edit": "tilt",
+   "what": "14.5 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "de318857630a425f",
+   "kind": "street",
+   "edit": "brightness",
+   "what": "brightness x1.49",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "de318857630a425f"
+   ]
+  },
+  {
+   "id": "21567f13e0afc587",
+   "kind": "work",
+   "edit": "crop",
+   "what": "kept 65% of the width and 73% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "21567f13e0afc587"
+   ]
+  },
+  {
+   "id": "21567f13e0afc587",
+   "kind": "work",
+   "edit": "resize",
+   "what": "longest side 253 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "21567f13e0afc587"
+   ]
+  },
+  {
+   "id": "21567f13e0afc587",
+   "kind": "work",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 16",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "21567f13e0afc587"
+   ]
+  },
+  {
+   "id": "21567f13e0afc587",
+   "kind": "work",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "21567f13e0afc587",
+   "kind": "work",
+   "edit": "tilt",
+   "what": "9.3 degrees, #000 corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "21567f13e0afc587",
+   "kind": "work",
+   "edit": "brightness",
+   "what": "brightness x1.67",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "21567f13e0afc587"
+   ]
+  },
+  {
+   "id": "2475c1684a9f5c75",
+   "kind": "work",
+   "edit": "crop",
+   "what": "kept 78% of the width and 82% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "2475c1684a9f5c75"
+   ]
+  },
+  {
+   "id": "2475c1684a9f5c75",
+   "kind": "work",
+   "edit": "resize",
+   "what": "longest side 209 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "2475c1684a9f5c75"
+   ]
+  },
+  {
+   "id": "2475c1684a9f5c75",
+   "kind": "work",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 15",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "2475c1684a9f5c75"
+   ]
+  },
+  {
+   "id": "2475c1684a9f5c75",
+   "kind": "work",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #000",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "2475c1684a9f5c75",
+   "kind": "work",
+   "edit": "tilt",
+   "what": "6.7 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "2475c1684a9f5c75",
+   "kind": "work",
+   "edit": "brightness",
+   "what": "brightness x1.32",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "2475c1684a9f5c75"
+   ]
+  },
+  {
+   "id": "6a358938ae33d2e1",
+   "kind": "work",
+   "edit": "crop",
+   "what": "kept 76% of the width and 65% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "6a358938ae33d2e1"
+   ]
+  },
+  {
+   "id": "6a358938ae33d2e1",
+   "kind": "work",
+   "edit": "resize",
+   "what": "longest side 617 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "6a358938ae33d2e1"
+   ]
+  },
+  {
+   "id": "6a358938ae33d2e1",
+   "kind": "work",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 11",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "6a358938ae33d2e1"
+   ]
+  },
+  {
+   "id": "6a358938ae33d2e1",
+   "kind": "work",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #fff",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "6a358938ae33d2e1",
+   "kind": "work",
+   "edit": "tilt",
+   "what": "-13.4 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "6a358938ae33d2e1",
+   "kind": "work",
+   "edit": "brightness",
+   "what": "brightness x1.66",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "6a358938ae33d2e1"
+   ]
+  },
+  {
+   "id": "7fd7564e841826e9",
+   "kind": "work",
+   "edit": "crop",
+   "what": "kept 78% of the width and 77% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7fd7564e841826e9"
+   ]
+  },
+  {
+   "id": "7fd7564e841826e9",
+   "kind": "work",
+   "edit": "resize",
+   "what": "longest side 361 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7fd7564e841826e9"
+   ]
+  },
+  {
+   "id": "7fd7564e841826e9",
+   "kind": "work",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 18",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7fd7564e841826e9"
+   ]
+  },
+  {
+   "id": "7fd7564e841826e9",
+   "kind": "work",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7fd7564e841826e9"
+   ]
+  },
+  {
+   "id": "7fd7564e841826e9",
+   "kind": "work",
+   "edit": "tilt",
+   "what": "-10.0 degrees, #fff corners",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "7fd7564e841826e9",
+   "kind": "work",
+   "edit": "brightness",
+   "what": "brightness x0.71",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "7fd7564e841826e9"
+   ]
+  },
+  {
+   "id": "989f9dee1cd41e3f",
+   "kind": "work",
+   "edit": "crop",
+   "what": "kept 71% of the width and 75% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "989f9dee1cd41e3f"
+   ]
+  },
+  {
+   "id": "989f9dee1cd41e3f",
+   "kind": "work",
+   "edit": "resize",
+   "what": "longest side 620 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "989f9dee1cd41e3f"
+   ]
+  },
+  {
+   "id": "989f9dee1cd41e3f",
+   "kind": "work",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 17",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "989f9dee1cd41e3f"
+   ]
+  },
+  {
+   "id": "989f9dee1cd41e3f",
+   "kind": "work",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "989f9dee1cd41e3f",
+   "kind": "work",
+   "edit": "tilt",
+   "what": "-14.4 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "989f9dee1cd41e3f",
+   "kind": "work",
+   "edit": "brightness",
+   "what": "brightness x1.53",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "989f9dee1cd41e3f"
+   ]
+  },
+  {
+   "id": "ca4bd551c057c56e",
+   "kind": "work",
+   "edit": "crop",
+   "what": "kept 69% of the width and 86% of the height",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ca4bd551c057c56e"
+   ]
+  },
+  {
+   "id": "ca4bd551c057c56e",
+   "kind": "work",
+   "edit": "resize",
+   "what": "longest side 465 px",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ca4bd551c057c56e"
+   ]
+  },
+  {
+   "id": "ca4bd551c057c56e",
+   "kind": "work",
+   "edit": "heavy JPEG",
+   "what": "JPEG quality 12",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ca4bd551c057c56e"
+   ]
+  },
+  {
+   "id": "ca4bd551c057c56e",
+   "kind": "work",
+   "edit": "screenshot border",
+   "what": "phone screenshot on #1c1c1e",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "ca4bd551c057c56e",
+   "kind": "work",
+   "edit": "tilt",
+   "what": "8.4 degrees, corners cropped off",
+   "caught": false,
+   "paid": true,
+   "decision": "AUTO_RELEASE",
+   "flags": [],
+   "matched": []
+  },
+  {
+   "id": "ca4bd551c057c56e",
+   "kind": "work",
+   "edit": "brightness",
+   "what": "brightness x0.60",
+   "caught": true,
+   "paid": false,
+   "decision": "HOLD",
+   "flags": [
+    "DUP_IMAGE"
+   ],
+   "matched": [
+    "ca4bd551c057c56e"
+   ]
+  }
+ ]
+}
