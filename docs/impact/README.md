@@ -26,7 +26,7 @@ is quoted.
 
 | Problem | What SettleAI does | Evidence it works (from this repo) |
 |---|---|---|
-| Workers deliver, then wait for payment | Money is held by PayPal for the job before work starts and paid out by Payouts after verified proof | Live sandbox flow in `STATUS.md`: order, capture, payout and refund ids |
+| Workers deliver, then wait for payment | Money is held by PayPal for the job before work starts and paid out by Payouts after verified proof | Live sandbox flow in [`live-evidence.json`](../live-evidence.json): order, capture, payout and refund ids |
 | Payers pay up front and the work is bad or missing | A dispute ends in a split and a liability finding that cites the mandate | Showcase receipt at `/receipt/showcase` |
 | Old or reused photos sent as proof | Duplicate-photo detection holds the payout for a person | e2e journey J2; eval scenario S03 |
 | "Why should I trust the app's word?" | Every step is a signed receipt anyone can verify offline | `pnpm verify-receipt`, `/verify` |

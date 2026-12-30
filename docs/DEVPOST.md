@@ -86,7 +86,7 @@ Limits inside a prompt aren't limits; enforcement has to sit in code after the m
 
 ## What's next
 
-PayPal Invoicing through the Agent Toolkit, a Concierge agent, document deliverables, production key custody (KMS or HSM), a regulated partner, and a third-party security review.
+PayPal Invoicing through the Agent Toolkit, a Concierge agent, production key custody (KMS or HSM), a regulated partner, and a third-party security review.
 
 ## Gallery (docs/devpost/, 1920x1080, from the live site)
 

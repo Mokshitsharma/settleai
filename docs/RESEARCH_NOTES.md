@@ -5,5 +5,5 @@ Detailed results, scope and next steps. The overview is in the [README](../READM
 ## Limitations and future work
 
 - Sandbox or mock money only; real customer funds would need licensing or a regulated partner.
-- Document deliverables (PDF proofs) are not built; only physical delivery proofs are.
+- Digital deliverables are PDF only. A scanned PDF has no text, so it goes to a person.
 - Load-test capacity numbers are estimates, not measured (see **Positioning**).
