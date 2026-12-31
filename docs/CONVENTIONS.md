@@ -1,5 +1,3 @@
-@AGENTS.md
-
 # SettleAI: rules for every session
 
 Full spec: `docs/SPEC.md` (source of truth). Progress: `docs/STATUS.md`. Re-read this file at the start of every session.

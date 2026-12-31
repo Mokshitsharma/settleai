@@ -1,6 +1,6 @@
 SettleAI
 
-Build Specification for Claude Code
+Build Specification
 
 The accountability layer for agentic commerce: mandates, verified outcomes, PayPal settlement
 
@@ -10,7 +10,7 @@ Submission window: 1 Oct 2026 to 12 Nov 2026, 12:00 p.m. Pacific Time
 
 Owner: Mokshit Sharma
 
-Implementation agent: Claude Code (with human review)
+Implementation: AI coding assistant with human review
 
 Version: 2.0 (supersedes v1.0), prepared 3 Oct 2026
 
@@ -18,7 +18,7 @@ Mandates authorize. Evidence verifies. Policy decides. PayPal settles. The proof
 
 ## Contents
 
-- How Claude Code must use this document
+- How to use this document
 - Executive summary and win strategy
 - Users, personas and journeys
 - Feature scope and priorities
@@ -37,10 +37,10 @@ Mandates authorize. Evidence verifies. Policy decides. PayPal settles. The proof
 - Deployment and configuration
 - Devpost submission checklist
 - Phased build plan and parallel tracks
-- Kickoff prompts for Claude Code
+- Kickoff prompts
 - Risks, fallbacks and cut list
 - Appendices (env vars, eval scenarios, policy, prompts, mandate examples)
-## 1. How Claude Code must use this document
+## 1. How to use this document
 
 ```
 This document is the single source of truth for the SettleAI build. Read all of it before writing code. Convert it to Markdown for easier reading inside the repo: pandoc SettleAI_Build_Spec_v2.docx -t gfm -o docs/SPEC.md.
@@ -49,7 +49,7 @@ This document is the single source of truth for the SettleAI build. Read all of 
 ### 1.1 Operating rules
 
 ```
-First action: create CLAUDE.md in the repo root summarizing Sections 1, 5 (architecture), 6 (PayPal), 7 (mandates) and 8 (AI) as short rules you will re-read at the start of every session.
+First action: create docs/CONVENTIONS.md summarizing Sections 1, 5 (architecture), 6 (PayPal), 7 (mandates) and 8 (AI) as short rules you will re-read at the start of every session.
 Work phase by phase following Section 19. At the end of each phase: run unit tests, run pnpm demo:smoke (end-to-end flow in mock mode), commit, and write a 5-line status note to docs/STATUS.md.
 ```
 
@@ -241,7 +241,7 @@ Priority legend: P0 = must ship (demo depends on it), P1 = should ship (differen
 | Validation | Zod | Every request, every LLM output, every webhook payload. |
 | Crypto | jose (JWS ES256), json-canonicalize (RFC 8785), @noble/hashes, WebCrypto in the browser | Known-answer and tamper tests are mandatory. VERIFY library versions. |
 | Queue | pg-boss | Verification jobs, payout polling, reconciliation, challenge-window timers. No extra infra. |
-| LLM | Provider abstraction LlmPort; default Anthropic Claude (vision-capable); env LLM_MODEL | VERIFY model string and image-input support in current Anthropic docs. Stub adapter returns fixture-driven outputs. |
+| LLM | Provider abstraction LlmPort; default a vision-capable model; env LLM_MODEL | VERIFY model string and image-input support in the provider's current docs. Stub adapter returns fixture-driven outputs. |
 | PayPal | @paypal/paypal-server-sdk for Orders, Payments, Payouts, Webhooks; @paypal/agent-toolkit for Concierge tools | VERIFY package names, versions and available methods. |
 | Files | S3-compatible storage (R2, S3) or local disk in dev | Downscale images before sending to the LLM. |
 | Image analysis | sharp, exifr, perceptual hash (e.g. imghash or a small pHash implementation) | Deterministic checks. |
@@ -255,7 +255,7 @@ Priority legend: P0 = must ship (demo depends on it), P1 = should ship (differen
 
 ```
 settleai/
-  CLAUDE.md                     # rules distilled from this spec (create first)
+  docs/CONVENTIONS.md           # rules distilled from this spec (create first)
   README.md                     # judge quick-start, architecture diagram, honesty notes
   docs/
     SPEC.md                     # this document converted to Markdown
@@ -1071,7 +1071,7 @@ Single source of truth. Disagreements are resolved by this document; if it is wr
 | T003 | Schema and migrations for all tables in Section 9 including mandate tables; seed skeleton. | Migrations apply cleanly. |
 | T004 | Contracts: Zod schemas for JobSpec, mandates, attestations, VerificationResult, DisputeProposal, policy. | Schemas compile; sample fixtures validate. |
 | T005 | Ledger service with invariants and property tests; audit log hash chain. | Invariant tests green. |
-| T006 | CLAUDE.md, .env.example, docs/paypal-notes.md, docs/AP2-EXTENSION.md stubs; STATUS.md with track sections. | Files committed. |
+| T006 | docs/CONVENTIONS.md, .env.example, docs/paypal-notes.md, docs/AP2-EXTENSION.md stubs; STATUS.md with track sections. | Files committed. |
 
 ### Phase 1: Core loops in parallel (6 to 12 Oct)
 
@@ -1143,14 +1143,14 @@ Single source of truth. Disagreements are resolved by this document; if it is wr
 | T604 | Submit by 11 Nov; confirm the submission page shows all items. | Submission confirmed. |
 | T605 | Keep the deployment alive through the judging period; set LLM and PayPal budget alerts. | Monitoring in place. |
 
-## 20. Kickoff prompts for Claude Code
+## 20. Kickoff prompts
 
 ### 20.1 First session prompt
 
 ```
 You are the implementation agent for SettleAI. The full specification is in
 docs/SPEC.md (converted from SettleAI_Build_Spec_v2.docx). Read it completely.
-1. Create CLAUDE.md with the operating rules from Section 1 and the architecture
+1. Create docs/CONVENTIONS.md with the operating rules from Section 1 and the architecture
    and PayPal rules from Sections 5-8, as short bullet points.
 2. Execute Phase 0 (tasks T001-T006) exactly as specified. Use TypeScript strict mode.
 3. Everything must run with zero API keys using mock adapters. Show MOCK/LIVE mode in UI.
@@ -1163,7 +1163,7 @@ docs/SPEC.md (converted from SettleAI_Build_Spec_v2.docx). Read it completely.
 ### 20.2 Per-phase prompt template
 
 ```
-Continue with Phase <N> from docs/SPEC.md Section 19. Before coding: re-read CLAUDE.md
+Continue with Phase <N> from docs/SPEC.md Section 19. Before coding: re-read docs/CONVENTIONS.md
 and the sections referenced by the tasks. Implement tasks in order. For each task:
 write tests first where the spec defines invariants, implement, run the full test suite
 and pnpm demo:smoke. Commit after each task with the task ID in the message.
@@ -1185,7 +1185,7 @@ prompts; secrets absent from the repo and logs. List violations and fix them.
 | ID | Decision | Default if no answer |
 |---|---|---|
 | D1 | Project name and logo (SettleAI is a working name). | SettleAI. |
-| D2 | LLM provider and model for live mode. | Anthropic Claude, vision-capable model. |
+| D2 | LLM provider and model for live mode. | A vision-capable model. |
 | D3 | Storage provider for proofs. | Cloudflare R2 or local disk for dev. |
 | D4 | Whether to include P2 items (Elastic, APIMatic, Invoicing). | Only after P0 and P1 are done. |
 | D5 | Hero vertical for the demo. | Delivery and logistics (domain familiarity). |
@@ -1196,7 +1196,7 @@ prompts; secrets absent from the repo and logs. List violations and fix them.
 ### 20.5 Track kickoff prompt (one per parallel AI worker)
 
 ```
-You are the <TRACK NAME> worker for SettleAI. Read docs/SPEC.md fully, then CLAUDE.md.
+You are the <TRACK NAME> worker for SettleAI. Read docs/SPEC.md fully, then docs/CONVENTIONS.md.
 You own only the directories listed for your track in Section 19.1. Work in your own git
 worktree and branch. Contracts live in src/core/contracts: do not change them without a
 version bump and a note in docs/STATUS.md. Start by shipping a working stub of every service

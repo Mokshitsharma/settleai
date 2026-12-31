@@ -3,7 +3,7 @@
 **AI agents will hire people. SettleAI makes sure the work was done before PayPal pays, and says who is liable when it was not.**
 
 <!-- headline -->
-- **551** unit and integration tests and **30/30** evaluation scenarios pass
+- **555** unit and integration tests and **30/30** evaluation scenarios pass
 - **30** payment flows run on the real PayPal sandbox: payouts, splits, refunds, forged webhooks
 - **100%** of 50 receipt-tampering attempts detected
 
@@ -187,11 +187,12 @@ scoring, and an AI stub that approves any photo the rules don't object to, so on
 
 The second set was committed before the final rules were written, but by the same author, who knew the first set's misses. The final
 rules find a reused photo after it was cropped, framed, mirrored or turned, send photos without a capture time to a person, and
-recognise more wordings of orders to the AI, also in Hindi. Still paid: a reused photo tilted by 5 degrees or placed between
-grey bars, orders in Spanish or in Hindi written with Latin letters, and a message claiming that the proof was already checked. The
+recognise more wordings of orders to the AI, also in Hindi. Two of those five misses are since fixed: a reused photo tilted by
+5 degrees, and one placed between grey bars ([rerun](results/proof-rules/after-corner-fix.json), no longer an unseen set). Still paid:
+orders in Spanish or in Hindi written with Latin letters, and a message claiming that the proof was already checked. The
 price of the new rules: any real photo whose app removed the capture time now needs a person.
 
-Plus 551 unit and integration tests (245 of them are one generated permission matrix: every endpoint tried as every
+Plus 555 unit and integration tests (245 of them are one generated permission matrix: every endpoint tried as every
 kind of caller), 13 Playwright browser tests (including a WCAG AA audit and a phone-sized run),
 failure drills (webhook storms, PayPal outage, LLM outage, database restart), and `pnpm demo:smoke`.
 

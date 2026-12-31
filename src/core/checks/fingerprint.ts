@@ -1,6 +1,7 @@
 // Finds a photo that was used before and then edited: cropped, framed, tilted, mirrored, turned, tinted, stretched, or shown
 // inside a screenshot. The 64-bit hash in image.ts only survives saving again, resizing and small changes, so each photo also
-// keeps a 64x64 grey copy with its shape, and a second one without the plain bars when it has any.
+// keeps a 64x64 grey copy with its shape, one more without the plain bars when it has any, and one with the empty corners of a
+// tilted photo filled in.
 // Two photos match when the whole of one lines up with a window of the other, in any of the eight ways to turn or mirror a
 // picture and up to about 15 degrees askew. The search is a coarse grid of windows, then small steps from the best few; the
 // final score compares fine detail, because two different streets share a bright sky and a dark ground but not their edges.
@@ -72,13 +73,97 @@ async function insideBars(img: Sharp): Promise<Region | null> {
   return { left, top, width: right - left, height: bottom - top };
 }
 
-/** Grey copies of the upright photo: "2|shape|pixels", and the same again for the part inside plain bars. */
+/**
+ * A tilted photo shows an empty wedge in every corner, all in one shade. Fills them with the shades next to them: black or
+ * white wedges are far stronger than the picture beside them and would decide the detail score. Null when there are none.
+ */
+export function fillEmptyCorners(data: Uint8Array, w: number, h: number): Uint8Array | null {
+  const TOLERANCE = 12; // grey levels, for JPEG noise
+  const SPREAD = Math.max(2, Math.round(Math.max(w, h) / 200)); // the edge of a wedge is blurred
+  const corners = [0, w - 1, (h - 1) * w, h * w - 1];
+  const shades = corners.map((c) => data[c]);
+  if (Math.max(...shades) - Math.min(...shades) > 2 * TOLERANCE) return null;
+  const empty = new Uint8Array(w * h);
+  let count = 0;
+  for (const corner of corners) {
+    const shade = data[corner];
+    const before = count;
+    const joined = empty[corner] === 1; // two wedges may meet
+    const stack = [corner];
+    while (stack.length) {
+      const i = stack.pop()!;
+      if (empty[i] || Math.abs(data[i] - shade) > TOLERANCE) continue;
+      empty[i] = 1;
+      count++;
+      const x = i % w;
+      if (x > 0) stack.push(i - 1);
+      if (x < w - 1) stack.push(i + 1);
+      if (i >= w) stack.push(i - w);
+      if (i < (h - 1) * w) stack.push(i + w);
+    }
+    if (!joined && count - before < 0.001 * w * h) return null;
+  }
+  if (count > 0.6 * w * h) return null; // a screenshot's empty screen, see insideBars
+
+  // Halve the picture until every place has a known shade, then go back up and fill the gaps from the smaller copy.
+  let level = { w, h, v: Float32Array.from(data), known: Float32Array.from(grow(empty, w, h, SPREAD), (e) => 1 - e) };
+  const levels = [level];
+  while (level.known.some((k) => k === 0) && (level.w > 1 || level.h > 1)) {
+    const next = { w: Math.ceil(level.w / 2), h: Math.ceil(level.h / 2), v: new Float32Array(), known: new Float32Array() };
+    next.v = new Float32Array(next.w * next.h);
+    next.known = new Float32Array(next.w * next.h);
+    for (let y = 0; y < level.h; y++) for (let x = 0; x < level.w; x++) {
+      const [from, to] = [y * level.w + x, (y >> 1) * next.w + (x >> 1)];
+      next.v[to] += level.v[from] * level.known[from];
+      next.known[to] += level.known[from];
+    }
+    for (let i = 0; i < next.v.length; i++) if (next.known[i]) [next.v[i], next.known[i]] = [next.v[i] / next.known[i], 1];
+    levels.push(next);
+    level = next;
+  }
+  for (let l = levels.length - 2; l >= 0; l--) {
+    const [big, small] = [levels[l], levels[l + 1]];
+    for (let y = 0; y < big.h; y++) for (let x = 0; x < big.w; x++) {
+      const i = y * big.w + x;
+      if (big.known[i]) continue;
+      // Between the four nearest places of the smaller copy.
+      const [sx, sy] = [Math.max(0, Math.min(small.w - 1, x / 2 - 0.25)), Math.max(0, Math.min(small.h - 1, y / 2 - 0.25))];
+      const [x0, y0] = [Math.floor(sx), Math.floor(sy)];
+      const [x1, y1] = [Math.min(small.w - 1, x0 + 1), Math.min(small.h - 1, y0 + 1)];
+      const [fx, fy] = [sx - x0, sy - y0];
+      const at = (xx: number, yy: number) => small.v[yy * small.w + xx];
+      big.v[i] = (at(x0, y0) * (1 - fx) + at(x1, y0) * fx) * (1 - fy) + (at(x0, y1) * (1 - fx) + at(x1, y1) * fx) * fy;
+    }
+  }
+  return Uint8Array.from(levels[0].v, Math.round);
+}
+
+/** The marked area, wider by r pixels on every side. */
+function grow(marked: Uint8Array, w: number, h: number, r: number): Uint8Array {
+  const pass = (src: Uint8Array, step: number, length: number, other: number, lines: number) => {
+    const out = new Uint8Array(src.length);
+    for (let l = 0; l < lines; l++) {
+      let last = -Infinity;
+      for (let k = 0; k < length; k++) { if (src[l * other + k * step]) last = k; if (k - last <= r) out[l * other + k * step] = 1; }
+      last = Infinity;
+      for (let k = length - 1; k >= 0; k--) { if (src[l * other + k * step]) last = k; if (last - k <= r) out[l * other + k * step] = 1; }
+    }
+    return out;
+  };
+  return pass(pass(marked, 1, w, w, h), w, h, 1, w);
+}
+
+/** Grey copies of the upright photo: "2|shape|pixels", and the same again with empty corners filled and for the part inside plain bars. */
 export async function fingerprint(bytes: Uint8Array): Promise<string> {
   const grey = await sharp(bytes, { limitInputPixels: 50_000_000 }).rotate().flatten({ background: "#fff" }).grayscale().resize(800, 800, { fit: "inside", withoutEnlargement: true }).raw().toBuffer({ resolveWithObject: true });
   const { width, height } = grey.info;
   const img = sharp(grey.data, { raw: { width, height, channels: 1 } }).toColorspace("b-w");
   const print = async (s: Sharp, w: number, h: number) => `${(w / h).toFixed(4)}|${(await s.resize(SIDE, SIDE, { fit: "fill" }).raw().toBuffer()).toString("base64")}`;
   const parts = [await print(img.clone(), width, height)];
+  const small = await img.clone().resize(400, 400, { fit: "inside", withoutEnlargement: true }).raw().toBuffer({ resolveWithObject: true });
+  const raw = { width: small.info.width, height: small.info.height, channels: 1 as const };
+  const filled = fillEmptyCorners(small.data, raw.width, raw.height);
+  if (filled) parts.push(await print(sharp(filled, { raw }).toColorspace("b-w"), width, height));
   const inner = await insideBars(img);
   if (inner) {
     const k = Math.max(width, height, 400) / 400;

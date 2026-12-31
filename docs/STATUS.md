@@ -23,7 +23,7 @@ Phase plan: docs/SPEC.md §19. Feature freeze 8 Nov 2026; submit by 11 Nov 2026.
 3. T003 Schema and migration for all §9 tables including mandates, spend counters and attestations; seed skeleton.
 4. T004 Zod contracts for JobSpec, mandates, attestations, VerificationResult, DisputeProposal and policy, with fixtures.
 5. T005 Double-entry ledger (balanced, idempotent, escrow never negative, property-tested) and hash-chained audit log; `pnpm demo:smoke` green.
-6. T006 CLAUDE.md, .env.example, docs stubs, MIT license.
+6. T006 docs/CONVENTIONS.md, .env.example, docs stubs, MIT license.
 
 ### Deviations from spec (with reasons)
 - **PGlite instead of Docker Postgres for local and demo.** Docker is not installed on the dev machine; PGlite is real Postgres in WASM, keeps zero-setup. Real Postgres is used when `DATABASE_URL` is set (Render, CI).
@@ -142,3 +142,5 @@ Phase plan: docs/SPEC.md §19. Feature freeze 8 Nov 2026; submit by 11 Nov 2026.
 3. Rules changed on the dev half only (192 to 300 of 300 caught): 64x64 prints that keep the photo's shape, tilt search, screenshots, fine-detail score.
 4. Still missed: tilts with empty corners on faint textures (5) and one small crop.
 5. 554 unit and integration tests, 13 browser tests, 30/30 scenarios and the smoke run pass. README not changed.
+6. After the final run, on dev photos only: empty corners of tilted photos are filled in before comparing (89 of 1,800 harder tilts missed before, 0 after). Not measured on new photos.
+7. README corrected: tilted photos and photos between grey bars are caught now; 555 tests.

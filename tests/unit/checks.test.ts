@@ -159,6 +159,25 @@ describe("deterministic checks (S01-S04, S06, S11)", () => {
     expect(preparePrint("2|1.5|not-a-print")).toBeNull();
   });
 
+  it("empty corners of a tilted photo do not drown a faint picture; a photo without them keeps one print", async () => {
+    // Paving in soft light, darker to the left: patches of nearly the same grey, next to pure black or white corners.
+    const px = Buffer.from(Array.from({ length: 800 * 600 }, (_, i) => {
+      const patch = Math.floor((i % 800) / 32) * 31 + Math.floor(Math.floor(i / 800) / 32) * 17;
+      return 90 + (i % 800) / 8 + ((patch * patch * 7 + patch * 13) % 23);
+    }));
+    const faint = await sharp(px, { raw: { width: 800, height: 600, channels: 1 } }).jpeg().toBuffer();
+    const printOf = async (b: Uint8Array) => (await ingestImage(b)).fingerprint!;
+    const own = await printOf(faint);
+    expect(own.split("|")).toHaveLength(3);
+    for (const background of ["#000", "#fff"]) for (const degrees of [-13, 7]) {
+      const copy = await printOf(await sharp(faint).rotate(degrees, { background }).jpeg({ quality: 85 }).toBuffer());
+      expect(samePictureScore(preparePrint(copy)!, preparePrint(own)!), `${degrees} degrees on ${background}`).toBeGreaterThanOrEqual(SAME_PICTURE);
+      // The first print, corners included, is what was compared before; it misses this copy.
+      const before = preparePrint(copy.split("|").slice(0, 3).join("|"))!;
+      expect(samePictureScore(before, preparePrint(own)!)).toBeLessThan(SAME_PICTURE);
+    }
+  });
+
   it("a photo without a capture time is flagged, also beside a complete one", async () => {
     const good = await photoProof("pr_a", { seed: "a", caption: "x", takenAt: new Date("2026-10-20T10:55:00Z"), location: SHOP });
     const noTime = await photoProof("pr_b", { seed: "b", caption: "x", location: SHOP });

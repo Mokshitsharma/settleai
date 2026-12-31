@@ -46,13 +46,29 @@ There were only six failures. The last four rows are the closest calls that were
 
 All five missed tilts show empty corners (22 of 27 caught); tilts with the corners cropped off were all caught (23 of 23). They are mostly pictures of fine or faint texture, where the strong black or white corners outweigh the little detail there is. In the missed crop, the search never found a starting window that looked close enough.
 
-## Top 3 fixes, not done
+## Top 3 fixes
 
 They come from the final half's failures, so they need new photos to be judged fairly.
 
-1. **Ignore empty corners.** Leave plain wedges at the corners out of the comparison. Targets all five missed tilts.
+1. **Ignore empty corners.** *Done since, see the next section.* Leave plain wedges at the corners out of the comparison. Targets all five missed tilts.
 2. **Search small crops more closely.** Start from smaller windows in more positions (now 85% and 70% of a side, in nine places). Targets the missed crop.
 3. **Test more genuine photos, at scale.** At least 200 genuine photos, ideally real repeat visits by workers to one doorway, against thousands of earlier ones. This is the weakest evidence here.
+
+## After the final run: the corner fix (dev photos only)
+
+Fix 1 is now in the code. A photo with an empty wedge in all four corners gets one more print, with the wedges filled by the
+shades next to them, so the picture itself decides the score. **The final result above is unchanged and was not scored again.** How
+well the fix works on new photos has not been measured.
+
+| Dev half only | Before the fix | After |
+|---|---|---|
+| Official dev run: reused photos caught | 300 of 300 | 300 of 300 |
+| Official dev run: genuine photos held | 0 of 50 | 0 of 50 |
+| Harder check: every dev photo tilted by 6, 10 and 14.5 degrees both ways, on black, white and grey: copies missed | 89 of 1,800 | **0 of 1,800** |
+| Median score of those copies (caught from 0.74) | 0.89 | 0.97 |
+| Different photos matched by mistake: 4,950 pairs, and 4,000 with one photo tilted | 0 | 0 |
+
+The lowest score among the 1,800 is 0.77, not far above the threshold. Results: [`dev-after-corner-fix.json`](../results/real-data/dev-after-corner-fix.json).
 
 ## Method
 
@@ -61,7 +77,7 @@ They come from the final half's failures, so they need new photos to be judged f
 - 100 from Wikimedia Commons (through Google Landmarks v2; CC BY and CC BY-SA): two different photos of each of 50 places, 30 of them streets, shops, markets, squares and bridges, and 20 photographed twice by the same person.
 - 100 from Flickr (through Open Images; CC BY 2.0 as listed there): 25 each of deliveries and vans, shops, finished work, and streets.
 - Commons and Flickr were blocked in the test environment, so the files come from those two public datasets. The photos are not in this repository; the fetch command downloads the same bytes.
-- Candidates were drawn with a fixed seed. One AI reviewer (Claude) then chose the 200 from contact sheets, by subject only and before any check had seen them. Animals, plants, documents, archive scans and portraits were passed over; plain walls, textures, shelves and near-identical views were kept. Nothing was dropped or changed after scoring began.
+- Candidates were drawn with a fixed seed. One AI reviewer then chose the 200 from contact sheets, by subject only and before any check had seen them. Animals, plants, documents, archive scans and portraits were passed over; plain walls, textures, shelves and near-identical views were kept. Nothing was dropped or changed after scoring began.
 - They are strangers' photos, not proofs sent by workers, and many place photos are landmarks rather than job sites.
 
 **Split.** By original photo, 50/50, both photos of a place in the same half. Each half has 50 reused originals (300 copies) and 50 genuine photos. In 25 places per half, one photo is the reused original and the other a genuine new photo.
