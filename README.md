@@ -12,6 +12,14 @@
 
 ![An AI agent asks to hire outside its signed mandate; SettleAI denies it with reason codes before any money moves](docs/devpost/2-denied-before-money-moves.png)
 
+## Tested on real data
+
+100 real, openly licensed photos, with simulated cheating: a script cropped, tilted, re-saved or screenshotted them.
+**294 of 300 reused copies were caught** (98%, 95% interval 96.3 to 99.3%) and **0 of 50 genuine photos were held** (0 to 7.1%).
+Scored once, on photos kept aside.
+
+[Full report](docs/REAL_DATA_EVAL.md)
+
 ## Try it in 60 seconds
 
 Open **https://settleai-07ue.onrender.com** (no sign-up; if the first load is slow, the free server is waking up), then:
